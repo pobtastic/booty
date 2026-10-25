@@ -87,8 +87,8 @@ Clears the character-wide strip left behind when a sprite moves.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e9e6"></span>E9E6</td>
-<td class="instruction">JR Z,<a href="E9E2.html#e9f4">EraseSpriteTrail_0</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="E9E2.html#e9f4">EraseSpriteTrail_0</a> if the result is zero.</td>
+<td class="instruction">JR Z,<a href="E9E2.html#e9f4">EraseSpriteTrail_TestHorizontal</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="E9E2.html#e9f4">EraseSpriteTrail_TestHorizontal</a> if the result is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -105,8 +105,8 @@ Clears the character-wide strip left behind when a sprite moves.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e9eb"></span>E9EB</td>
-<td class="instruction">CALL Z,<a href="E9E2.html#ea1d">EraseSpriteTrail_4</a></td>
-<td class="comment-1" rowspan="1">Call <a href="E9E2.html#ea1d">EraseSpriteTrail_4</a> if <span class="register">A</span> is equal to FF.</td>
+<td class="instruction">CALL Z,<a href="E9E2.html#ea1d">EraseSpriteTrail_EraseLeftColumn</a></td>
+<td class="comment-1" rowspan="1">Call <a href="E9E2.html#ea1d">EraseSpriteTrail_EraseLeftColumn</a> if <span class="register">A</span> is equal to FF.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -117,20 +117,20 @@ Clears the character-wide strip left behind when a sprite moves.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e9ef"></span>E9EF</td>
-<td class="instruction">CALL NZ,<a href="E9E2.html#ea38">EraseSpriteTrail_6</a></td>
-<td class="comment-1" rowspan="1">Call <a href="E9E2.html#ea38">EraseSpriteTrail_6</a> if <span class="register">A</span> is not equal to FF.</td>
+<td class="instruction">CALL NZ,<a href="E9E2.html#ea38">EraseSpriteTrail_EraseRightColumn</a></td>
+<td class="comment-1" rowspan="1">Call <a href="E9E2.html#ea38">EraseSpriteTrail_EraseRightColumn</a> if <span class="register">A</span> is not equal to FF.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e9f2"></span>E9F2</td>
-<td class="instruction">JR <a href="E9E2.html#e9ff">EraseSpriteTrail_1</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="E9E2.html#e9ff">EraseSpriteTrail_1</a>.</td>
+<td class="instruction">JR <a href="E9E2.html#e9ff">EraseSpriteTrail_TestVertical</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="E9E2.html#e9ff">EraseSpriteTrail_TestVertical</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">EraseSpriteTrail_0</td>
+<td class="asm-label">EraseSpriteTrail_TestHorizontal</td>
 <td class="address-2"><span id="e9f4"></span>E9F4</td>
 <td class="instruction">LD A,E</td>
-<td class="comment-1" rowspan="3">Jump to <a href="E9E2.html#e9ff">EraseSpriteTrail_1</a> if <span class="register">E</span> is equal to *<span class="register">IX</span>+0B.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="E9E2.html#e9ff">EraseSpriteTrail_TestVertical</a> if <span class="register">E</span> is equal to *<span class="register">IX</span>+0B.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -140,21 +140,21 @@ Clears the character-wide strip left behind when a sprite moves.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e9f8"></span>E9F8</td>
-<td class="instruction">JR Z,<a href="E9E2.html#e9ff">EraseSpriteTrail_1</a></td>
+<td class="instruction">JR Z,<a href="E9E2.html#e9ff">EraseSpriteTrail_TestVertical</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e9fa"></span>E9FA</td>
 <td class="instruction">CP $03</td>
-<td class="comment-1" rowspan="2">Call <a href="E9E2.html#ea38">EraseSpriteTrail_6</a> if <span class="register">E</span> is equal to 03.</td>
+<td class="comment-1" rowspan="2">Call <a href="E9E2.html#ea38">EraseSpriteTrail_EraseRightColumn</a> if <span class="register">E</span> is equal to 03.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e9fc"></span>E9FC</td>
-<td class="instruction">CALL Z,<a href="E9E2.html#ea38">EraseSpriteTrail_6</a></td>
+<td class="instruction">CALL Z,<a href="E9E2.html#ea38">EraseSpriteTrail_EraseRightColumn</a></td>
 </tr>
 <tr>
-<td class="asm-label">EraseSpriteTrail_1</td>
+<td class="asm-label">EraseSpriteTrail_TestVertical</td>
 <td class="address-2"><span id="e9ff"></span>E9FF</td>
 <td class="instruction">LD A,B</td>
 <td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">B</span>.</td>
@@ -168,11 +168,11 @@ Clears the character-wide strip left behind when a sprite moves.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ea03"></span>EA03</td>
-<td class="instruction">JR Z,<a href="E9E2.html#ea11">EraseSpriteTrail_2</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="E9E2.html#ea11">EraseSpriteTrail_2</a> if the result is zero.</td>
+<td class="instruction">JR Z,<a href="E9E2.html#ea11">EraseSpriteTrail_TestVerticalOffset</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="E9E2.html#ea11">EraseSpriteTrail_TestVerticalOffset</a> if the result is zero.</td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="asm-label">EraseSpriteTrail_CompareVerticalDelta</td>
 <td class="address-1"><span id="ea05"></span>EA05</td>
 <td class="instruction">CP $FF</td>
 <td class="comment-1" rowspan="1">Compare <span class="register">A</span> with FF.</td>
@@ -186,8 +186,8 @@ Clears the character-wide strip left behind when a sprite moves.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ea08"></span>EA08</td>
-<td class="instruction">CALL Z,<a href="E9E2.html#ea78">EraseSpriteTrail_10</a></td>
-<td class="comment-1" rowspan="1">Call <a href="E9E2.html#ea78">EraseSpriteTrail_10</a> if <span class="register">A</span> was equal to FF (on line <a href="E9E2.html#ea05">EA05</a>).</td>
+<td class="instruction">CALL Z,<a href="E9E2.html#ea78">EraseSpriteTrail_EraseUpRow</a></td>
+<td class="comment-1" rowspan="1">Call <a href="E9E2.html#ea78">EraseSpriteTrail_EraseUpRow</a> if <span class="register">A</span> was equal to FF (on line <a href="E9E2.html#ea05">EraseSpriteTrail_CompareVerticalDelta</a>).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -198,20 +198,20 @@ Clears the character-wide strip left behind when a sprite moves.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ea0c"></span>EA0C</td>
-<td class="instruction">CALL NZ,<a href="E9E2.html#ea58">EraseSpriteTrail_8</a></td>
-<td class="comment-1" rowspan="1">Call <a href="E9E2.html#ea58">EraseSpriteTrail_8</a> if <span class="register">A</span> was not equal to FF (on line <a href="E9E2.html#ea05">EA05</a>).</td>
+<td class="instruction">CALL NZ,<a href="E9E2.html#ea58">EraseSpriteTrail_EraseDownRow</a></td>
+<td class="comment-1" rowspan="1">Call <a href="E9E2.html#ea58">EraseSpriteTrail_EraseDownRow</a> if <span class="register">A</span> was not equal to FF (on line <a href="E9E2.html#ea05">EraseSpriteTrail_CompareVerticalDelta</a>).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ea0f"></span>EA0F</td>
-<td class="instruction">JR <a href="E9E2.html#ea1c">EraseSpriteTrail_3</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="E9E2.html#ea1c">EraseSpriteTrail_3</a>.</td>
+<td class="instruction">JR <a href="E9E2.html#ea1c">EraseSpriteTrail_Return</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="E9E2.html#ea1c">EraseSpriteTrail_Return</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">EraseSpriteTrail_2</td>
+<td class="asm-label">EraseSpriteTrail_TestVerticalOffset</td>
 <td class="address-2"><span id="ea11"></span>EA11</td>
 <td class="instruction">LD A,D</td>
-<td class="comment-1" rowspan="3">Jump to <a href="E9E2.html#ea1c">EraseSpriteTrail_3</a> if <span class="register">D</span> is equal to *<span class="register">IX</span>+0F.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="E9E2.html#ea1c">EraseSpriteTrail_Return</a> if <span class="register">D</span> is equal to *<span class="register">IX</span>+0F.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -221,27 +221,27 @@ Clears the character-wide strip left behind when a sprite moves.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ea15"></span>EA15</td>
-<td class="instruction">JR Z,<a href="E9E2.html#ea1c">EraseSpriteTrail_3</a></td>
+<td class="instruction">JR Z,<a href="E9E2.html#ea1c">EraseSpriteTrail_Return</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ea17"></span>EA17</td>
 <td class="instruction">CP $03</td>
-<td class="comment-1" rowspan="2">Call <a href="E9E2.html#ea58">EraseSpriteTrail_8</a> if <span class="register">D</span> is equal to 03.</td>
+<td class="comment-1" rowspan="2">Call <a href="E9E2.html#ea58">EraseSpriteTrail_EraseDownRow</a> if <span class="register">D</span> is equal to 03.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ea19"></span>EA19</td>
-<td class="instruction">CALL Z,<a href="E9E2.html#ea58">EraseSpriteTrail_8</a></td>
+<td class="instruction">CALL Z,<a href="E9E2.html#ea58">EraseSpriteTrail_EraseDownRow</a></td>
 </tr>
 <tr>
-<td class="asm-label">EraseSpriteTrail_3</td>
+<td class="asm-label">EraseSpriteTrail_Return</td>
 <td class="address-2"><span id="ea1c"></span>EA1C</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
 </tr>
 <tr>
-<td class="asm-label">EraseSpriteTrail_4</td>
+<td class="asm-label">EraseSpriteTrail_EraseLeftColumn</td>
 <td class="address-2"><span id="ea1d"></span>EA1D</td>
 <td class="instruction">PUSH BC</td>
 <td class="comment-1" rowspan="2">Stash <span class="register">BC</span> and <span class="register">DE</span> on the stack.</td>
@@ -279,7 +279,7 @@ Clears the character-wide strip left behind when a sprite moves.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ea2a"></span>EA2A</td>
 <td class="instruction">LD A,(IX+$0F)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="E9E2.html#ea32">EraseSpriteTrail_5</a> if *<span class="register">IX</span>+0F is equal to 03.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="E9E2.html#ea32">EraseSpriteTrail_EraseLeftTiles</a> if *<span class="register">IX</span>+0F is equal to 03.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -289,7 +289,7 @@ Clears the character-wide strip left behind when a sprite moves.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ea2f"></span>EA2F</td>
-<td class="instruction">JR Z,<a href="E9E2.html#ea32">EraseSpriteTrail_5</a></td>
+<td class="instruction">JR Z,<a href="E9E2.html#ea32">EraseSpriteTrail_EraseLeftTiles</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -298,7 +298,7 @@ Clears the character-wide strip left behind when a sprite moves.
 <td class="comment-1" rowspan="1">Increment <span class="register">D</span> by one.</td>
 </tr>
 <tr>
-<td class="asm-label">EraseSpriteTrail_5</td>
+<td class="asm-label">EraseSpriteTrail_EraseLeftTiles</td>
 <td class="address-2"><span id="ea32"></span>EA32</td>
 <td class="instruction">CALL <a href="E787.html">PrintSpriteUpdateBuffer</a></td>
 <td class="comment-1" rowspan="1">Call <a href="E787.html">PrintSpriteUpdateBuffer</a>.</td>
@@ -321,7 +321,7 @@ Clears the character-wide strip left behind when a sprite moves.
 <td class="comment-1" rowspan="1">Return.</td>
 </tr>
 <tr>
-<td class="asm-label">EraseSpriteTrail_6</td>
+<td class="asm-label">EraseSpriteTrail_EraseRightColumn</td>
 <td class="address-2"><span id="ea38"></span>EA38</td>
 <td class="instruction">PUSH BC</td>
 <td class="comment-1" rowspan="2">Stash <span class="register">BC</span> and <span class="register">DE</span> on the stack.</td>
@@ -377,7 +377,7 @@ Clears the character-wide strip left behind when a sprite moves.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ea4a"></span>EA4A</td>
 <td class="instruction">LD A,(IX+$03)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="E9E2.html#ea52">EraseSpriteTrail_7</a> if *<span class="register">IX</span>+03 is equal to 03.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="E9E2.html#ea52">EraseSpriteTrail_EraseRightTiles</a> if *<span class="register">IX</span>+03 is equal to 03.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -387,7 +387,7 @@ Clears the character-wide strip left behind when a sprite moves.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ea4f"></span>EA4F</td>
-<td class="instruction">JR Z,<a href="E9E2.html#ea52">EraseSpriteTrail_7</a></td>
+<td class="instruction">JR Z,<a href="E9E2.html#ea52">EraseSpriteTrail_EraseRightTiles</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -396,7 +396,7 @@ Clears the character-wide strip left behind when a sprite moves.
 <td class="comment-1" rowspan="1">Increment <span class="register">D</span> by one.</td>
 </tr>
 <tr>
-<td class="asm-label">EraseSpriteTrail_7</td>
+<td class="asm-label">EraseSpriteTrail_EraseRightTiles</td>
 <td class="address-2"><span id="ea52"></span>EA52</td>
 <td class="instruction">CALL <a href="E787.html">PrintSpriteUpdateBuffer</a></td>
 <td class="comment-1" rowspan="1">Call <a href="E787.html">PrintSpriteUpdateBuffer</a>.</td>
@@ -419,7 +419,7 @@ Clears the character-wide strip left behind when a sprite moves.
 <td class="comment-1" rowspan="1">Return.</td>
 </tr>
 <tr>
-<td class="asm-label">EraseSpriteTrail_8</td>
+<td class="asm-label">EraseSpriteTrail_EraseDownRow</td>
 <td class="address-2"><span id="ea58"></span>EA58</td>
 <td class="instruction">PUSH BC</td>
 <td class="comment-1" rowspan="2">Stash <span class="register">BC</span> and <span class="register">DE</span> on the stack.</td>
@@ -475,7 +475,7 @@ Clears the character-wide strip left behind when a sprite moves.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ea6a"></span>EA6A</td>
 <td class="instruction">LD A,(IX+$02)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="E9E2.html#ea72">EraseSpriteTrail_9</a> if *<span class="register">IX</span>+02 is equal to 03.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="E9E2.html#ea72">EraseSpriteTrail_EraseDownTiles</a> if *<span class="register">IX</span>+02 is equal to 03.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -485,7 +485,7 @@ Clears the character-wide strip left behind when a sprite moves.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ea6f"></span>EA6F</td>
-<td class="instruction">JR Z,<a href="E9E2.html#ea72">EraseSpriteTrail_9</a></td>
+<td class="instruction">JR Z,<a href="E9E2.html#ea72">EraseSpriteTrail_EraseDownTiles</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -494,7 +494,7 @@ Clears the character-wide strip left behind when a sprite moves.
 <td class="comment-1" rowspan="1">Increment <span class="register">E</span> by one.</td>
 </tr>
 <tr>
-<td class="asm-label">EraseSpriteTrail_9</td>
+<td class="asm-label">EraseSpriteTrail_EraseDownTiles</td>
 <td class="address-2"><span id="ea72"></span>EA72</td>
 <td class="instruction">CALL <a href="E787.html">PrintSpriteUpdateBuffer</a></td>
 <td class="comment-1" rowspan="1">Call <a href="E787.html">PrintSpriteUpdateBuffer</a>.</td>
@@ -517,7 +517,7 @@ Clears the character-wide strip left behind when a sprite moves.
 <td class="comment-1" rowspan="1">Return.</td>
 </tr>
 <tr>
-<td class="asm-label">EraseSpriteTrail_10</td>
+<td class="asm-label">EraseSpriteTrail_EraseUpRow</td>
 <td class="address-2"><span id="ea78"></span>EA78</td>
 <td class="instruction">PUSH BC</td>
 <td class="comment-1" rowspan="2">Stash <span class="register">BC</span> and <span class="register">DE</span> on the stack.</td>
@@ -555,7 +555,7 @@ Clears the character-wide strip left behind when a sprite moves.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ea85"></span>EA85</td>
 <td class="instruction">LD A,(IX+$0B)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="E9E2.html#ea8d">EraseSpriteTrail_11</a> if *<span class="register">IX</span>+0B is equal to 03.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="E9E2.html#ea8d">EraseSpriteTrail_EraseUpTiles</a> if *<span class="register">IX</span>+0B is equal to 03.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -565,7 +565,7 @@ Clears the character-wide strip left behind when a sprite moves.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ea8a"></span>EA8A</td>
-<td class="instruction">JR Z,<a href="E9E2.html#ea8d">EraseSpriteTrail_11</a></td>
+<td class="instruction">JR Z,<a href="E9E2.html#ea8d">EraseSpriteTrail_EraseUpTiles</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -574,7 +574,7 @@ Clears the character-wide strip left behind when a sprite moves.
 <td class="comment-1" rowspan="1">Increment <span class="register">E</span> by one.</td>
 </tr>
 <tr>
-<td class="asm-label">EraseSpriteTrail_11</td>
+<td class="asm-label">EraseSpriteTrail_EraseUpTiles</td>
 <td class="address-2"><span id="ea8d"></span>EA8D</td>
 <td class="instruction">CALL <a href="E787.html">PrintSpriteUpdateBuffer</a></td>
 <td class="comment-1" rowspan="1">Call <a href="E787.html">PrintSpriteUpdateBuffer</a>.</td>
@@ -610,7 +610,7 @@ Next: <a href="EA93.html">EA93</a>
 </table>
 <footer>
 <div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird &copy; 2025 ArcadeGeek LTD.</div>
+<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.1.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/59874.html">Switch to decimal</a>.</div>

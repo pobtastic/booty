@@ -41,6 +41,9 @@ Next: <a href="D3AF.html">D3AF</a>
 <div class="paragraph">
 Used by the routines at <a href="CE41.html">GoldfishGame</a>, <a href="D0E2.html">SetKempstonJoystick</a>, <a href="D10C.html">SetInterface2Joystick</a>, <a href="D188.html">SetUserDefinedKeys</a> and <a href="D5CF.html">MenuKeypress</a>.
 </div>
+<div class="paragraph">
+Busy-wait for a short delay.
+</div>
 </div>
 </td>
 </tr>
@@ -54,13 +57,12 @@ Used by the routines at <a href="CE41.html">GoldfishGame</a>, <a href="D0E2.html
 <td class="asm-label">SmallPause_Loop</td>
 <td class="address-2"><span id="d3a9"></span>D3A9</td>
 <td class="instruction">DEC BC</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">BC</span> by one.</td>
+<td class="comment-1" rowspan="4">Decrease <span class="register">BC</span> and loop back to <a href="D3A6.html#d3a9">SmallPause_Loop</a> until it is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d3aa"></span>D3AA</td>
 <td class="instruction">LD A,B</td>
-<td class="comment-1" rowspan="3">Jump to <a href="D3A6.html#d3a9">SmallPause_Loop</a> until <span class="register">BC</span> is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -92,7 +94,7 @@ Next: <a href="D3AF.html">D3AF</a>
 </table>
 <footer>
 <div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird &copy; 2025 ArcadeGeek LTD.</div>
+<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.1.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/54182.html">Switch to decimal</a>.</div>

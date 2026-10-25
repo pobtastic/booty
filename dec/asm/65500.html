@@ -42,52 +42,58 @@ Next: <a href="65515.html">65515</a>
 </td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="65500"></span>65500</td>
 <td class="instruction">LD BC,767</td>
 <td class="comment-1" rowspan="1"><span class="register">BC</span>=767.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="65503"></span>65503</td>
 <td class="instruction">LD HL,22528</td>
 <td class="comment-1" rowspan="1"><span class="register">HL</span>=22528 (attribute buffer location).</td>
 </tr>
 <tr>
+<td class="asm-label">Unused_FillAttributeBuffer_Loop</td>
 <td class="address-2"><span id="65506"></span>65506</td>
 <td class="instruction">LD (HL),56</td>
-<td class="comment-1" rowspan="1">Write INK:
+<td class="comment-1" rowspan="3">Write INK:
 BLACK,
 PAPER:
 WHITE
 
- (56) to *<span class="register">HL</span>.</td>
+ (56) to the next attribute cell.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="65508"></span>65508</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="65509"></span>65509</td>
 <td class="instruction">DEC BC</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">BC</span> by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="65510"></span>65510</td>
 <td class="instruction">LD A,B</td>
-<td class="comment-1" rowspan="3">Return if <span class="register">BC</span> is zero.</td>
+<td class="comment-1" rowspan="4">Return if the fill is complete, otherwise loop back to <a href="65500.html#65506">Unused_FillAttributeBuffer_Loop</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="65511"></span>65511</td>
 <td class="instruction">OR C</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="65512"></span>65512</td>
 <td class="instruction">RET Z</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="65513"></span>65513</td>
 <td class="instruction">JR 65506</td>
-<td class="comment-1" rowspan="1">Jump to <a href="65500.html#65506">65506</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -103,7 +109,7 @@ Next: <a href="65515.html">65515</a>
 </table>
 <footer>
 <div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird &copy; 2025 ArcadeGeek LTD.</div>
+<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.1.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/FFDC.html">Switch to hexadecimal</a>.</div>

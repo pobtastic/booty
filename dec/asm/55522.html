@@ -166,7 +166,7 @@ Print the current sand UDGs to the screen buffer.
 <td class="asm-label"></td>
 <td class="address-1"><span id="55550"></span>55550</td>
 <td class="instruction">CALL <a href="54099.html">GoldfishGame_PrintColourUDG</a></td>
-<td class="comment-1" rowspan="1">Call <a href="54099.html">GoldfishGame_PrintColourUDG</a>.</td>
+<td class="comment-1" rowspan="1">Print this colour UDG using <a href="54099.html">GoldfishGame_PrintColourUDG</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -278,34 +278,41 @@ Now move all the UDGs one pixel to the right. The next time this routine is call
 <td class="comment-1" rowspan="1">Stash <span class="register">AF</span> on the stack.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="55580"></span>
+<div class="comments">
+<div class="paragraph">
+Rotate this pixel row right across all 32 sand UDGs.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">AnimateSandUDG_Loop</td>
 <td class="address-2"><span id="55580"></span>55580</td>
 <td class="instruction">POP AF</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">AF</span> from the stack.</td>
+<td class="comment-1" rowspan="3">Rotate the next UDG byte right through the carry.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="55581"></span>55581</td>
 <td class="instruction">RR (HL)</td>
-<td class="comment-1" rowspan="1">Rotate *<span class="register">HL</span> right.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="55583"></span>55583</td>
 <td class="instruction">PUSH AF</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">AF</span> on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="55584"></span>55584</td>
 <td class="instruction">ADD HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="2">Step on to the next UDG and loop back to <a href="55522.html#55580">AnimateSandUDG_Loop</a> until the row is done.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="55585"></span>55585</td>
 <td class="instruction">DJNZ <a href="55522.html#55580">AnimateSandUDG_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="55522.html#55580">AnimateSandUDG_Loop</a> until counter is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -356,7 +363,7 @@ Next: <a href="55594.html">55594</a>
 </table>
 <footer>
 <div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird &copy; 2025 ArcadeGeek LTD.</div>
+<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.1.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/D8E2.html">Switch to hexadecimal</a>.</div>

@@ -55,6 +55,9 @@ Used by the routine at <a href="CE41.html">GoldfishGame</a>.
 </tr>
 </table>
 </div>
+<div class="paragraph">
+Every other frame, scroll the on-screen boats one pixel left.
+</div>
 </div>
 </td>
 </tr>
@@ -74,25 +77,35 @@ Used by the routine at <a href="CE41.html">GoldfishGame</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="d8a7"></span>D8A7</td>
 <td class="instruction">RET Z</td>
-<td class="comment-1" rowspan="1">Return if the result is zero.</td>
+<td class="comment-1" rowspan="1">Return if this is a skipped frame.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d8a8"></span>
+<div class="comments">
+<div class="paragraph">
+Walk the top third of the display: eight pixel-row groups, then eight scanlines in each group.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d8a8"></span>D8A8</td>
 <td class="instruction">LD DE,$4000</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=4000 (screen buffer location).</td>
+<td class="comment-1" rowspan="1"><span class="register">DE</span>=4000 (top of the screen).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d8ab"></span>D8AB</td>
 <td class="instruction">LD B,$08</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=08.</td>
+<td class="comment-1" rowspan="1"><span class="register">B</span>=08 (pixel-row groups).</td>
 </tr>
 <tr>
-<td class="asm-label">GoldfishGame_AnimateBoats_0</td>
+<td class="asm-label">GoldfishGame_AnimateBoats_BoatLoop</td>
 <td class="address-2"><span id="d8ad"></span>D8AD</td>
 <td class="instruction">PUSH BC</td>
-<td class="comment-1" rowspan="2">Stash <span class="register">BC</span> and <span class="register">DE</span> on the stack.</td>
+<td class="comment-1" rowspan="2">Stash the group counter and the scanline pointer on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -103,13 +116,13 @@ Used by the routine at <a href="CE41.html">GoldfishGame</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="d8af"></span>D8AF</td>
 <td class="instruction">LD B,$08</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=08.</td>
+<td class="comment-1" rowspan="1"><span class="register">B</span>=08 (scanlines in this group).</td>
 </tr>
 <tr>
-<td class="asm-label">GoldfishGame_AnimateBoats_1</td>
+<td class="asm-label">GoldfishGame_AnimateBoats_CopyLoop</td>
 <td class="address-2"><span id="d8b1"></span>D8B1</td>
 <td class="instruction">PUSH BC</td>
-<td class="comment-1" rowspan="2">Stash <span class="register">BC</span> and <span class="register">DE</span> on the stack.</td>
+<td class="comment-1" rowspan="2">Stash the scanline counter and pointer on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -120,73 +133,67 @@ Used by the routine at <a href="CE41.html">GoldfishGame</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="d8b3"></span>D8B3</td>
 <td class="instruction">LD A,(DE)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="2">Seed the carry with the leftmost pixel of this scanline.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d8b4"></span>D8B4</td>
 <td class="instruction">RL A</td>
-<td class="comment-1" rowspan="1">Rotate <span class="register">A</span> left.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d8b6"></span>D8B6</td>
 <td class="instruction">PUSH AF</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">AF</span> on the stack.</td>
+<td class="comment-1" rowspan="3">Point <span class="register">HL</span> at the rightmost byte of the scanline.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d8b7"></span>D8B7</td>
 <td class="instruction">LD HL,$001F</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=001F.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d8ba"></span>D8BA</td>
 <td class="instruction">ADD HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">DE</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d8bb"></span>D8BB</td>
 <td class="instruction">LD B,$20</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=20.</td>
+<td class="comment-1" rowspan="1"><span class="register">B</span>=20 (bytes in one scanline).</td>
 </tr>
 <tr>
-<td class="asm-label">GoldfishGame_AnimateBoats_2</td>
+<td class="asm-label">GoldfishGame_AnimateBoats_ByteLoop</td>
 <td class="address-2"><span id="d8bd"></span>D8BD</td>
 <td class="instruction">POP AF</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">AF</span> from the stack.</td>
+<td class="comment-1" rowspan="3">Rotate this screen byte left through the carry.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d8be"></span>D8BE</td>
 <td class="instruction">RL (HL)</td>
-<td class="comment-1" rowspan="1">Rotate *<span class="register">HL</span> left.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d8c0"></span>D8C0</td>
 <td class="instruction">PUSH AF</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">AF</span> on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d8c1"></span>D8C1</td>
 <td class="instruction">DEC HL</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="2">Step left one byte and loop back to <a href="D8A2.html#d8bd">GoldfishGame_AnimateBoats_ByteLoop</a> until the whole scanline has scrolled.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d8c2"></span>D8C2</td>
-<td class="instruction">DJNZ <a href="D8A2.html#d8bd">GoldfishGame_AnimateBoats_2</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="D8A2.html#d8bd">GoldfishGame_AnimateBoats_2</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="D8A2.html#d8bd">GoldfishGame_AnimateBoats_ByteLoop</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d8c4"></span>D8C4</td>
 <td class="instruction">POP AF</td>
-<td class="comment-1" rowspan="2">Restore <span class="register">AF</span> and <span class="register">DE</span> from the stack.</td>
+<td class="comment-1" rowspan="2">Restore the carry and the scanline pointer from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -197,37 +204,35 @@ Used by the routine at <a href="CE41.html">GoldfishGame</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="d8c6"></span>D8C6</td>
 <td class="instruction">LD HL,$0020</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=0020.</td>
+<td class="comment-1" rowspan="3">Move <span class="register">DE</span> on to the next scanline in this character row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d8c9"></span>D8C9</td>
 <td class="instruction">ADD HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">DE</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d8ca"></span>D8CA</td>
 <td class="instruction">EX DE,HL</td>
-<td class="comment-1" rowspan="1">Exchange the <span class="register">DE</span> and <span class="register">HL</span> registers.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d8cb"></span>D8CB</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">BC</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the scanline counter from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d8cc"></span>D8CC</td>
-<td class="instruction">DJNZ <a href="D8A2.html#d8b1">GoldfishGame_AnimateBoats_1</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="D8A2.html#d8b1">GoldfishGame_AnimateBoats_1</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="D8A2.html#d8b1">GoldfishGame_AnimateBoats_CopyLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the scanline counter and loop back to <a href="D8A2.html#d8b1">GoldfishGame_AnimateBoats_CopyLoop</a> until all 08 scanlines are done.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d8ce"></span>D8CE</td>
 <td class="instruction">POP DE</td>
-<td class="comment-1" rowspan="2">Restore <span class="register">DE</span> and <span class="register">BC</span> from the stack.</td>
+<td class="comment-1" rowspan="2">Restore the scanline pointer and group counter from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -238,13 +243,12 @@ Used by the routine at <a href="CE41.html">GoldfishGame</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="d8d0"></span>D8D0</td>
 <td class="instruction">INC D</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">D</span> by one.</td>
+<td class="comment-1" rowspan="2">Move to the next pixel-row group and loop back to <a href="D8A2.html#d8ad">GoldfishGame_AnimateBoats_BoatLoop</a> until all 08 groups are done.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d8d1"></span>D8D1</td>
-<td class="instruction">DJNZ <a href="D8A2.html#d8ad">GoldfishGame_AnimateBoats_0</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="D8A2.html#d8ad">GoldfishGame_AnimateBoats_0</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="D8A2.html#d8ad">GoldfishGame_AnimateBoats_BoatLoop</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -266,7 +270,7 @@ Next: <a href="D8D4.html">D8D4</a>
 </table>
 <footer>
 <div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird &copy; 2025 ArcadeGeek LTD.</div>
+<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.1.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/55458.html">Switch to decimal</a>.</div>

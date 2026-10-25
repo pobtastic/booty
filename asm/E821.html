@@ -156,7 +156,7 @@ Walk each lift in *<a href="5BE4.html">ReferenceLifts</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="e83d"></span>E83D</td>
 <td class="instruction">LD A,(IX+$04)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="E821.html#e946">Handler_Lifts_11</a> if this lift is not moving horizontally.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="E821.html#e946">Handler_Lifts_Stationary</a> if this lift is not moving horizontally.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -166,7 +166,7 @@ Walk each lift in *<a href="5BE4.html">ReferenceLifts</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e842"></span>E842</td>
-<td class="instruction">JP Z,<a href="E821.html#e946">Handler_Lifts_11</a></td>
+<td class="instruction">JP Z,<a href="E821.html#e946">Handler_Lifts_Stationary</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -327,7 +327,7 @@ Test whether the player is standing on this lift.
 <td class="asm-label"></td>
 <td class="address-1"><span id="e87c"></span>E87C</td>
 <td class="instruction">LD A,(IX+$02)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="E821.html#e884">Handler_Lifts_0</a> if the lift horizontal offset is higher than 02.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="E821.html#e884">Handler_Lifts_OverlapLoop</a> if the lift horizontal offset is higher than 02.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -337,7 +337,7 @@ Test whether the player is standing on this lift.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e881"></span>E881</td>
-<td class="instruction">JR NC,<a href="E821.html#e884">Handler_Lifts_0</a></td>
+<td class="instruction">JR NC,<a href="E821.html#e884">Handler_Lifts_OverlapLoop</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -346,7 +346,7 @@ Test whether the player is standing on this lift.
 <td class="comment-1" rowspan="1">Widen the overlap test by one.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Lifts_0</td>
+<td class="asm-label">Handler_Lifts_OverlapLoop</td>
 <td class="address-2"><span id="e884"></span>E884</td>
 <td class="instruction">LD A,(DE)</td>
 <td class="comment-1" rowspan="1"><span class="register">A</span>=a byte from the lower scanline.</td>
@@ -360,8 +360,8 @@ Test whether the player is standing on this lift.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e886"></span>E886</td>
-<td class="instruction">JR NZ,<a href="E821.html#e88e">Handler_Lifts_1</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="E821.html#e88e">Handler_Lifts_1</a> if the player overlaps this lift.</td>
+<td class="instruction">JR NZ,<a href="E821.html#e88e">Handler_Lifts_PlayerOnLift</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="E821.html#e88e">Handler_Lifts_PlayerOnLift</a> if the player overlaps this lift.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -378,8 +378,8 @@ Test whether the player is standing on this lift.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e88a"></span>E88A</td>
-<td class="instruction">DJNZ <a href="E821.html#e884">Handler_Lifts_0</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="E821.html#e884">Handler_Lifts_0</a> until the whole lift width has been tested.</td>
+<td class="instruction">DJNZ <a href="E821.html#e884">Handler_Lifts_OverlapLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="E821.html#e884">Handler_Lifts_OverlapLoop</a> until the whole lift width has been tested.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -388,7 +388,7 @@ Test whether the player is standing on this lift.
 <td class="comment-1" rowspan="1">Jump to <a href="E821.html#e8b5">Handler_Lifts_Next</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Lifts_1</td>
+<td class="asm-label">Handler_Lifts_PlayerOnLift</td>
 <td class="address-2"><span id="e88e"></span>E88E</td>
 <td class="instruction">LD A,$02</td>
 <td class="comment-1" rowspan="2">Set *<a href="E820.html">FlagLiftCollision</a>; the player is on this lift.</td>
@@ -402,7 +402,7 @@ Test whether the player is standing on this lift.
 <td class="asm-label"></td>
 <td class="address-1"><span id="e893"></span>E893</td>
 <td class="instruction">LD A,(IX+$04)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="E821.html#e8a4">Handler_Lifts_2</a> if this lift is not moving horizontally.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="E821.html#e8a4">Handler_Lifts_NudgeVertical</a> if this lift is not moving horizontally.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -412,7 +412,7 @@ Test whether the player is standing on this lift.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e898"></span>E898</td>
-<td class="instruction">JR Z,<a href="E821.html#e8a4">Handler_Lifts_2</a></td>
+<td class="instruction">JR Z,<a href="E821.html#e8a4">Handler_Lifts_NudgeVertical</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -429,7 +429,7 @@ Test whether the player is standing on this lift.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e89d"></span>E89D</td>
-<td class="instruction">CALL Z,<a href="E821.html#e92e">Handler_Lifts_8</a></td>
+<td class="instruction">CALL Z,<a href="E821.html#e92e">Handler_Lifts_NudgePlayerRight</a></td>
 <td class="comment-1" rowspan="1">Nudge the player right if the overlap is solid.</td>
 </tr>
 <tr>
@@ -441,11 +441,11 @@ Test whether the player is standing on this lift.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e8a1"></span>E8A1</td>
-<td class="instruction">CALL NZ,<a href="E821.html#e926">Handler_Lifts_7</a></td>
+<td class="instruction">CALL NZ,<a href="E821.html#e926">Handler_Lifts_NudgePlayerLeft</a></td>
 <td class="comment-1" rowspan="1">Nudge the player left if the overlap is not solid.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Lifts_2</td>
+<td class="asm-label">Handler_Lifts_NudgeVertical</td>
 <td class="address-2"><span id="e8a4"></span>E8A4</td>
 <td class="instruction">LD A,(IX+$05)</td>
 <td class="comment-1" rowspan="3">Jump to <a href="E821.html#e8b5">Handler_Lifts_Next</a> if this lift is not moving vertically.</td>
@@ -475,7 +475,7 @@ Test whether the player is standing on this lift.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e8ae"></span>E8AE</td>
-<td class="instruction">CALL Z,<a href="E821.html#e93e">Handler_Lifts_10</a></td>
+<td class="instruction">CALL Z,<a href="E821.html#e93e">Handler_Lifts_NudgePlayerDown</a></td>
 <td class="comment-1" rowspan="1">Nudge the player down if the overlap is solid.</td>
 </tr>
 <tr>
@@ -487,7 +487,7 @@ Test whether the player is standing on this lift.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e8b2"></span>E8B2</td>
-<td class="instruction">CALL NZ,<a href="E821.html#e936">Handler_Lifts_9</a></td>
+<td class="instruction">CALL NZ,<a href="E821.html#e936">Handler_Lifts_NudgePlayerUp</a></td>
 <td class="comment-1" rowspan="1">Nudge the player up if the overlap is not solid.</td>
 </tr>
 <tr>
@@ -516,7 +516,7 @@ Test whether the player is standing on this lift.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e8be"></span>E8BE</td>
-<td class="instruction">CALL Z,<a href="E821.html#e901">Handler_Lifts_5</a></td>
+<td class="instruction">CALL Z,<a href="E821.html#e901">Handler_Lifts_ReverseVertical</a></td>
 <td class="comment-1" rowspan="1">Reverse or clamp horizontal travel if it is stationary.</td>
 </tr>
 <tr>
@@ -528,7 +528,7 @@ Test whether the player is standing on this lift.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e8c2"></span>E8C2</td>
-<td class="instruction">CALL NZ,<a href="E821.html#e8dc">Handler_Lifts_3</a></td>
+<td class="instruction">CALL NZ,<a href="E821.html#e8dc">Handler_Lifts_ReverseHorizontal</a></td>
 <td class="comment-1" rowspan="1">Reverse or clamp horizontal travel if it is moving.</td>
 </tr>
 <tr>
@@ -589,10 +589,10 @@ Reverse horizontal travel when the lift hits a bound.
 </td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Lifts_3</td>
+<td class="asm-label">Handler_Lifts_ReverseHorizontal</td>
 <td class="address-2"><span id="e8dc"></span>E8DC</td>
 <td class="instruction">LD A,(IX+$04)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="E821.html#e8f2">Handler_Lifts_4</a> if the lift is moving right.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="E821.html#e8f2">Handler_Lifts_ReverseHorizontalRight</a> if the lift is moving right.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -602,7 +602,7 @@ Reverse horizontal travel when the lift hits a bound.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e8e1"></span>E8E1</td>
-<td class="instruction">JR Z,<a href="E821.html#e8f2">Handler_Lifts_4</a></td>
+<td class="instruction">JR Z,<a href="E821.html#e8f2">Handler_Lifts_ReverseHorizontalRight</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -649,7 +649,7 @@ Reverse horizontal travel when the lift hits a bound.
 <td class="comment-1" rowspan="1">Return.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Lifts_4</td>
+<td class="asm-label">Handler_Lifts_ReverseHorizontalRight</td>
 <td class="address-2"><span id="e8f2"></span>E8F2</td>
 <td class="instruction">LD A,(IX+$0C)</td>
 <td class="comment-1" rowspan="3">Return if the horizontal co-ordinate is not the right bound.</td>
@@ -703,10 +703,10 @@ Reverse vertical travel when the lift hits a bound.
 </td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Lifts_5</td>
+<td class="asm-label">Handler_Lifts_ReverseVertical</td>
 <td class="address-2"><span id="e901"></span>E901</td>
 <td class="instruction">LD A,(IX+$05)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="E821.html#e917">Handler_Lifts_6</a> if the lift is moving down.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="E821.html#e917">Handler_Lifts_ReverseVerticalDown</a> if the lift is moving down.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -716,7 +716,7 @@ Reverse vertical travel when the lift hits a bound.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e906"></span>E906</td>
-<td class="instruction">JR Z,<a href="E821.html#e917">Handler_Lifts_6</a></td>
+<td class="instruction">JR Z,<a href="E821.html#e917">Handler_Lifts_ReverseVerticalDown</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -763,7 +763,7 @@ Reverse vertical travel when the lift hits a bound.
 <td class="comment-1" rowspan="1">Return.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Lifts_6</td>
+<td class="asm-label">Handler_Lifts_ReverseVerticalDown</td>
 <td class="address-2"><span id="e917"></span>E917</td>
 <td class="instruction">LD A,(IX+$0C)</td>
 <td class="comment-1" rowspan="3">Return if the vertical co-ordinate is not the bottom bound.</td>
@@ -807,7 +807,7 @@ Reverse vertical travel when the lift hits a bound.
 <td class="comment-1" rowspan="1">Return.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Lifts_7</td>
+<td class="asm-label">Handler_Lifts_NudgePlayerLeft</td>
 <td class="address-2"><span id="e926"></span>E926</td>
 <td class="instruction">LD A,($F235)</td>
 <td class="comment-1" rowspan="3">Nudge the player's horizontal movement left.</td>
@@ -829,7 +829,7 @@ Reverse vertical travel when the lift hits a bound.
 <td class="comment-1" rowspan="1">Return.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Lifts_8</td>
+<td class="asm-label">Handler_Lifts_NudgePlayerRight</td>
 <td class="address-2"><span id="e92e"></span>E92E</td>
 <td class="instruction">LD A,($F235)</td>
 <td class="comment-1" rowspan="3">Nudge the player's horizontal movement right.</td>
@@ -851,7 +851,7 @@ Reverse vertical travel when the lift hits a bound.
 <td class="comment-1" rowspan="1">Return.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Lifts_9</td>
+<td class="asm-label">Handler_Lifts_NudgePlayerUp</td>
 <td class="address-2"><span id="e936"></span>E936</td>
 <td class="instruction">LD A,($F236)</td>
 <td class="comment-1" rowspan="3">Nudge the player's vertical movement up.</td>
@@ -873,7 +873,7 @@ Reverse vertical travel when the lift hits a bound.
 <td class="comment-1" rowspan="1">Return.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Lifts_10</td>
+<td class="asm-label">Handler_Lifts_NudgePlayerDown</td>
 <td class="address-2"><span id="e93e"></span>E93E</td>
 <td class="instruction">LD A,($F236)</td>
 <td class="comment-1" rowspan="3">Nudge the player's vertical movement down.</td>
@@ -905,7 +905,7 @@ Stationary lift: still test whether the player is standing on it.
 </td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Lifts_11</td>
+<td class="asm-label">Handler_Lifts_Stationary</td>
 <td class="address-2"><span id="e946"></span>E946</td>
 <td class="instruction">LD A,($F240)</td>
 <td class="comment-1" rowspan="1"><span class="register">A</span>=the player's previous vertical offset.</td>
@@ -952,7 +952,7 @@ Stationary lift: still test whether the player is standing on it.
 <td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">IX</span>+03.</td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="asm-label">Handler_Lifts_StationaryCompareOffset</td>
 <td class="address-1"><span id="e95b"></span>E95B</td>
 <td class="instruction">CP $00</td>
 <td class="comment-1" rowspan="1">Compare <span class="register">A</span> with 00.</td>
@@ -961,13 +961,13 @@ Stationary lift: still test whether the player is standing on it.
 <td class="asm-label"></td>
 <td class="address-1"><span id="e95d"></span>E95D</td>
 <td class="instruction">LD A,($F23F)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="F231.html#f23f">F23F</a>.</td>
+<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="F231.html#f23f">PlayerPreviousVerticalCoordinate</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e960"></span>E960</td>
-<td class="instruction">JR Z,<a href="E821.html#e963">Handler_Lifts_12</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="E821.html#e963">Handler_Lifts_12</a> if <span class="register">A</span> was equal to 00 on line <a href="E821.html#e95b">E95B</a>.</td>
+<td class="instruction">JR Z,<a href="E821.html#e963">Handler_Lifts_StationaryCompareRow</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="E821.html#e963">Handler_Lifts_StationaryCompareRow</a> if <span class="register">A</span> was equal to 00 on line <a href="E821.html#e95b">Handler_Lifts_StationaryCompareOffset</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -976,7 +976,7 @@ Stationary lift: still test whether the player is standing on it.
 <td class="comment-1" rowspan="1">Decrease <span class="register">A</span> by one.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Lifts_12</td>
+<td class="asm-label">Handler_Lifts_StationaryCompareRow</td>
 <td class="address-2"><span id="e963"></span>E963</td>
 <td class="instruction">SUB $02</td>
 <td class="comment-1" rowspan="1"><span class="register">A</span>-=02.</td>
@@ -1020,12 +1020,12 @@ Stationary lift: still test whether the player is standing on it.
 <td class="asm-label"></td>
 <td class="address-1"><span id="e973"></span>E973</td>
 <td class="instruction">CP $03</td>
-<td class="comment-1" rowspan="2">Call <a href="E821.html#e9b7">Handler_Lifts_16</a> if <span class="register">A</span> is equal to 03.</td>
+<td class="comment-1" rowspan="2">Call <a href="E821.html#e9b7">Handler_Lifts_ScanlineOffsetThree</a> if <span class="register">A</span> is equal to 03.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e975"></span>E975</td>
-<td class="instruction">CALL Z,<a href="E821.html#e9b7">Handler_Lifts_16</a></td>
+<td class="instruction">CALL Z,<a href="E821.html#e9b7">Handler_Lifts_ScanlineOffsetThree</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1043,12 +1043,12 @@ Stationary lift: still test whether the player is standing on it.
 <td class="asm-label"></td>
 <td class="address-1"><span id="e97a"></span>E97A</td>
 <td class="instruction">CP $02</td>
-<td class="comment-1" rowspan="2">Call <a href="E821.html#e9aa">Handler_Lifts_15</a> if <span class="register">A</span> is equal to 02.</td>
+<td class="comment-1" rowspan="2">Call <a href="E821.html#e9aa">Handler_Lifts_ScanlineOffsetTwo</a> if <span class="register">A</span> is equal to 02.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e97c"></span>E97C</td>
-<td class="instruction">CALL Z,<a href="E821.html#e9aa">Handler_Lifts_15</a></td>
+<td class="instruction">CALL Z,<a href="E821.html#e9aa">Handler_Lifts_ScanlineOffsetTwo</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1066,12 +1066,12 @@ Stationary lift: still test whether the player is standing on it.
 <td class="asm-label"></td>
 <td class="address-1"><span id="e981"></span>E981</td>
 <td class="instruction">CP $01</td>
-<td class="comment-1" rowspan="2">Call <a href="E821.html#e99b">Handler_Lifts_14</a> if <span class="register">A</span> is equal to 01.</td>
+<td class="comment-1" rowspan="2">Call <a href="E821.html#e99b">Handler_Lifts_ScanlineOffsetOne</a> if <span class="register">A</span> is equal to 01.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e983"></span>E983</td>
-<td class="instruction">CALL Z,<a href="E821.html#e99b">Handler_Lifts_14</a></td>
+<td class="instruction">CALL Z,<a href="E821.html#e99b">Handler_Lifts_ScanlineOffsetOne</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1083,12 +1083,12 @@ Stationary lift: still test whether the player is standing on it.
 <td class="asm-label"></td>
 <td class="address-1"><span id="e987"></span>E987</td>
 <td class="instruction">CP $00</td>
-<td class="comment-1" rowspan="2">Call <a href="E821.html#e9c2">Handler_Lifts_17</a> if <span class="register">A</span> is equal to 00.</td>
+<td class="comment-1" rowspan="2">Call <a href="E821.html#e9c2">Handler_Lifts_ScanlineOffsetZero</a> if <span class="register">A</span> is equal to 00.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e989"></span>E989</td>
-<td class="instruction">CALL Z,<a href="E821.html#e9c2">Handler_Lifts_17</a></td>
+<td class="instruction">CALL Z,<a href="E821.html#e9c2">Handler_Lifts_ScanlineOffsetZero</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1097,7 +1097,7 @@ Stationary lift: still test whether the player is standing on it.
 <td class="comment-1" rowspan="1"><span class="register">B</span>=*<span class="register">IX</span>+07.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Lifts_13</td>
+<td class="asm-label">Handler_Lifts_StationaryOverlapLoop</td>
 <td class="address-2"><span id="e98f"></span>E98F</td>
 <td class="instruction">LD A,(DE)</td>
 <td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">DE</span>.</td>
@@ -1111,8 +1111,8 @@ Stationary lift: still test whether the player is standing on it.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e991"></span>E991</td>
-<td class="instruction">JP NZ,<a href="E821.html#e88e">Handler_Lifts_1</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="E821.html#e88e">Handler_Lifts_1</a> if the result is not zero.</td>
+<td class="instruction">JP NZ,<a href="E821.html#e88e">Handler_Lifts_PlayerOnLift</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="E821.html#e88e">Handler_Lifts_PlayerOnLift</a> if the result is not zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1129,8 +1129,8 @@ Stationary lift: still test whether the player is standing on it.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e996"></span>E996</td>
-<td class="instruction">DJNZ <a href="E821.html#e98f">Handler_Lifts_13</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="E821.html#e98f">Handler_Lifts_13</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="E821.html#e98f">Handler_Lifts_StationaryOverlapLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="E821.html#e98f">Handler_Lifts_StationaryOverlapLoop</a> until counter is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1139,7 +1139,7 @@ Stationary lift: still test whether the player is standing on it.
 <td class="comment-1" rowspan="1">Jump to <a href="E821.html#e8b5">Handler_Lifts_Next</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Lifts_14</td>
+<td class="asm-label">Handler_Lifts_ScanlineOffsetOne</td>
 <td class="address-2"><span id="e99b"></span>E99B</td>
 <td class="instruction">CALL $0DD9</td>
 <td class="comment-1" rowspan="1">Call <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/0DD9.html">CL_SET</a>.</td>
@@ -1200,7 +1200,7 @@ Stationary lift: still test whether the player is standing on it.
 <td class="comment-1" rowspan="1">Return.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Lifts_15</td>
+<td class="asm-label">Handler_Lifts_ScanlineOffsetTwo</td>
 <td class="address-2"><span id="e9aa"></span>E9AA</td>
 <td class="instruction">CALL $0DD9</td>
 <td class="comment-1" rowspan="1">Call <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/0DD9.html">CL_SET</a>.</td>
@@ -1251,7 +1251,7 @@ Stationary lift: still test whether the player is standing on it.
 <td class="comment-1" rowspan="1">Return.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Lifts_16</td>
+<td class="asm-label">Handler_Lifts_ScanlineOffsetThree</td>
 <td class="address-2"><span id="e9b7"></span>E9B7</td>
 <td class="instruction">CALL $0DD9</td>
 <td class="comment-1" rowspan="1">Call <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/0DD9.html">CL_SET</a>.</td>
@@ -1292,7 +1292,7 @@ Stationary lift: still test whether the player is standing on it.
 <td class="comment-1" rowspan="1">Return.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Lifts_17</td>
+<td class="asm-label">Handler_Lifts_ScanlineOffsetZero</td>
 <td class="address-2"><span id="e9c2"></span>E9C2</td>
 <td class="instruction">PUSH BC</td>
 <td class="comment-1" rowspan="1">Stash <span class="register">BC</span> on the stack.</td>
@@ -1381,7 +1381,7 @@ Next: <a href="E9D9.html">E9D9</a>
 </table>
 <footer>
 <div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird &copy; 2025 ArcadeGeek LTD.</div>
+<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.1.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/59425.html">Switch to decimal</a>.</div>

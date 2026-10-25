@@ -204,10 +204,10 @@ Abort if a locked door already sits on that row.
 <td class="comment-1" rowspan="1"><span class="register">B</span>=the door-row to match.</td>
 </tr>
 <tr>
-<td class="asm-label">AnimalsEventTiming_0</td>
+<td class="asm-label">AnimalsEventTiming_ScanDoors</td>
 <td class="address-2"><span id="e156"></span>E156</td>
 <td class="instruction">LD A,(IX+$00)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="E12A.html#e172">AnimalsEventTiming_2</a> if this entry is the terminator (FF).</td>
+<td class="comment-1" rowspan="3">Jump to <a href="E12A.html#e172">AnimalsEventTiming_ChooseSide</a> if this entry is the terminator (FF).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -217,13 +217,13 @@ Abort if a locked door already sits on that row.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e15b"></span>E15B</td>
-<td class="instruction">JR Z,<a href="E12A.html#e172">AnimalsEventTiming_2</a></td>
+<td class="instruction">JR Z,<a href="E12A.html#e172">AnimalsEventTiming_ChooseSide</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e15d"></span>E15D</td>
 <td class="instruction">LD A,(IX+$01)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="E12A.html#e16b">AnimalsEventTiming_1</a> if this door's vertical is not the match row.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="E12A.html#e16b">AnimalsEventTiming_NextDoor</a> if this door's vertical is not the match row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -233,7 +233,7 @@ Abort if a locked door already sits on that row.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e161"></span>E161</td>
-<td class="instruction">JR NZ,<a href="E12A.html#e16b">AnimalsEventTiming_1</a></td>
+<td class="instruction">JR NZ,<a href="E12A.html#e16b">AnimalsEventTiming_NextDoor</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -252,7 +252,7 @@ Abort if a locked door already sits on that row.
 <td class="instruction">JP NZ,<a href="E118.html">AbortAnimalEvent</a></td>
 </tr>
 <tr>
-<td class="asm-label">AnimalsEventTiming_1</td>
+<td class="asm-label">AnimalsEventTiming_NextDoor</td>
 <td class="address-2"><span id="e16b"></span>E16B</td>
 <td class="instruction">LD DE,$0006</td>
 <td class="comment-1" rowspan="2">Move <span class="register">IX</span> on to the next six-byte door entry.</td>
@@ -265,11 +265,11 @@ Abort if a locked door already sits on that row.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e170"></span>E170</td>
-<td class="instruction">JR <a href="E12A.html#e156">AnimalsEventTiming_0</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="E12A.html#e156">AnimalsEventTiming_0</a>.</td>
+<td class="instruction">JR <a href="E12A.html#e156">AnimalsEventTiming_ScanDoors</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="E12A.html#e156">AnimalsEventTiming_ScanDoors</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">AnimalsEventTiming_2</td>
+<td class="asm-label">AnimalsEventTiming_ChooseSide</td>
 <td class="address-2"><span id="e172"></span>E172</td>
 <td class="instruction">LD IX,$F31C</td>
 <td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="F31C.html">TableAnimalAttributes</a>.</td>
@@ -299,8 +299,8 @@ Choose whether the animal enters from the left or the right.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e17b"></span>E17B</td>
-<td class="instruction">JR Z,<a href="E12A.html#e197">AnimalsEventTiming_3</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="E12A.html#e197">AnimalsEventTiming_3</a> if the animal should enter from the right.</td>
+<td class="instruction">JR Z,<a href="E12A.html#e197">AnimalsEventTiming_EnterFromRight</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="E12A.html#e197">AnimalsEventTiming_EnterFromRight</a> if the animal should enter from the right.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -351,8 +351,8 @@ Enter from the left, moving left.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e195"></span>E195</td>
-<td class="instruction">JR <a href="E12A.html#e1af">AnimalsEventTiming_4</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="E12A.html#e1af">AnimalsEventTiming_4</a>.</td>
+<td class="instruction">JR <a href="E12A.html#e1af">AnimalsEventTiming_ChooseSpecies</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="E12A.html#e1af">AnimalsEventTiming_ChooseSpecies</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -365,7 +365,7 @@ Enter from the right, moving right.
 </td>
 </tr>
 <tr>
-<td class="asm-label">AnimalsEventTiming_3</td>
+<td class="asm-label">AnimalsEventTiming_EnterFromRight</td>
 <td class="address-2"><span id="e197"></span>E197</td>
 <td class="instruction">LD (IX+$00),$25</td>
 <td class="comment-1" rowspan="1">Write the right-hand column (25) to the horizontal co-ordinate.</td>
@@ -411,7 +411,7 @@ Choose a rat or a bird.
 </td>
 </tr>
 <tr>
-<td class="asm-label">AnimalsEventTiming_4</td>
+<td class="asm-label">AnimalsEventTiming_ChooseSpecies</td>
 <td class="address-2"><span id="e1af"></span>E1AF</td>
 <td class="instruction">CALL <a href="E349.html">GetRandomNumber</a></td>
 <td class="comment-1" rowspan="1">Call <a href="E349.html">GetRandomNumber</a>.</td>
@@ -425,8 +425,8 @@ Choose a rat or a bird.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e1b4"></span>E1B4</td>
-<td class="instruction">JR Z,<a href="E12A.html#e1fe">AnimalsEventTiming_6</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="E12A.html#e1fe">AnimalsEventTiming_6</a> if this should be a bird.</td>
+<td class="instruction">JR Z,<a href="E12A.html#e1fe">AnimalsEventTiming_SpawnBird</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="E12A.html#e1fe">AnimalsEventTiming_SpawnBird</a> if this should be a bird.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -484,7 +484,7 @@ Spawn a rat on the chosen row, but only if that scanline is empty.
 <td class="comment-1" rowspan="1"><span class="register">B</span>=20 (one character row).</td>
 </tr>
 <tr>
-<td class="asm-label">AnimalsEventTiming_5</td>
+<td class="asm-label">AnimalsEventTiming_CopyScreenLoop</td>
 <td class="address-2"><span id="e1c4"></span>E1C4</td>
 <td class="instruction">LD A,(HL)</td>
 <td class="comment-1" rowspan="1">Fetch a screen byte.</td>
@@ -509,8 +509,8 @@ Spawn a rat on the chosen row, but only if that scanline is empty.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e1cb"></span>E1CB</td>
-<td class="instruction">DJNZ <a href="E12A.html#e1c4">AnimalsEventTiming_5</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="E12A.html#e1c4">AnimalsEventTiming_5</a> until the whole row has been tested.</td>
+<td class="instruction">DJNZ <a href="E12A.html#e1c4">AnimalsEventTiming_CopyScreenLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="E12A.html#e1c4">AnimalsEventTiming_CopyScreenLoop</a> until the whole row has been tested.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -628,7 +628,7 @@ Spawn a bird three rows below the chosen spawn row.
 </td>
 </tr>
 <tr>
-<td class="asm-label">AnimalsEventTiming_6</td>
+<td class="asm-label">AnimalsEventTiming_SpawnBird</td>
 <td class="address-2"><span id="e1fe"></span>E1FE</td>
 <td class="instruction">POP HL</td>
 <td class="comment-1" rowspan="1">Restore the spawn-row pointer from the stack.</td>
@@ -750,7 +750,7 @@ Next: <a href="E22D.html">E22D</a>
 </table>
 <footer>
 <div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird &copy; 2025 ArcadeGeek LTD.</div>
+<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.1.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/57642.html">Switch to decimal</a>.</div>

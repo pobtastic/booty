@@ -75,31 +75,29 @@ Fill the air gauge back up to maximum.
 <td class="asm-label"></td>
 <td class="address-1"><span id="d063"></span>D063</td>
 <td class="instruction">LD B,$0A</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=0A.</td>
+<td class="comment-1" rowspan="1"><span class="register">B</span>=0A (outer tone repeats).</td>
 </tr>
 <tr>
-<td class="asm-label">GoldfishGame_RefillOxygen_0</td>
+<td class="asm-label">GoldfishGame_RefillOxygen_ToneLoop</td>
 <td class="address-2"><span id="d065"></span>D065</td>
 <td class="instruction">PUSH BC</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">BC</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the remaining tone count on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d066"></span>D066</td>
 <td class="instruction">LD A,$15</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=15.</td>
+<td class="comment-1" rowspan="3">Point <span class="register">BC</span> at the speaker and load a long delay.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d068"></span>D068</td>
 <td class="instruction">LD C,$FE</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=FE.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d06a"></span>D06A</td>
 <td class="instruction">LD B,$FF</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=FF.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -117,91 +115,88 @@ Fill the air gauge back up to maximum.
 <td class="asm-label"></td>
 <td class="address-1"><span id="d06c"></span>D06C</td>
 <td class="instruction">OUT (C),A</td>
-<td class="comment-1" rowspan="1">Send <span class="register">A</span> to the speaker port.</td>
+<td class="comment-1" rowspan="1">Click the speaker.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d06e"></span>D06E</td>
 <td class="instruction">CALL <a href="D8D4.html">UpdateAnimationCounter</a></td>
-<td class="comment-1" rowspan="1">Call <a href="D8D4.html">UpdateAnimationCounter</a>.</td>
+<td class="comment-1" rowspan="2">Use the animation seed as an inner delay count.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d071"></span>D071</td>
 <td class="instruction">LD B,A</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=<span class="register">A</span>.</td>
 </tr>
 <tr>
-<td class="asm-label">GoldfishGame_RefillOxygen_1</td>
+<td class="asm-label">GoldfishGame_RefillOxygen_InnerDelay</td>
 <td class="address-2"><span id="d072"></span>D072</td>
-<td class="instruction">DJNZ <a href="D05B.html#d072">GoldfishGame_RefillOxygen_1</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="D05B.html#d072">GoldfishGame_RefillOxygen_1</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="D05B.html#d072">GoldfishGame_RefillOxygen_InnerDelay</a></td>
+<td class="comment-1" rowspan="1">Spin until that delay count is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d074"></span>D074</td>
 <td class="instruction">CALL <a href="D8D4.html">UpdateAnimationCounter</a></td>
-<td class="comment-1" rowspan="1">Call <a href="D8D4.html">UpdateAnimationCounter</a>.</td>
+<td class="comment-1" rowspan="2">Use the animation seed as a pause count.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d077"></span>D077</td>
 <td class="instruction">LD B,A</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=<span class="register">A</span>.</td>
 </tr>
 <tr>
-<td class="asm-label">GoldfishGame_RefillOxygen_2</td>
+<td class="asm-label">GoldfishGame_RefillOxygen_PauseLoop</td>
 <td class="address-2"><span id="d078"></span>D078</td>
 <td class="instruction">LD A,$05</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=05.</td>
+<td class="comment-1" rowspan="1"><span class="register">A</span>=05 (quieter click).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d07a"></span>D07A</td>
 <td class="instruction">PUSH BC</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">BC</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the pause count on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d07b"></span>D07B</td>
 <td class="instruction">LD C,$FE</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=FE.</td>
+<td class="comment-1" rowspan="2">Point <span class="register">BC</span> at the speaker.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d07d"></span>D07D</td>
 <td class="instruction">LD B,$FF</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=FF.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d07f"></span>D07F</td>
 <td class="instruction">OUT (C),A</td>
-<td class="comment-1" rowspan="1">Send <span class="register">A</span> to the speaker port.</td>
+<td class="comment-1" rowspan="1">Click the speaker.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d081"></span>D081</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">BC</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the pause count from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d082"></span>D082</td>
-<td class="instruction">DJNZ <a href="D05B.html#d078">GoldfishGame_RefillOxygen_2</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="D05B.html#d078">GoldfishGame_RefillOxygen_2</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="D05B.html#d078">GoldfishGame_RefillOxygen_PauseLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the pause count and loop back to <a href="D05B.html#d078">GoldfishGame_RefillOxygen_PauseLoop</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d084"></span>D084</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">BC</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the tone count from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d085"></span>D085</td>
-<td class="instruction">DJNZ <a href="D05B.html#d065">GoldfishGame_RefillOxygen_0</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="D05B.html#d065">GoldfishGame_RefillOxygen_0</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="D05B.html#d065">GoldfishGame_RefillOxygen_ToneLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the tone count and loop back to <a href="D05B.html#d065">GoldfishGame_RefillOxygen_ToneLoop</a> until every tone is played.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -223,7 +218,7 @@ Next: <a href="D08A.html">D08A</a>
 </table>
 <footer>
 <div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird &copy; 2025 ArcadeGeek LTD.</div>
+<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.1.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/53339.html">Switch to decimal</a>.</div>

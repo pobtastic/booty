@@ -133,7 +133,7 @@ Pause to let the message sink in...
 <td class="asm-label">UserDefinedKeys_PauseLoop</td>
 <td class="address-2"><span id="53663"></span>53663</td>
 <td class="instruction">PUSH BC</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">BC</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the pause count on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -145,13 +145,13 @@ Pause to let the message sink in...
 <td class="asm-label"></td>
 <td class="address-1"><span id="53667"></span>53667</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">BC</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the pause count from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="53668"></span>53668</td>
 <td class="instruction">DJNZ <a href="53640.html#53663">UserDefinedKeys_PauseLoop</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="53640.html#53663">UserDefinedKeys_PauseLoop</a> until counter is zero.</td>
+<td class="comment-1" rowspan="1">Decrease the pause count and loop back to <a href="53640.html#53663">UserDefinedKeys_PauseLoop</a> until all 10 pauses are done.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -337,7 +337,7 @@ A small pause loop to give the user a chance to release the key.
 <td class="asm-label">UserDefinedKeys_Debounce</td>
 <td class="address-2"><span id="53723"></span>53723</td>
 <td class="instruction">PUSH BC</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">BC</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the pause count on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -349,13 +349,13 @@ A small pause loop to give the user a chance to release the key.
 <td class="asm-label"></td>
 <td class="address-1"><span id="53727"></span>53727</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">BC</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the pause count from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="53728"></span>53728</td>
 <td class="instruction">DJNZ <a href="53640.html#53723">UserDefinedKeys_Debounce</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="53640.html#53723">UserDefinedKeys_Debounce</a> until counter is zero.</td>
+<td class="comment-1" rowspan="1">Decrease the pause count and loop back to <a href="53640.html#53723">UserDefinedKeys_Debounce</a> until the key can be released.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -615,7 +615,7 @@ Next: <a href="53772.html">53772</a>
 </table>
 <footer>
 <div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird &copy; 2025 ArcadeGeek LTD.</div>
+<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.1.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/D188.html">Switch to hexadecimal</a>.</div>

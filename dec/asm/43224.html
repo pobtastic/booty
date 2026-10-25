@@ -79,19 +79,18 @@ Clear the room buffer.
 <td class="asm-label"></td>
 <td class="address-1"><span id="43229"></span>43229</td>
 <td class="instruction">LD BC,800</td>
-<td class="comment-1" rowspan="1">Set a counter in <span class="register">BC</span> with the length of the room buffer (800 bytes).</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at <a href="41412.html">BufferRoom</a> and count 800 bytes.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43232"></span>43232</td>
 <td class="instruction">LD HL,41412</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="41412.html">BufferRoom</a>.</td>
 </tr>
 <tr>
 <td class="asm-label">ClearRoomBuffer_Loop</td>
 <td class="address-2"><span id="43235"></span>43235</td>
 <td class="instruction">LD A,0</td>
-<td class="comment-1" rowspan="2">Write 0 to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="7">Write 0 to the next byte and loop back until the room buffer is clear.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -102,19 +101,16 @@ Clear the room buffer.
 <td class="asm-label"></td>
 <td class="address-1"><span id="43238"></span>43238</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment the room buffer pointer by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43239"></span>43239</td>
 <td class="instruction">DEC BC</td>
-<td class="comment-1" rowspan="1">Decrease the room buffer counter by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43240"></span>43240</td>
 <td class="instruction">LD A,B</td>
-<td class="comment-1" rowspan="3">Jump to <a href="43224.html#43235">ClearRoomBuffer_Loop</a> until the room buffer counter is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -218,7 +214,7 @@ Next: <a href="43264.html">43264</a>
 </table>
 <footer>
 <div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird &copy; 2025 ArcadeGeek LTD.</div>
+<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.1.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/A8D8.html">Switch to hexadecimal</a>.</div>

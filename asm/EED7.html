@@ -42,7 +42,7 @@ Next: <a href="F001.html">F001</a>
 Used by the routines at <a href="E22D.html">Handler_Animals</a>, <a href="E821.html">Handler_Lifts</a>, <a href="EBD8.html">Handler_Player</a> and <a href="F001.html">Handler_Pirates</a>.
 </div>
 <div class="paragraph">
-Pixel-shifts a sprite into a working buffer and prints it. Clone of <a href="D647.html">GoldfishGame_PrintShiftedSprite</a>.
+Copies the blank tiles from <a href="A06C.html">Graphics_MaskSprite</a> into <a href="A0EC.html">Working_Shift_Buffer</a>, bit-rotates the sprite into that buffer by its sub-cell offsets, then prints the result. Clone of <a href="D647.html">GoldfishGame_PrintShiftedSprite</a>.
 </div>
 </div>
 <table class="input">
@@ -57,28 +57,45 @@ Pixel-shifts a sprite into a working buffer and prints it. Clone of <a href="D64
 </td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="eed7"></span>
+<div class="comments">
+<div class="paragraph">
+Clear the working shift buffer to blank tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">PrintShiftedSprite</td>
 <td class="address-2"><span id="eed7"></span>EED7</td>
 <td class="instruction">LD DE,$A0EC</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=<a href="A06C.html#a0ec">A0EC</a> (working shift buffer).</td>
+<td class="comment-1" rowspan="4">Copy 80 blank tiles from <a href="A06C.html">Graphics_MaskSprite</a> to <a href="A0EC.html">Working_Shift_Buffer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eeda"></span>EEDA</td>
 <td class="instruction">LD HL,$A06C</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="A06C.html">Graphics_MaskSprite</a> (blank source tiles).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eedd"></span>EEDD</td>
 <td class="instruction">LD BC,$0080</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=0080.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eee0"></span>EEE0</td>
 <td class="instruction">LDIR</td>
-<td class="comment-1" rowspan="1">Copy the blank tiles into the working shift buffer.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="eee2"></span>
+<div class="comments">
+<div class="paragraph">
+Set the print colour and keep the current character set.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -111,67 +128,68 @@ Pixel-shifts a sprite into a working buffer and prints it. Clone of <a href="D64
 <td class="asm-label"></td>
 <td class="address-1"><span id="eeec"></span>EEEC</td>
 <td class="instruction">PUSH HL</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">HL</span> on the stack.</td>
+<td class="comment-1" rowspan="3">Stash the character set, <span class="register">IY</span> and the sprite slot on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eeed"></span>EEED</td>
 <td class="instruction">PUSH IY</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">IY</span> on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eeef"></span>EEEF</td>
 <td class="instruction">PUSH IX</td>
-<td class="comment-1" rowspan="1">Stash the sprite slot on the stack.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="eef1"></span>
+<div class="comments">
+<div class="paragraph">
+Point <span class="register">HL</span> at this frame's source UDGs.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eef1"></span>EEF1</td>
 <td class="instruction">LD E,(IX+$06)</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=the sprite frame ID.</td>
+<td class="comment-1" rowspan="8"><span class="register">DE</span>=the sprite frame ID*08.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eef4"></span>EEF4</td>
 <td class="instruction">LD D,$00</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=00.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eef6"></span>EEF6</td>
 <td class="instruction">SLA E</td>
-<td class="comment-1" rowspan="1">Shift <span class="register">E</span> left (with carry).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eef8"></span>EEF8</td>
 <td class="instruction">RL D</td>
-<td class="comment-1" rowspan="1">Rotate <span class="register">D</span> left.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eefa"></span>EEFA</td>
 <td class="instruction">SLA E</td>
-<td class="comment-1" rowspan="1">Shift <span class="register">E</span> left (with carry).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eefc"></span>EEFC</td>
 <td class="instruction">RL D</td>
-<td class="comment-1" rowspan="1">Rotate <span class="register">D</span> left.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eefe"></span>EEFE</td>
 <td class="instruction">SLA E</td>
-<td class="comment-1" rowspan="1">Shift <span class="register">E</span> left (with carry).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef00"></span>EF00</td>
 <td class="instruction">RL D</td>
-<td class="comment-1" rowspan="1">Rotate <span class="register">D</span> left.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -180,28 +198,45 @@ Pixel-shifts a sprite into a working buffer and prints it. Clone of <a href="D64
 <td class="comment-1" rowspan="1">Add that offset to the current character set.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="ef03"></span>
+<div class="comments">
+<div class="paragraph">
+Count how many bit-pairs to rotate (horizontal offset+01).
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef03"></span>EF03</td>
 <td class="instruction">LD B,(IX+$02)</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=the horizontal offset.</td>
+<td class="comment-1" rowspan="4">Write the pixel-shift count to *<a href="F332.html">SpritePixelShift</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef06"></span>EF06</td>
 <td class="instruction">INC B</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">B</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef07"></span>EF07</td>
 <td class="instruction">LD C,$00</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=00.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef09"></span>EF09</td>
 <td class="instruction">LD ($F332),BC</td>
-<td class="comment-1" rowspan="1">Write the pixel-shift count to *<a href="F332.html">SpritePixelShift</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ef0d"></span>
+<div class="comments">
+<div class="paragraph">
+Fetch the sprite size.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -216,22 +251,30 @@ Pixel-shifts a sprite into a working buffer and prints it. Clone of <a href="D64
 <td class="comment-1" rowspan="1"><span class="register">D</span>=the sprite height.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="ef13"></span>
+<div class="comments">
+<div class="paragraph">
+Point <span class="register">IY</span> one character column beyond the sprite so the bits rotated out of the current column land in the next one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef13"></span>EF13</td>
 <td class="instruction">LD A,D</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">D</span>.</td>
+<td class="comment-1" rowspan="9">Point <span class="register">IY</span> at the overflow column in the shift buffer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef14"></span>EF14</td>
 <td class="instruction">INC A</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">A</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef15"></span>EF15</td>
 <td class="instruction">SLA A</td>
-<td class="comment-1" rowspan="3">Shift <span class="register">A</span> left three positions (with carry).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -247,73 +290,84 @@ Pixel-shifts a sprite into a working buffer and prints it. Clone of <a href="D64
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef1b"></span>EF1B</td>
 <td class="instruction">LD C,A</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=<span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef1c"></span>EF1C</td>
 <td class="instruction">LD B,$00</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=00.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef1e"></span>EF1E</td>
 <td class="instruction">LD IY,$A0F4</td>
-<td class="comment-1" rowspan="1"><span class="register">IY</span>=<a href="A06C.html#a0f4">A0F4</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef22"></span>EF22</td>
 <td class="instruction">ADD IY,BC</td>
-<td class="comment-1" rowspan="1"><span class="register">IY</span>+=<span class="register">BC</span>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ef24"></span>
+<div class="comments">
+<div class="paragraph">
+Byte width of one source pixel-row, for stepping <span class="register">HL</span>.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef24"></span>EF24</td>
 <td class="instruction">LD C,E</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=<span class="register">E</span>.</td>
+<td class="comment-1" rowspan="6">Write the source row stride to *<a href="F33C.html">SpriteShiftWidth</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef25"></span>EF25</td>
 <td class="instruction">SLA C</td>
-<td class="comment-1" rowspan="1">Shift <span class="register">C</span> left (with carry).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef27"></span>EF27</td>
 <td class="instruction">SLA C</td>
-<td class="comment-1" rowspan="1">Shift <span class="register">C</span> left (with carry).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef29"></span>EF29</td>
 <td class="instruction">SLA C</td>
-<td class="comment-1" rowspan="1">Shift <span class="register">C</span> left (with carry).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef2b"></span>EF2B</td>
 <td class="instruction">LD B,$00</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=00.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef2d"></span>EF2D</td>
 <td class="instruction">LD ($F33C),BC</td>
-<td class="comment-1" rowspan="1">Write <span class="register">BC</span> to *<a href="F33C.html">SpriteShiftWidth</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef31"></span>EF31</td>
 <td class="instruction">LD IX,$A0F4</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="A06C.html#a0f4">A0F4</a>.</td>
+<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="A0EC.html#a0f4">Working_Shift_Output</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">PrintShiftedSprite_0</td>
+<td class="routine-comment" colspan="5">
+<span id="ef35"></span>
+<div class="comments">
+<div class="paragraph">
+For each source column, rotate 08 pixel rows into the current and next buffer columns.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrintShiftedSprite_ColumnLoop</td>
 <td class="address-2"><span id="ef35"></span>EF35</td>
 <td class="instruction">PUSH HL</td>
-<td class="comment-1" rowspan="3">Stash <span class="register">HL</span>, <span class="register">DE</span> and <span class="register">HL</span> on the stack.</td>
+<td class="comment-1" rowspan="2">Stash the source-column pointer and the remaining size on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -321,129 +375,132 @@ Pixel-shifts a sprite into a working buffer and prints it. Clone of <a href="D64
 <td class="instruction">PUSH DE</td>
 </tr>
 <tr>
-<td class="asm-label">PrintShiftedSprite_1</td>
+<td class="asm-label">PrintShiftedSprite_RowLoop</td>
 <td class="address-2"><span id="ef37"></span>EF37</td>
 <td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the source pointer on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef38"></span>EF38</td>
 <td class="instruction">LD B,$08</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=08.</td>
+<td class="comment-1" rowspan="1"><span class="register">B</span>=08 (pixel rows).</td>
 </tr>
 <tr>
-<td class="asm-label">PrintShiftedSprite_2</td>
+<td class="asm-label">PrintShiftedSprite_CopyLoop</td>
 <td class="address-2"><span id="ef3a"></span>EF3A</td>
 <td class="instruction">PUSH BC</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">BC</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the pixel-row counter on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef3b"></span>EF3B</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="2">Fetch the source byte and the pixel-shift count.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef3c"></span>EF3C</td>
 <td class="instruction">LD BC,($F332)</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=*<a href="F332.html">SpritePixelShift</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">PrintShiftedSprite_3</td>
+<td class="routine-comment" colspan="5">
+<span id="ef40"></span>
+<div class="comments">
+<div class="paragraph">
+Rotate two pixels per pass into the overflow byte.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrintShiftedSprite_ShiftLoop</td>
 <td class="address-2"><span id="ef40"></span>EF40</td>
 <td class="instruction">SLA A</td>
-<td class="comment-1" rowspan="1">Shift <span class="register">A</span> left (with carry).</td>
+<td class="comment-1" rowspan="4">Shift two pixels from the source byte into the overflow byte.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef42"></span>EF42</td>
 <td class="instruction">RL C</td>
-<td class="comment-1" rowspan="1">Rotate <span class="register">C</span> left.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef44"></span>EF44</td>
 <td class="instruction">SLA A</td>
-<td class="comment-1" rowspan="1">Shift <span class="register">A</span> left (with carry).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef46"></span>EF46</td>
 <td class="instruction">RL C</td>
-<td class="comment-1" rowspan="1">Rotate <span class="register">C</span> left.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef48"></span>EF48</td>
-<td class="instruction">DJNZ <a href="EED7.html#ef40">PrintShiftedSprite_3</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="EED7.html#ef40">PrintShiftedSprite_3</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="EED7.html#ef40">PrintShiftedSprite_ShiftLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the shift count and loop back to <a href="EED7.html#ef40">PrintShiftedSprite_ShiftLoop</a> until the rotation is complete.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef4a"></span>EF4A</td>
 <td class="instruction">LD (IY+$00),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">IY</span>+00.</td>
+<td class="comment-1" rowspan="1">Write the overflow pixels to the next column.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef4d"></span>EF4D</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">C</span>.</td>
+<td class="comment-1" rowspan="3">Merge the shifted pixels into the current column.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef4e"></span>EF4E</td>
 <td class="instruction">OR (IX+$00)</td>
-<td class="comment-1" rowspan="1">Set the bits of <span class="register">A</span> with *<span class="register">IX</span>+00.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef51"></span>EF51</td>
 <td class="instruction">LD (IX+$00),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">IX</span>+00.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef54"></span>EF54</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="3">Advance the source and both column pointers.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef55"></span>EF55</td>
 <td class="instruction">INC IX</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">IX</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef57"></span>EF57</td>
 <td class="instruction">INC IY</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">IY</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef59"></span>EF59</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">BC</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the pixel-row counter from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef5a"></span>EF5A</td>
-<td class="instruction">DJNZ <a href="EED7.html#ef3a">PrintShiftedSprite_2</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="EED7.html#ef3a">PrintShiftedSprite_2</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="EED7.html#ef3a">PrintShiftedSprite_CopyLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the pixel-row counter and loop back to <a href="EED7.html#ef3a">PrintShiftedSprite_CopyLoop</a> until all 08 rows are copied.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef5c"></span>EF5C</td>
 <td class="instruction">POP HL</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">HL</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the source pointer from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef5d"></span>EF5D</td>
 <td class="instruction">LD BC,($F33C)</td>
-<td class="comment-1" rowspan="2"><span class="register">HL</span>+=*<a href="F33C.html">SpriteShiftWidth</a>.</td>
+<td class="comment-1" rowspan="4">Advance it by one sprite row and loop back to <a href="EED7.html#ef37">PrintShiftedSprite_RowLoop</a> until every character row is done.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -454,61 +511,65 @@ Pixel-shifts a sprite into a working buffer and prints it. Clone of <a href="D64
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef62"></span>EF62</td>
 <td class="instruction">DEC D</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">D</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef63"></span>EF63</td>
-<td class="instruction">JR NZ,<a href="EED7.html#ef37">PrintShiftedSprite_1</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="EED7.html#ef37">PrintShiftedSprite_1</a> until <span class="register">D</span> is zero.</td>
+<td class="instruction">JR NZ,<a href="EED7.html#ef37">PrintShiftedSprite_RowLoop</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef65"></span>EF65</td>
 <td class="instruction">POP DE</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">DE</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the remaining size from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef66"></span>EF66</td>
 <td class="instruction">LD BC,$0008</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=0008.</td>
+<td class="comment-1" rowspan="3">Step both buffer pointers on to the next character column.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef69"></span>EF69</td>
 <td class="instruction">ADD IX,BC</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>+=<span class="register">BC</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef6b"></span>EF6B</td>
 <td class="instruction">ADD IY,BC</td>
-<td class="comment-1" rowspan="1"><span class="register">IY</span>+=<span class="register">BC</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef6d"></span>EF6D</td>
 <td class="instruction">POP HL</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">HL</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the source-column pointer from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef6e"></span>EF6E</td>
 <td class="instruction">ADD HL,BC</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">BC</span>.</td>
+<td class="comment-1" rowspan="3">Step it on and loop back to <a href="EED7.html#ef35">PrintShiftedSprite_ColumnLoop</a> until every column is done.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef6f"></span>EF6F</td>
 <td class="instruction">DEC E</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">E</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef70"></span>EF70</td>
-<td class="instruction">JR NZ,<a href="EED7.html#ef35">PrintShiftedSprite_0</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="EED7.html#ef35">PrintShiftedSprite_0</a> until <span class="register">E</span> is zero.</td>
+<td class="instruction">JR NZ,<a href="EED7.html#ef35">PrintShiftedSprite_ColumnLoop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ef72"></span>
+<div class="comments">
+<div class="paragraph">
+Character 20 is 0100 bytes after <a href="9FEC.html">Graphics_GoldfishGamePlayer</a>, which lands on <a href="A0EC.html">Working_Shift_Buffer</a>. Add twice the vertical offset plus 02 so printing starts on the correct scanline.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -520,67 +581,70 @@ Pixel-shifts a sprite into a working buffer and prints it. Clone of <a href="D64
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef75"></span>EF75</td>
 <td class="instruction">POP IX</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">IX</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the sprite slot from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef77"></span>EF77</td>
 <td class="instruction">LD A,(IX+$03)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=the vertical offset.</td>
+<td class="comment-1" rowspan="7">Point the character set at the working buffer, offset by the vertical sub-cell position.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef7a"></span>EF7A</td>
 <td class="instruction">INC A</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">A</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef7b"></span>EF7B</td>
 <td class="instruction">SLA A</td>
-<td class="comment-1" rowspan="1">Shift <span class="register">A</span> left (with carry).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef7d"></span>EF7D</td>
 <td class="instruction">LD E,A</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=<span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef7e"></span>EF7E</td>
 <td class="instruction">LD D,$00</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=00.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef80"></span>EF80</td>
 <td class="instruction">ADD HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">DE</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef81"></span>EF81</td>
 <td class="instruction">LD ($5C36),HL</td>
-<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C36.html">CHARS</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ef84"></span>
+<div class="comments">
+<div class="paragraph">
+Print one extra column or row unless the sprite is already on the last sub-cell (03).
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef84"></span>EF84</td>
 <td class="instruction">LD D,(IX+$08)</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=the sprite height.</td>
+<td class="comment-1" rowspan="2"><span class="register">DE</span>=the sprite height and width.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef87"></span>EF87</td>
 <td class="instruction">LD E,(IX+$07)</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=the sprite width.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef8a"></span>EF8A</td>
 <td class="instruction">LD A,(IX+$02)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="EED7.html#ef92">PrintShiftedSprite_4</a> if the horizontal offset is 03.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="EED7.html#ef92">PrintShiftedSprite_AdjustRow</a> if the horizontal offset is already 03.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -590,37 +654,36 @@ Pixel-shifts a sprite into a working buffer and prints it. Clone of <a href="D64
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef8f"></span>EF8F</td>
-<td class="instruction">JR Z,<a href="EED7.html#ef92">PrintShiftedSprite_4</a></td>
+<td class="instruction">JR Z,<a href="EED7.html#ef92">PrintShiftedSprite_AdjustRow</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef91"></span>EF91</td>
 <td class="instruction">INC E</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">E</span> by one.</td>
+<td class="comment-1" rowspan="1">Add one extra printed column.</td>
 </tr>
 <tr>
-<td class="asm-label">PrintShiftedSprite_4</td>
+<td class="asm-label">PrintShiftedSprite_AdjustRow</td>
 <td class="address-2"><span id="ef92"></span>EF92</td>
 <td class="instruction">INC D</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">D</span> by one.</td>
+<td class="comment-1" rowspan="1">Add one extra printed row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef93"></span>EF93</td>
 <td class="instruction">LD A,D</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">D</span>.</td>
+<td class="comment-1" rowspan="2">Store the tile-to-tile character step in *<a href="F33E.html">SpriteShiftRow</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef94"></span>EF94</td>
 <td class="instruction">LD ($F33E),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="F33E.html">SpriteShiftRow</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef97"></span>EF97</td>
 <td class="instruction">LD A,$03</td>
-<td class="comment-1" rowspan="3">Jump to <a href="EED7.html#ef9f">PrintShiftedSprite_5</a> if 03 is not equal to *<span class="register">IX</span>+03.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="EED7.html#ef9f">PrintShiftedSprite_LoadHeight</a> if the vertical offset is not 03.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -630,37 +693,36 @@ Pixel-shifts a sprite into a working buffer and prints it. Clone of <a href="D64
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef9c"></span>EF9C</td>
-<td class="instruction">JR NZ,<a href="EED7.html#ef9f">PrintShiftedSprite_5</a></td>
+<td class="instruction">JR NZ,<a href="EED7.html#ef9f">PrintShiftedSprite_LoadHeight</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef9e"></span>EF9E</td>
 <td class="instruction">DEC D</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">D</span> by one.</td>
+<td class="comment-1" rowspan="1">Keep the original printed height (no extra row).</td>
 </tr>
 <tr>
-<td class="asm-label">PrintShiftedSprite_5</td>
+<td class="asm-label">PrintShiftedSprite_LoadHeight</td>
 <td class="address-2"><span id="ef9f"></span>EF9F</td>
 <td class="instruction">LD B,(IX+$01)</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=*<span class="register">IX</span>+01.</td>
+<td class="comment-1" rowspan="2"><span class="register">BC</span>=the sprite row and column.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="efa2"></span>EFA2</td>
 <td class="instruction">LD C,(IX+$00)</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=*<span class="register">IX</span>+00.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="efa5"></span>EFA5</td>
 <td class="instruction">LD A,D</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">D</span>.</td>
+<td class="comment-1" rowspan="1">This load is unused; the next instruction overwrites <span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="efa6"></span>EFA6</td>
 <td class="instruction">LD A,$20</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=20.</td>
+<td class="comment-1" rowspan="1"><span class="register">A</span>=20 (first shifted-buffer character).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -672,13 +734,23 @@ Pixel-shifts a sprite into a working buffer and prints it. Clone of <a href="D64
 <td class="asm-label"></td>
 <td class="address-1"><span id="efaa"></span>EFAA</td>
 <td class="instruction">LD A,$20</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=20.</td>
+<td class="comment-1" rowspan="1"><span class="register">A</span>=20 (first shifted-buffer character).</td>
 </tr>
 <tr>
-<td class="asm-label">PrintShiftedSprite_6</td>
+<td class="routine-comment" colspan="5">
+<span id="efac"></span>
+<div class="comments">
+<div class="paragraph">
+Print the shifted buffer row by row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrintShiftedSprite_PrintRow</td>
 <td class="address-2"><span id="efac"></span>EFAC</td>
 <td class="instruction">PUSH AF</td>
-<td class="comment-1" rowspan="3">Stash <span class="register">AF</span>, <span class="register">DE</span> and <span class="register">BC</span> on the stack.</td>
+<td class="comment-1" rowspan="3">Stash the character code, remaining size and print position on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -694,13 +766,13 @@ Pixel-shifts a sprite into a working buffer and prints it. Clone of <a href="D64
 <td class="asm-label"></td>
 <td class="address-1"><span id="efaf"></span>EFAF</td>
 <td class="instruction">LD D,A</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1"><span class="register">D</span>=the starting character code.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="efb0"></span>EFB0</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="3">Jump to <a href="EED7.html#efe9">PrintShiftedSprite_11</a> if <span class="register">C</span> is higher than 22.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="EED7.html#efe9">PrintShiftedSprite_NextRow</a> if the print column is off the left of the screen.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -710,13 +782,23 @@ Pixel-shifts a sprite into a working buffer and prints it. Clone of <a href="D64
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="efb3"></span>EFB3</td>
-<td class="instruction">JR NC,<a href="EED7.html#efe9">PrintShiftedSprite_11</a></td>
+<td class="instruction">JR NC,<a href="EED7.html#efe9">PrintShiftedSprite_NextRow</a></td>
 </tr>
 <tr>
-<td class="asm-label">PrintShiftedSprite_7</td>
+<td class="asm-label">PrintShiftedSprite_PrintTile</td>
 <td class="address-2"><span id="efb5"></span>EFB5</td>
 <td class="instruction">PUSH DE</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">DE</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the character code and remaining width on the stack.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="efb6"></span>
+<div class="comments">
+<div class="paragraph">
+Set the co-ordinates of where we're going to PRINT AT.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -728,7 +810,7 @@ Pixel-shifts a sprite into a working buffer and prints it. Clone of <a href="D64
 <td class="asm-label"></td>
 <td class="address-1"><span id="efb9"></span>EFB9</td>
 <td class="instruction">POP DE</td>
-<td class="comment-1" rowspan="2">Restore <span class="register">DE</span> and <span class="register">BC</span> from the stack.</td>
+<td class="comment-1" rowspan="2">Restore the character code, remaining width and print position from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -739,25 +821,25 @@ Pixel-shifts a sprite into a working buffer and prints it. Clone of <a href="D64
 <td class="asm-label"></td>
 <td class="address-1"><span id="efbb"></span>EFBB</td>
 <td class="instruction">PUSH BC</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">BC</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the print position on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="efbc"></span>EFBC</td>
 <td class="instruction">LD A,D</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">D</span>.</td>
+<td class="comment-1" rowspan="1"><span class="register">A</span>=the character code.</td>
 </tr>
 <tr>
-<td class="asm-label">PrintShiftedSprite_8</td>
+<td class="asm-label">PrintShiftedSprite_PrintTileLoop</td>
 <td class="address-2"><span id="efbd"></span>EFBD</td>
 <td class="instruction">CALL <a href="E6DC.html">PrintColourCharacter</a></td>
-<td class="comment-1" rowspan="1">Call <a href="E6DC.html">PrintColourCharacter</a>.</td>
+<td class="comment-1" rowspan="1">Print this colour character using <a href="E6DC.html">PrintColourCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="efc0"></span>EFC0</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="3">Call <a href="EED7.html#efdc">PrintShiftedSprite_10</a> if <span class="register">C</span> is equal to 02.</td>
+<td class="comment-1" rowspan="3">Call <a href="EED7.html#efdc">PrintShiftedSprite_SkipColumn</a> if the print column is the right-edge column (02).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -767,19 +849,19 @@ Pixel-shifts a sprite into a working buffer and prints it. Clone of <a href="D64
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="efc3"></span>EFC3</td>
-<td class="instruction">CALL Z,<a href="EED7.html#efdc">PrintShiftedSprite_10</a></td>
+<td class="instruction">CALL Z,<a href="EED7.html#efdc">PrintShiftedSprite_SkipColumn</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="efc6"></span>EFC6</td>
 <td class="instruction">DEC C</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">C</span> by one.</td>
+<td class="comment-1" rowspan="1">Move one column right.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="efc7"></span>EFC7</td>
 <td class="instruction">LD A,($F33E)</td>
-<td class="comment-1" rowspan="3"><span class="register">D</span>+=*<a href="F33E.html">SpriteShiftRow</a>.</td>
+<td class="comment-1" rowspan="3">Advance the character code by one printed column.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -795,19 +877,18 @@ Pixel-shifts a sprite into a working buffer and prints it. Clone of <a href="D64
 <td class="asm-label"></td>
 <td class="address-1"><span id="efcc"></span>EFCC</td>
 <td class="instruction">DEC E</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">E</span> by one.</td>
+<td class="comment-1" rowspan="2">Decrease the remaining width and loop back to <a href="EED7.html#efbd">PrintShiftedSprite_PrintTileLoop</a> until this row is done.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="efcd"></span>EFCD</td>
-<td class="instruction">JR NZ,<a href="EED7.html#efbd">PrintShiftedSprite_8</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="EED7.html#efbd">PrintShiftedSprite_8</a> until <span class="register">E</span> is zero.</td>
+<td class="instruction">JR NZ,<a href="EED7.html#efbd">PrintShiftedSprite_PrintTileLoop</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="efcf"></span>EFCF</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="3">Restore <span class="register">BC</span>, <span class="register">DE</span> and <span class="register">AF</span> from the stack.</td>
+<td class="comment-1" rowspan="3">Restore the print position, remaining size and character code from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -823,37 +904,46 @@ Pixel-shifts a sprite into a working buffer and prints it. Clone of <a href="D64
 <td class="asm-label"></td>
 <td class="address-1"><span id="efd2"></span>EFD2</td>
 <td class="instruction">DEC B</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">B</span> by one.</td>
+<td class="comment-1" rowspan="1">Move one row down.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="efd3"></span>EFD3</td>
 <td class="instruction">INC A</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">A</span> by one.</td>
+<td class="comment-1" rowspan="1">Advance the starting character code.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="efd4"></span>EFD4</td>
 <td class="instruction">DEC D</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">D</span> by one.</td>
+<td class="comment-1" rowspan="2">Decrease the remaining printed height and loop back to <a href="EED7.html#efac">PrintShiftedSprite_PrintRow</a> until every row is printed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="efd5"></span>EFD5</td>
-<td class="instruction">JR NZ,<a href="EED7.html#efac">PrintShiftedSprite_6</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="EED7.html#efac">PrintShiftedSprite_6</a> until <span class="register">D</span> is zero.</td>
+<td class="instruction">JR NZ,<a href="EED7.html#efac">PrintShiftedSprite_PrintRow</a></td>
 </tr>
 <tr>
-<td class="asm-label">PrintShiftedSprite_9</td>
+<td class="routine-comment" colspan="5">
+<span id="efd7"></span>
+<div class="comments">
+<div class="paragraph">
+Restore the original character set and return.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrintShiftedSprite_RestoreSource</td>
 <td class="address-2"><span id="efd7"></span>EFD7</td>
 <td class="instruction">POP HL</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">HL</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the original character set pointer from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="efd8"></span>EFD8</td>
 <td class="instruction">LD ($5C36),HL</td>
-<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C36.html">CHARS</a>.</td>
+<td class="comment-1" rowspan="1">Write it back to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C36.html">CHARS</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -862,46 +952,51 @@ Pixel-shifts a sprite into a working buffer and prints it. Clone of <a href="D64
 <td class="comment-1" rowspan="1">Return.</td>
 </tr>
 <tr>
-<td class="asm-label">PrintShiftedSprite_10</td>
+<td class="routine-comment" colspan="5">
+<span id="efdc"></span>
+<div class="comments">
+<div class="paragraph">
+The print column has reached the right-hand screen edge; skip the rest of this row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrintShiftedSprite_SkipColumn</td>
 <td class="address-2"><span id="efdc"></span>EFDC</td>
 <td class="instruction">DEC E</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">E</span> by one.</td>
+<td class="comment-1" rowspan="5">Return if this was the last tile in the row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="efdd"></span>EFDD</td>
 <td class="instruction">PUSH AF</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">AF</span> on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="efde"></span>EFDE</td>
 <td class="instruction">INC E</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">E</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="efdf"></span>EFDF</td>
 <td class="instruction">POP AF</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">AF</span> from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="efe0"></span>EFE0</td>
 <td class="instruction">RET Z</td>
-<td class="comment-1" rowspan="1">Return if <span class="register">E</span> is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="efe1"></span>EFE1</td>
 <td class="instruction">DEC E</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">E</span> by one.</td>
+<td class="comment-1" rowspan="5">Skip one remaining tile and loop back to <a href="EED7.html#efdc">PrintShiftedSprite_SkipColumn</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="efe2"></span>EFE2</td>
 <td class="instruction">LD A,($F33E)</td>
-<td class="comment-1" rowspan="3"><span class="register">D</span>+=*<a href="F33E.html">SpriteShiftRow</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -916,14 +1011,23 @@ Pixel-shifts a sprite into a working buffer and prints it. Clone of <a href="D64
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="efe7"></span>EFE7</td>
-<td class="instruction">JR <a href="EED7.html#efdc">PrintShiftedSprite_10</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="EED7.html#efdc">PrintShiftedSprite_10</a>.</td>
+<td class="instruction">JR <a href="EED7.html#efdc">PrintShiftedSprite_SkipColumn</a></td>
 </tr>
 <tr>
-<td class="asm-label">PrintShiftedSprite_11</td>
+<td class="routine-comment" colspan="5">
+<span id="efe9"></span>
+<div class="comments">
+<div class="paragraph">
+The print column is off the left of the screen; skip tiles until it is back on-screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrintShiftedSprite_NextRow</td>
 <td class="address-2"><span id="efe9"></span>EFE9</td>
 <td class="instruction">LD A,($F33E)</td>
-<td class="comment-1" rowspan="3"><span class="register">D</span>+=*<a href="F33E.html">SpriteShiftRow</a>.</td>
+<td class="comment-1" rowspan="4">Advance the character code and consume one tile.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -939,25 +1043,24 @@ Pixel-shifts a sprite into a working buffer and prints it. Clone of <a href="D64
 <td class="asm-label"></td>
 <td class="address-1"><span id="efee"></span>EFEE</td>
 <td class="instruction">DEC E</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">E</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="efef"></span>EFEF</td>
-<td class="instruction">JP Z,<a href="EED7.html#effb">PrintShiftedSprite_12</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="EED7.html#effb">PrintShiftedSprite_12</a> if <span class="register">E</span> is zero.</td>
+<td class="instruction">JP Z,<a href="EED7.html#effb">PrintShiftedSprite_RestoreRegisters</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="EED7.html#effb">PrintShiftedSprite_RestoreRegisters</a> if no tiles remain.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eff2"></span>EFF2</td>
 <td class="instruction">DEC C</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">C</span> by one.</td>
+<td class="comment-1" rowspan="1">Move one column right.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eff3"></span>EFF3</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="3">Jump to <a href="EED7.html#efe9">PrintShiftedSprite_11</a> if <span class="register">C</span> is higher than 22.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="EED7.html#efe9">PrintShiftedSprite_NextRow</a> if the print column is still off the left.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -967,19 +1070,29 @@ Pixel-shifts a sprite into a working buffer and prints it. Clone of <a href="D64
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eff6"></span>EFF6</td>
-<td class="instruction">JR NC,<a href="EED7.html#efe9">PrintShiftedSprite_11</a></td>
+<td class="instruction">JR NC,<a href="EED7.html#efe9">PrintShiftedSprite_NextRow</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eff8"></span>EFF8</td>
-<td class="instruction">JP <a href="EED7.html#efb5">PrintShiftedSprite_7</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="EED7.html#efb5">PrintShiftedSprite_7</a>.</td>
+<td class="instruction">JP <a href="EED7.html#efb5">PrintShiftedSprite_PrintTile</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="EED7.html#efb5">PrintShiftedSprite_PrintTile</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">PrintShiftedSprite_12</td>
+<td class="routine-comment" colspan="5">
+<span id="effb"></span>
+<div class="comments">
+<div class="paragraph">
+Discard the stacked print state and restore the character set.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrintShiftedSprite_RestoreRegisters</td>
 <td class="address-2"><span id="effb"></span>EFFB</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="3">Restore <span class="register">BC</span>, <span class="register">BC</span> and <span class="register">BC</span> from the stack.</td>
+<td class="comment-1" rowspan="3">Discard the stacked character code, size and print position.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -994,8 +1107,8 @@ Pixel-shifts a sprite into a working buffer and prints it. Clone of <a href="D64
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="effe"></span>EFFE</td>
-<td class="instruction">JP <a href="EED7.html#efd7">PrintShiftedSprite_9</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="EED7.html#efd7">PrintShiftedSprite_9</a>.</td>
+<td class="instruction">JP <a href="EED7.html#efd7">PrintShiftedSprite_RestoreSource</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="EED7.html#efd7">PrintShiftedSprite_RestoreSource</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -1011,7 +1124,7 @@ Next: <a href="F001.html">F001</a>
 </table>
 <footer>
 <div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird &copy; 2025 ArcadeGeek LTD.</div>
+<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.1.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/61143.html">Switch to decimal</a>.</div>

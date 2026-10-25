@@ -163,7 +163,7 @@ See <a href="../reference/pokes.html#goldfishGameNumberOfFish">Fish To Be Caught
 </td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="asm-label">GoldfishGame_InitialiseFishNeeded</td>
 <td class="address-1"><span id="ce57"></span>CE57</td>
 <td class="instruction">LD A,$14</td>
 <td class="comment-1" rowspan="2">Write 14 to *<a href="DB44.html">GoldfishGame_FishToCollect</a>.</td>
@@ -500,7 +500,7 @@ WHITE to *<a href="DC0E.html#dc17">GoldfishGame_PlayerColour</a>.</td>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cede"></span>CEDE</td>
 <td class="instruction">LD DE,$DBAA</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=<a href="DB46.html#dbaa">DBAA</a>.</td>
+<td class="comment-1" rowspan="1"><span class="register">DE</span>=<a href="DB46.html#dbaa">Data_SeaCreatures_SecondHalf</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -512,7 +512,7 @@ WHITE to *<a href="DC0E.html#dc17">GoldfishGame_PlayerColour</a>.</td>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cee4"></span>CEE4</td>
 <td class="instruction">LDIR</td>
-<td class="comment-1" rowspan="1">Copy 0064 bytes of data from *<a href="A06C.html">Graphics_MaskSprite</a> to *<a href="DB46.html#dbaa">DBAA</a>.</td>
+<td class="comment-1" rowspan="1">Copy 0064 bytes of data from *<a href="A06C.html">Graphics_MaskSprite</a> to *<a href="DB46.html#dbaa">Data_SeaCreatures_SecondHalf</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -756,37 +756,33 @@ Reset any bubble data.
 <td class="asm-label"></td>
 <td class="address-1"><span id="cf21"></span>CF21</td>
 <td class="instruction">LD HL,$DD2A</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="DD2A.html">Data_Bubbles</a>.</td>
+<td class="comment-1" rowspan="3">Point <span class="register">HL</span> at <a href="DD2A.html">Data_Bubbles</a> and set the fill byte and count.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cf24"></span>CF24</td>
 <td class="instruction">LD A,$00</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=00.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cf26"></span>CF26</td>
 <td class="instruction">LD B,$6E</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=6E.</td>
 </tr>
 <tr>
 <td class="asm-label">GoldfishGame_ClearBubblesLoop</td>
 <td class="address-2"><span id="cf28"></span>CF28</td>
 <td class="instruction">LD (HL),A</td>
-<td class="comment-1" rowspan="1">Write 00 to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="3">Write 00 to the next byte and loop back until the bubble table is clear.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cf29"></span>CF29</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cf2a"></span>CF2A</td>
 <td class="instruction">DJNZ <a href="CE41.html#cf28">GoldfishGame_ClearBubblesLoop</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="CE41.html#cf28">GoldfishGame_ClearBubblesLoop</a> until counter is zero.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -933,7 +929,7 @@ Add the "float up" effect on every fourth frame.
 <td class="asm-label"></td>
 <td class="address-1"><span id="cf59"></span>CF59</td>
 <td class="instruction">LD BC,($DD98)</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=*<a href="DD98.html">DD98</a>.</td>
+<td class="comment-1" rowspan="1"><span class="register">BC</span>=*<a href="DD98.html">GoldfishGame_CreatureBurst</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1012,7 +1008,7 @@ Add the "float up" effect on every fourth frame.
 <td class="asm-label"></td>
 <td class="address-1"><span id="cf7e"></span>CF7E</td>
 <td class="instruction">LD A,($DD98)</td>
-<td class="comment-1" rowspan="2"><span class="register">B</span>=*<a href="DD98.html">DD98</a>.</td>
+<td class="comment-1" rowspan="2"><span class="register">B</span>=*<a href="DD98.html">GoldfishGame_CreatureBurst</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1051,7 +1047,7 @@ Add the "float up" effect on every fourth frame.
 <td class="asm-label"></td>
 <td class="address-1"><span id="cf8e"></span>CF8E</td>
 <td class="instruction">LD A,($DC0F)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="DC0E.html#dc0f">DC0F</a>.</td>
+<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="DC0E.html#dc0f">GoldfishGame_PlayerVerticalCoordinate</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1271,7 +1267,7 @@ Store *<a href="DB42.html">GoldfishGame_FishCaught</a> in <span class="register"
 <td class="asm-label"></td>
 <td class="address-1"><span id="cfcf"></span>CFCF</td>
 <td class="instruction">LD A,($DC0F)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="CE41.html#cf36">GoldfishGame_GameLoop</a> if *<a href="DC0E.html#dc0f">DC0F</a> is not equal to 10.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CE41.html#cf36">GoldfishGame_GameLoop</a> if *<a href="DC0E.html#dc0f">GoldfishGame_PlayerVerticalCoordinate</a> is not equal to 10.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1287,7 +1283,7 @@ Store *<a href="DB42.html">GoldfishGame_FishCaught</a> in <span class="register"
 <td class="asm-label"></td>
 <td class="address-1"><span id="cfd7"></span>CFD7</td>
 <td class="instruction">LD A,($DC11)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="CE41.html#cf36">GoldfishGame_GameLoop</a> if *<a href="DC0E.html#dc11">DC11</a> is not equal to 03.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CE41.html#cf36">GoldfishGame_GameLoop</a> if *<a href="DC0E.html#dc11">GoldfishGame_PlayerVerticalPosition</a> is not equal to 03.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1382,7 +1378,7 @@ Next: <a href="CFF6.html">CFF6</a>
 </table>
 <footer>
 <div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird &copy; 2025 ArcadeGeek LTD.</div>
+<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.1.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/52801.html">Switch to decimal</a>.</div>

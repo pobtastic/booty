@@ -57,7 +57,7 @@ See <a href="../asm/43264.html">DrawRoom</a>, <a href="../asm/43844.html">Popula
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/23501.html">Active Room: Closed Door Colour</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-See <a href="../asm/43264.html#43473">43473</a>.
+See <a href="../asm/43264.html#43473">DrawRoomKeysAndLockedDoors_SetDoorBodyInk</a>.
 </div>
 </div>
 </td>
@@ -69,7 +69,7 @@ See <a href="../asm/43264.html#43473">43473</a>.
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/23503.html">Active Room: Room Scaffolding Colour</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-See <a href="../asm/43264.html#43297">43297</a>, <a href="../asm/43264.html#43415">43415</a> and <a href="../asm/43264.html#43455">43455</a>.
+See <a href="../asm/43264.html#43297">DrawRoom_SetScaffoldingInk</a>, <a href="../asm/43264.html#43415">DrawRoomKeysAndLockedDoors_SetInk</a> and <a href="../asm/43264.html#43455">DrawRoomKeysAndLockedDoors_SetDoorNumberInk</a>.
 </div>
 </div>
 </td>
@@ -388,6 +388,18 @@ Frames to skip before decreasing the golden key timer at <a href="../asm/23551.h
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/23551.html">Golden Key Timer</a></div>
 <div class="map-entry-desc">
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="41196"></span><a href="../asm/41196.html">41196</a></td>
+<td class="map-length">31</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/41196.html">Working Shift Buffer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Pixel-shift workspace. <a href="../asm/54855.html">GoldfishGame_PrintShiftedSprite</a> and <a href="../asm/61143.html">PrintShiftedSprite</a> copy the blank tiles from <a href="../asm/41068.html">Graphics_MaskSprite</a> here before shifting a sprite.
+</div>
 </div>
 </td>
 </tr>
@@ -794,9 +806,6 @@ This value is incremented every frame, and every 4th frame will cause the player
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/56118.html">Goldfish Game: Sprite Row Stride</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-Used by the routine at <a href="../asm/54855.html">GoldfishGame_PrintShiftedSprite</a>.
-</div>
-<div class="paragraph">
 Byte width of the source sprite, used when <a href="../asm/54855.html">GoldfishGame_PrintShiftedSprite</a> advances to the next pixel row.
 </div>
 </div>
@@ -808,9 +817,6 @@ Byte width of the source sprite, used when <a href="../asm/54855.html">GoldfishG
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/56120.html">Goldfish Game: Sprite Shift Work</a></div>
 <div class="map-entry-desc">
-<div class="paragraph">
-Used by the routine at <a href="../asm/54855.html">GoldfishGame_PrintShiftedSprite</a>.
-</div>
 <div class="paragraph">
 First holds the bit-rotate count while shifting, then the tile step when printing.
 </div>
@@ -851,7 +857,7 @@ First holds the bit-rotate count while shifting, then the tile step when printin
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/56132.html">Goldfish Game: Number Of Fish Needed</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-The number of fish needed to complete the game; see <a href="../asm/52801.html#52823">52823</a>.
+The number of fish needed to complete the game; see <a href="../asm/52801.html#52823">GoldfishGame_InitialiseFishNeeded</a>.
 </div>
 </div>
 </td>
@@ -882,6 +888,15 @@ Populated by <a href="../asm/52801.html#52966">PopulateSandBuffer</a>.
 <td class="map-length">110</td>
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/56618.html">Data: Bubbles (Goldfish Game)</a></div>
+<div class="map-entry-desc">
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="56728"></span><a href="../asm/56728.html">56728</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/56728.html">Goldfish Game Creature Burst</a></div>
 <div class="map-entry-desc">
 </div>
 </td>
@@ -1157,7 +1172,7 @@ Counts down while demo mode is active. Used by the routine at <a href="../asm/57
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/62273.html">Bomb Frame Skip</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-See <a href="../asm/58490.html#58496">58496</a>.
+See <a href="../asm/58490.html#58496">Handler_Bomb_FrameSkip</a>.
 </div>
 </div>
 </td>
@@ -1392,7 +1407,7 @@ Used by the routines at <a href="../asm/57642.html">AnimalsEventTiming</a>, <a h
 </table>
 <footer>
 <div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird &copy; 2025 ArcadeGeek LTD.</div>
+<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.1.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../buffers/gbuffer.html">Switch to hexadecimal</a>.</div>

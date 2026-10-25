@@ -41,6 +41,9 @@ Next: <a href="A83F.html">A83F</a>
 <div class="paragraph">
 Used by the routines at <a href="A8AF.html">PrintSpriteTiles</a> and <a href="A900.html">DrawRoom</a>.
 </div>
+<div class="paragraph">
+Prints one UDG at the current screen position, without writing an attribute. The colour versions are <a href="E6DC.html">PrintColourCharacter</a> and <a href="D353.html">GoldfishGame_PrintColourUDG</a>.
+</div>
 </div>
 <table class="input">
 <tr class="asm-input-header">
@@ -58,7 +61,7 @@ Used by the routines at <a href="A8AF.html">PrintSpriteTiles</a> and <a href="A9
 <span id="a817"></span>
 <div class="comments">
 <div class="paragraph">
-Compare against the colour version <a href="E6DC.html">PrintColourCharacter</a> and the clone of it at <a href="D353.html">GoldfishGame_PrintColourUDG</a>.
+Point <span class="register">HL'</span> at this character's pixels and <span class="register">DE'</span> at the current screen cell.
 </div>
 </div>
 </td>
@@ -73,7 +76,7 @@ Compare against the colour version <a href="E6DC.html">PrintColourCharacter</a> 
 <td class="asm-label"></td>
 <td class="address-1"><span id="a818"></span>A818</td>
 <td class="instruction">LD E,A</td>
-<td class="comment-1" rowspan="8"><span class="register">DE'</span>=<span class="register">A</span>*08.</td>
+<td class="comment-1" rowspan="8"><span class="register">DE'</span>=the character code*08.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -125,7 +128,7 @@ Compare against the colour version <a href="E6DC.html">PrintColourCharacter</a> 
 <td class="asm-label"></td>
 <td class="address-1"><span id="a82b"></span>A82B</td>
 <td class="instruction">LD DE,($5C84)</td>
-<td class="comment-1" rowspan="3">Increment *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C84.html">DF_CC</a> by one.</td>
+<td class="comment-1" rowspan="4">Advance *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C84.html">DF_CC</a> and leave <span class="register">DE'</span> on the cell just claimed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -141,17 +144,13 @@ Compare against the colour version <a href="E6DC.html">PrintColourCharacter</a> 
 <td class="asm-label"></td>
 <td class="address-1"><span id="a834"></span>A834</td>
 <td class="instruction">DEC DE</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">DE'</span> by one.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="a835"></span>
 <div class="comments">
 <div class="paragraph">
-All character blocks are 1 x 8 bytes.
-</div>
-<div class="paragraph">
-Copy the data from the current character set to the screen buffer.
+Copy the eight pixel rows into the screen buffer.
 </div>
 </div>
 </td>
@@ -160,37 +159,34 @@ Copy the data from the current character set to the screen buffer.
 <td class="asm-label"></td>
 <td class="address-1"><span id="a835"></span>A835</td>
 <td class="instruction">LD B,$08</td>
-<td class="comment-1" rowspan="1"><span class="register">B'</span>=08 (byte counter).</td>
+<td class="comment-1" rowspan="1"><span class="register">B'</span>=08.</td>
 </tr>
 <tr>
 <td class="asm-label">PrintUDG_Loop</td>
 <td class="address-2"><span id="a837"></span>A837</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL'</span>.</td>
+<td class="comment-1" rowspan="4">Copy one pixel row and move down one screen line.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a838"></span>A838</td>
 <td class="instruction">LD (DE),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">DE'</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a839"></span>A839</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL'</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a83a"></span>A83A</td>
 <td class="instruction">INC D</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">D'</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a83b"></span>A83B</td>
 <td class="instruction">DJNZ <a href="A817.html#a837">PrintUDG_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="A817.html#a837">PrintUDG_Loop</a> until counter is zero.</td>
+<td class="comment-1" rowspan="1">Decrease the row counter and loop back to <a href="A817.html#a837">PrintUDG_Loop</a> until all 08 rows are written.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -218,7 +214,7 @@ Next: <a href="A83F.html">A83F</a>
 </table>
 <footer>
 <div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird &copy; 2025 ArcadeGeek LTD.</div>
+<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.1.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/43031.html">Switch to decimal</a>.</div>

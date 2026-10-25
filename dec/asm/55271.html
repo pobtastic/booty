@@ -272,13 +272,13 @@ Fetch a random-ish number.
 <td class="asm-label"></td>
 <td class="address-1"><span id="55338"></span>55338</td>
 <td class="instruction">LD BC,(56728)</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=*<a href="56728.html">56728</a>.</td>
+<td class="comment-1" rowspan="1"><span class="register">BC</span>=*<a href="56728.html">GoldfishGame_CreatureBurst</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_SeaCreatures_Chooser_0</td>
+<td class="asm-label">Handler_SeaCreatures_Chooser_ScanLoop</td>
 <td class="address-2"><span id="55342"></span>55342</td>
 <td class="instruction">LD A,(IY+10)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="55271.html#55363">Handler_SeaCreatures_Chooser_1</a> if *<span class="register">IY</span>+10 is equal to 0.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="55271.html#55363">Handler_SeaCreatures_Chooser_NextSlot</a> if *<span class="register">IY</span>+10 is equal to 0.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -288,13 +288,13 @@ Fetch a random-ish number.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="55347"></span>55347</td>
-<td class="instruction">JR Z,<a href="55271.html#55363">Handler_SeaCreatures_Chooser_1</a></td>
+<td class="instruction">JR Z,<a href="55271.html#55363">Handler_SeaCreatures_Chooser_NextSlot</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="55349"></span>55349</td>
 <td class="instruction">LD A,(IY+1)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="55271.html#55363">Handler_SeaCreatures_Chooser_1</a> if *<span class="register">IY</span>+1 is not equal to <span class="register">L</span>.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="55271.html#55363">Handler_SeaCreatures_Chooser_NextSlot</a> if *<span class="register">IY</span>+1 is not equal to <span class="register">L</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -304,13 +304,13 @@ Fetch a random-ish number.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="55353"></span>55353</td>
-<td class="instruction">JR NZ,<a href="55271.html#55363">Handler_SeaCreatures_Chooser_1</a></td>
+<td class="instruction">JR NZ,<a href="55271.html#55363">Handler_SeaCreatures_Chooser_NextSlot</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="55355"></span>55355</td>
 <td class="instruction">LD A,(IY+0)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="55271.html#55399">Handler_SeaCreatures_Chooser_2</a> if *<span class="register">IY</span>+0 is higher than 15.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="55271.html#55399">Handler_SeaCreatures_Chooser_Done</a> if *<span class="register">IY</span>+0 is higher than 15.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -320,10 +320,10 @@ Fetch a random-ish number.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="55360"></span>55360</td>
-<td class="instruction">JP NC,<a href="55271.html#55399">Handler_SeaCreatures_Chooser_2</a></td>
+<td class="instruction">JP NC,<a href="55271.html#55399">Handler_SeaCreatures_Chooser_Done</a></td>
 </tr>
 <tr>
-<td class="asm-label">Handler_SeaCreatures_Chooser_1</td>
+<td class="asm-label">Handler_SeaCreatures_Chooser_NextSlot</td>
 <td class="address-2"><span id="55363"></span>55363</td>
 <td class="instruction">LD DE,24</td>
 <td class="comment-1" rowspan="2"><span class="register">IY</span>+=0024.</td>
@@ -336,8 +336,8 @@ Fetch a random-ish number.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="55368"></span>55368</td>
-<td class="instruction">DJNZ <a href="55271.html#55342">Handler_SeaCreatures_Chooser_0</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="55271.html#55342">Handler_SeaCreatures_Chooser_0</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="55271.html#55342">Handler_SeaCreatures_Chooser_ScanLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="55271.html#55342">Handler_SeaCreatures_Chooser_ScanLoop</a> until counter is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -398,7 +398,7 @@ Fetch a random-ish number.
 <td class="comment-1" rowspan="1">Jump to <a href="55160.html#55262">Handler_SeaCreatures_Next</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_SeaCreatures_Chooser_2</td>
+<td class="asm-label">Handler_SeaCreatures_Chooser_Done</td>
 <td class="address-2"><span id="55399"></span>55399</td>
 <td class="instruction">POP IY</td>
 <td class="comment-1" rowspan="1">Restore <span class="register">IY</span> from the stack.</td>
@@ -435,7 +435,7 @@ Next: <a href="55407.html">55407</a>
 </table>
 <footer>
 <div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird &copy; 2025 ArcadeGeek LTD.</div>
+<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.1.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/D7E7.html">Switch to hexadecimal</a>.</div>

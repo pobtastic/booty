@@ -108,7 +108,7 @@ Walk the item table looking for one the player is standing on.
 <td class="asm-label"></td>
 <td class="address-1"><span id="58889"></span>58889</td>
 <td class="instruction">LD A,(62002)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="62001.html#62002">62002</a>.</td>
+<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="62001.html#62002">PlayerVerticalCoordinate</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -396,7 +396,7 @@ Restore the default ZX Spectrum font.
 <td class="asm-label"></td>
 <td class="address-1"><span id="59004"></span>59004</td>
 <td class="instruction">LD A,B</td>
-<td class="comment-1" rowspan="3">Jump to <a href="58868.html#59033">Handler_Items_0</a> if the remaining treasure is not 50.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="58868.html#59033">Item_Collected_TestTreasure</a> if the remaining treasure is not 50.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -406,13 +406,13 @@ Restore the default ZX Spectrum font.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59007"></span>59007</td>
-<td class="instruction">JR NZ,<a href="58868.html#59033">Handler_Items_0</a></td>
+<td class="instruction">JR NZ,<a href="58868.html#59033">Item_Collected_TestTreasure</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59009"></span>59009</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="3">Jump to <a href="58868.html#59033">Handler_Items_0</a> if the remaining low byte is not 50.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="58868.html#59033">Item_Collected_TestTreasure</a> if the remaining low byte is not 50.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -422,7 +422,7 @@ Restore the default ZX Spectrum font.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59012"></span>59012</td>
-<td class="instruction">JR NZ,<a href="58868.html#59033">Handler_Items_0</a></td>
+<td class="instruction">JR NZ,<a href="58868.html#59033">Item_Collected_TestTreasure</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -462,10 +462,10 @@ Restore the default ZX Spectrum font.
 <td class="asm-label"></td>
 <td class="address-1"><span id="59030"></span>59030</td>
 <td class="instruction">LD (23550),A</td>
-<td class="comment-1" rowspan="1">Write it to *<a href="23549.html#23550">23550</a>.</td>
+<td class="comment-1" rowspan="1">Write it to *<a href="23549.html#23550">PositionGoldenKey_Vertical</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Items_0</td>
+<td class="asm-label">Item_Collected_TestTreasure</td>
 <td class="address-2"><span id="59033"></span>59033</td>
 <td class="instruction">LD A,C</td>
 <td class="comment-1" rowspan="2">Test whether any treasure remains.</td>
@@ -574,7 +574,7 @@ Next: <a href="59068.html">59068</a>
 </table>
 <footer>
 <div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird &copy; 2025 ArcadeGeek LTD.</div>
+<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.1.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/E5F4.html">Switch to hexadecimal</a>.</div>

@@ -57,7 +57,7 @@ Used by the routines at <a href="58123.html">PlayerControls_Kempston</a> and <a 
 <td class="asm-label">Handler_LaddersDescending</td>
 <td class="address-2"><span id="60826"></span>60826</td>
 <td class="instruction">LD A,(IX+17)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="60826.html#60909">Handler_LaddersDescending_0</a> if *<a href="62001.html#62018">PlayerActionState</a> is already on a ladder.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="60826.html#60909">Handler_LaddersDescending_AlreadyOnLadder</a> if *<a href="62001.html#62018">PlayerActionState</a> is already on a ladder.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -67,7 +67,7 @@ Used by the routines at <a href="58123.html">PlayerControls_Kempston</a> and <a 
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60831"></span>60831</td>
-<td class="instruction">JR Z,<a href="60826.html#60909">Handler_LaddersDescending_0</a></td>
+<td class="instruction">JR Z,<a href="60826.html#60909">Handler_LaddersDescending_AlreadyOnLadder</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -79,7 +79,7 @@ Used by the routines at <a href="58123.html">PlayerControls_Kempston</a> and <a 
 <td class="asm-label"></td>
 <td class="address-1"><span id="60836"></span>60836</td>
 <td class="instruction">LD B,(IX+1)</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=*<a href="62001.html#62002">62002</a>.</td>
+<td class="comment-1" rowspan="1"><span class="register">B</span>=*<a href="62001.html#62002">PlayerVerticalCoordinate</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -275,13 +275,13 @@ Reset the climbing-down player sprite to the first frame.
 <td class="asm-label">SkipResetDescendingFrame</td>
 <td class="address-2"><span id="60901"></span>60901</td>
 <td class="instruction">DEC (IX+5)</td>
-<td class="comment-1" rowspan="1">Set *<a href="62001.html#62006">62006</a> to move down.</td>
+<td class="comment-1" rowspan="1">Set *<a href="62001.html#62006">PlayerVerticalMovement</a> to move down.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60904"></span>60904</td>
 <td class="instruction">LD (IX+2),3</td>
-<td class="comment-1" rowspan="1">Centre *<a href="62001.html#62003">62003</a> on the ladder.</td>
+<td class="comment-1" rowspan="1">Centre *<a href="62001.html#62003">PlayerHorizontalPosition</a> on the ladder.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -300,10 +300,10 @@ Already climbing down; stop at the bottom bound.
 </td>
 </tr>
 <tr>
-<td class="asm-label">Handler_LaddersDescending_0</td>
+<td class="asm-label">Handler_LaddersDescending_AlreadyOnLadder</td>
 <td class="address-2"><span id="60909"></span>60909</td>
 <td class="instruction">LD A,(IX+1)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="60826.html#60885">AnimateDescending</a> if *<a href="62001.html#62002">62002</a> has not reached *<a href="62001.html#62020">PlayerLadderBoundLower</a>.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="60826.html#60885">AnimateDescending</a> if *<a href="62001.html#62002">PlayerVerticalCoordinate</a> has not reached *<a href="62001.html#62020">PlayerLadderBoundLower</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -335,10 +335,10 @@ Already climbing up; stop at the top bound.
 </td>
 </tr>
 <tr>
-<td class="asm-label">Handler_LaddersDescending_1</td>
+<td class="asm-label">Handler_LaddersAscending_AlreadyOnLadder</td>
 <td class="address-2"><span id="60918"></span>60918</td>
 <td class="instruction">LD A,(IX+18)</td>
-<td class="comment-1" rowspan="5">Jump to <a href="60936.html#60994">AnimateAscending</a> if *<a href="62001.html#62002">62002</a> has not reached *<a href="62001.html#62019">PlayerLadderBoundUpper</a>.</td>
+<td class="comment-1" rowspan="5">Jump to <a href="60936.html#60994">AnimateAscending</a> if *<a href="62001.html#62002">PlayerVerticalCoordinate</a> has not reached *<a href="62001.html#62019">PlayerLadderBoundUpper</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -364,7 +364,7 @@ Already climbing up; stop at the top bound.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60928"></span>60928</td>
 <td class="instruction">LD A,(IX+3)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="60936.html#60994">AnimateAscending</a> if *<a href="62001.html#62004">62004</a> is not 3.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="60936.html#60994">AnimateAscending</a> if *<a href="62001.html#62004">PlayerVerticalPosition</a> is not 3.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -396,7 +396,7 @@ Next: <a href="60936.html">60936</a>
 </table>
 <footer>
 <div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird &copy; 2025 ArcadeGeek LTD.</div>
+<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.1.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/ED9A.html">Switch to hexadecimal</a>.</div>

@@ -57,7 +57,7 @@ Used by the routines at <a href="E30B.html">PlayerControls_Kempston</a> and <a h
 <td class="asm-label">Handler_LaddersAscending</td>
 <td class="address-2"><span id="ee08"></span>EE08</td>
 <td class="instruction">LD A,(IX+$11)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="ED9A.html#edf6">Handler_LaddersDescending_1</a> if *<a href="F231.html#f242">PlayerActionState</a> is already on a ladder.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="ED9A.html#edf6">Handler_LaddersAscending_AlreadyOnLadder</a> if *<a href="F231.html#f242">PlayerActionState</a> is already on a ladder.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -67,7 +67,7 @@ Used by the routines at <a href="E30B.html">PlayerControls_Kempston</a> and <a h
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ee0d"></span>EE0D</td>
-<td class="instruction">JR Z,<a href="ED9A.html#edf6">Handler_LaddersDescending_1</a></td>
+<td class="instruction">JR Z,<a href="ED9A.html#edf6">Handler_LaddersAscending_AlreadyOnLadder</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -79,7 +79,7 @@ Used by the routines at <a href="E30B.html">PlayerControls_Kempston</a> and <a h
 <td class="asm-label"></td>
 <td class="address-1"><span id="ee12"></span>EE12</td>
 <td class="instruction">LD B,(IX+$01)</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=*<a href="F231.html#f232">F232</a>.</td>
+<td class="comment-1" rowspan="1"><span class="register">B</span>=*<a href="F231.html#f232">PlayerVerticalCoordinate</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -285,13 +285,13 @@ Reset the climbing-up player sprite to the first frame.
 <td class="asm-label">SkipResetAscendingFrame</td>
 <td class="address-2"><span id="ee52"></span>EE52</td>
 <td class="instruction">LD (IX+$05),$01</td>
-<td class="comment-1" rowspan="1">Set *<a href="F231.html#f236">F236</a> to move up.</td>
+<td class="comment-1" rowspan="1">Set *<a href="F231.html#f236">PlayerVerticalMovement</a> to move up.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ee56"></span>EE56</td>
 <td class="instruction">LD (IX+$02),$03</td>
-<td class="comment-1" rowspan="1">Centre *<a href="F231.html#f233">F233</a> on the ladder.</td>
+<td class="comment-1" rowspan="1">Centre *<a href="F231.html#f233">PlayerHorizontalPosition</a> on the ladder.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -313,7 +313,7 @@ Next: <a href="EE5B.html">EE5B</a>
 </table>
 <footer>
 <div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird &copy; 2025 ArcadeGeek LTD.</div>
+<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.1.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/60936.html">Switch to decimal</a>.</div>

@@ -102,7 +102,7 @@ Prints a sprite to the screen using <a href="43031.html">PrintUDG</a>, using the
 <td class="instruction">LD (47779),A</td>
 </tr>
 <tr>
-<td class="asm-label">PrintSpriteTiles_0</td>
+<td class="asm-label">PrintSpriteTiles_NextRow</td>
 <td class="address-2"><span id="43192"></span>43192</td>
 <td class="instruction">LD A,(47779)</td>
 <td class="comment-1" rowspan="2">Reload the remaining width.</td>
@@ -141,7 +141,7 @@ Prints a sprite to the screen using <a href="43031.html">PrintUDG</a>, using the
 <td class="instruction">POP BC</td>
 </tr>
 <tr>
-<td class="asm-label">PrintSpriteTiles_1</td>
+<td class="asm-label">PrintSpriteTiles_NextTile</td>
 <td class="address-2"><span id="43203"></span>43203</td>
 <td class="instruction">LD A,(47778)</td>
 <td class="comment-1" rowspan="3">Advance *<a href="47778.html">DrawSpriteID</a> to the next tile ID.</td>
@@ -171,8 +171,8 @@ Prints a sprite to the screen using <a href="43031.html">PrintUDG</a>, using the
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43214"></span>43214</td>
-<td class="instruction">JR NZ,<a href="43183.html#43203">PrintSpriteTiles_1</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="43183.html#43203">PrintSpriteTiles_1</a> until this row is complete.</td>
+<td class="instruction">JR NZ,<a href="43183.html#43203">PrintSpriteTiles_NextTile</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="43183.html#43203">PrintSpriteTiles_NextTile</a> until this row is complete.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -183,8 +183,8 @@ Prints a sprite to the screen using <a href="43031.html">PrintUDG</a>, using the
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43217"></span>43217</td>
-<td class="instruction">JR Z,<a href="43183.html#43222">PrintSpriteTiles_2</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="43183.html#43222">PrintSpriteTiles_2</a> if every row is printed.</td>
+<td class="instruction">JR Z,<a href="43183.html#43222">PrintSpriteTiles_Done</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="43183.html#43222">PrintSpriteTiles_Done</a> if every row is printed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -195,11 +195,11 @@ Prints a sprite to the screen using <a href="43031.html">PrintUDG</a>, using the
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43220"></span>43220</td>
-<td class="instruction">JR <a href="43183.html#43192">PrintSpriteTiles_0</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="43183.html#43192">PrintSpriteTiles_0</a>.</td>
+<td class="instruction">JR <a href="43183.html#43192">PrintSpriteTiles_NextRow</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="43183.html#43192">PrintSpriteTiles_NextRow</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">PrintSpriteTiles_2</td>
+<td class="asm-label">PrintSpriteTiles_Done</td>
 <td class="address-2"><span id="43222"></span>43222</td>
 <td class="instruction">POP HL</td>
 <td class="comment-1" rowspan="1">Restore <span class="register">HL</span> from the stack.</td>
@@ -224,7 +224,7 @@ Next: <a href="43224.html">43224</a>
 </table>
 <footer>
 <div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird &copy; 2025 ArcadeGeek LTD.</div>
+<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.1.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/A8AF.html">Switch to hexadecimal</a>.</div>

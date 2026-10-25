@@ -125,7 +125,7 @@ The player has hit a sprite; test whether it is a fish or a creature.
 <div class="paragraph">
 <audio controls="" src="../audio/goldfish-caught-fish.wav">
 <p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/goldfish-caught-fish.wav">link to the audio</a> instead.</p>
-</audio> ([518]*201)
+</audio>
 </div>
 </div>
 </td>
@@ -212,7 +212,7 @@ The player has caught a fish; add it to the count and remove it from the screen.
 <td class="asm-label"></td>
 <td class="address-1"><span id="d02d"></span>D02D</td>
 <td class="instruction">LD A,(IX+$02)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="CFF6.html#d035">GoldfishGame_Collision_0</a> if the horizontal offset is 03.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CFF6.html#d035">GoldfishGame_Collision_BlankSprite</a> if the horizontal offset is 03.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -222,7 +222,7 @@ The player has caught a fish; add it to the count and remove it from the screen.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d032"></span>D032</td>
-<td class="instruction">JR Z,<a href="CFF6.html#d035">GoldfishGame_Collision_0</a></td>
+<td class="instruction">JR Z,<a href="CFF6.html#d035">GoldfishGame_Collision_BlankSprite</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -231,7 +231,7 @@ The player has caught a fish; add it to the count and remove it from the screen.
 <td class="comment-1" rowspan="1">Widen the erase by one column.</td>
 </tr>
 <tr>
-<td class="asm-label">GoldfishGame_Collision_0</td>
+<td class="asm-label">GoldfishGame_Collision_BlankSprite</td>
 <td class="address-2"><span id="d035"></span>D035</td>
 <td class="instruction">LD HL,$9F6C</td>
 <td class="comment-1" rowspan="2">Write <a href="A06C.html">9F6C</a> to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C36.html">CHARS</a>.</td>
@@ -311,7 +311,7 @@ A sea creature steals all collected fish.
 <div class="paragraph">
 <audio controls="" src="../audio/goldfish-hit-creature.wav">
 <p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/goldfish-hit-creature.wav">link to the audio</a> instead.</p>
-</audio> ([918]*101)
+</audio>
 </div>
 </div>
 </td>
@@ -348,7 +348,7 @@ Next: <a href="D05B.html">D05B</a>
 </table>
 <footer>
 <div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird &copy; 2025 ArcadeGeek LTD.</div>
+<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.1.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/53238.html">Switch to decimal</a>.</div>

@@ -41,6 +41,9 @@ Next: <a href="EB05.html">EB05</a>
 <div class="paragraph">
 Used by the routines at <a href="DFD3.html">AllTreasureCollected</a>, <a href="E3E0.html">Handler_Explosion</a>, <a href="E47A.html">Handler_Bomb</a>, <a href="E581.html">Handler_DisappearingFloors</a>, <a href="E5F4.html">Handler_Items</a>, <a href="EB8D.html">Handler_UnlockDoor</a>, <a href="F107.html">Handler_KeysAndLockedDoors</a> and <a href="F1FC.html">Handler_PortHole</a>.
 </div>
+<div class="paragraph">
+Prints a rectangular sprite, clipping at the screen edges. Goldfish-game clone is <a href="D460.html">GoldfishGame_PrintSprite</a>.
+</div>
 </div>
 <table class="input">
 <tr class="asm-input-header">
@@ -99,10 +102,10 @@ Used by the routines at <a href="DFD3.html">AllTreasureCollected</a>, <a href="E
 <td class="instruction">LD ($F335),A</td>
 </tr>
 <tr>
-<td class="asm-label">PrintSprite_0</td>
+<td class="asm-label">PrintSprite_RowLoop</td>
 <td class="address-2"><span id="ea9c"></span>EA9C</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="3">Jump to <a href="EA93.html#eacd">PrintSprite_3</a> if <span class="register">C</span> is lower than 02.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="EA93.html#eacd">PrintSprite_RestoreSource</a> if <span class="register">C</span> is lower than 02.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -112,7 +115,7 @@ Used by the routines at <a href="DFD3.html">AllTreasureCollected</a>, <a href="E
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ea9f"></span>EA9F</td>
-<td class="instruction">JP C,<a href="EA93.html#eacd">PrintSprite_3</a></td>
+<td class="instruction">JP C,<a href="EA93.html#eacd">PrintSprite_RestoreSource</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -129,7 +132,7 @@ Used by the routines at <a href="DFD3.html">AllTreasureCollected</a>, <a href="E
 <td class="asm-label"></td>
 <td class="address-1"><span id="eaa6"></span>EAA6</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="3">Jump to <a href="EA93.html#eade">PrintSprite_5</a> if <span class="register">C</span> is higher than 22.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="EA93.html#eade">PrintSprite_NextRow</a> if <span class="register">C</span> is higher than 22.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -139,10 +142,10 @@ Used by the routines at <a href="DFD3.html">AllTreasureCollected</a>, <a href="E
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eaa9"></span>EAA9</td>
-<td class="instruction">JP NC,<a href="EA93.html#eade">PrintSprite_5</a></td>
+<td class="instruction">JP NC,<a href="EA93.html#eade">PrintSprite_NextRow</a></td>
 </tr>
 <tr>
-<td class="asm-label">PrintSprite_1</td>
+<td class="asm-label">PrintSprite_OffRight</td>
 <td class="address-2"><span id="eaac"></span>EAAC</td>
 <td class="instruction">PUSH BC</td>
 <td class="comment-1" rowspan="2">Stash <span class="register">BC</span> and <span class="register">DE</span> on the stack.</td>
@@ -165,7 +168,7 @@ Used by the routines at <a href="DFD3.html">AllTreasureCollected</a>, <a href="E
 <td class="comment-1" rowspan="1">Restore <span class="register">DE</span> from the stack.</td>
 </tr>
 <tr>
-<td class="asm-label">PrintSprite_2</td>
+<td class="asm-label">PrintSprite_AdvanceTile</td>
 <td class="address-2"><span id="eab2"></span>EAB2</td>
 <td class="instruction">LD A,($F336)</td>
 <td class="comment-1" rowspan="3">Increment *<a href="F336.html">ActiveSpriteID</a> by one.</td>
@@ -184,13 +187,13 @@ Used by the routines at <a href="DFD3.html">AllTreasureCollected</a>, <a href="E
 <td class="asm-label"></td>
 <td class="address-1"><span id="eab9"></span>EAB9</td>
 <td class="instruction">CALL <a href="E6DC.html">PrintColourCharacter</a></td>
-<td class="comment-1" rowspan="1">Call <a href="E6DC.html">PrintColourCharacter</a>.</td>
+<td class="comment-1" rowspan="1">Print this colour character using <a href="E6DC.html">PrintColourCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eabc"></span>EABC</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="3">Call <a href="EA93.html#eacf">PrintSprite_4</a> if <span class="register">C</span> is equal to 02.</td>
+<td class="comment-1" rowspan="3">Call <a href="EA93.html#eacf">PrintSprite_SkipColumn</a> if the print column is the right-edge column (02).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -200,58 +203,55 @@ Used by the routines at <a href="DFD3.html">AllTreasureCollected</a>, <a href="E
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eabf"></span>EABF</td>
-<td class="instruction">CALL Z,<a href="EA93.html#eacf">PrintSprite_4</a></td>
+<td class="instruction">CALL Z,<a href="EA93.html#eacf">PrintSprite_SkipColumn</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eac2"></span>EAC2</td>
 <td class="instruction">DEC C</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">C</span> by one.</td>
+<td class="comment-1" rowspan="1">Move one column right.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eac3"></span>EAC3</td>
 <td class="instruction">DEC E</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">E</span> by one.</td>
+<td class="comment-1" rowspan="2">Decrease the remaining width and loop back to <a href="EA93.html#eab2">PrintSprite_AdvanceTile</a> until this row is done.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eac4"></span>EAC4</td>
-<td class="instruction">JR NZ,<a href="EA93.html#eab2">PrintSprite_2</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="EA93.html#eab2">PrintSprite_2</a> until <span class="register">E</span> is zero.</td>
+<td class="instruction">JR NZ,<a href="EA93.html#eab2">PrintSprite_AdvanceTile</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eac6"></span>EAC6</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">BC</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the print position from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eac7"></span>EAC7</td>
 <td class="instruction">DEC D</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">D</span> by one.</td>
+<td class="comment-1" rowspan="2">Return if every row is printed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eac8"></span>EAC8</td>
-<td class="instruction">JR Z,<a href="EA93.html#eacd">PrintSprite_3</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="EA93.html#eacd">PrintSprite_3</a> if <span class="register">D</span> is zero.</td>
+<td class="instruction">JR Z,<a href="EA93.html#eacd">PrintSprite_RestoreSource</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eaca"></span>EACA</td>
 <td class="instruction">DEC B</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">B</span> by one.</td>
+<td class="comment-1" rowspan="2">Move one row down and loop back to <a href="EA93.html#ea9c">PrintSprite_RowLoop</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eacb"></span>EACB</td>
-<td class="instruction">JR <a href="EA93.html#ea9c">PrintSprite_0</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="EA93.html#ea9c">PrintSprite_0</a>.</td>
+<td class="instruction">JR <a href="EA93.html#ea9c">PrintSprite_RowLoop</a></td>
 </tr>
 <tr>
-<td class="asm-label">PrintSprite_3</td>
+<td class="asm-label">PrintSprite_RestoreSource</td>
 <td class="address-2"><span id="eacd"></span>EACD</td>
 <td class="instruction">POP HL</td>
 <td class="comment-1" rowspan="1">Restore <span class="register">HL</span> from the stack.</td>
@@ -263,28 +263,36 @@ Used by the routines at <a href="DFD3.html">AllTreasureCollected</a>, <a href="E
 <td class="comment-1" rowspan="1">Return.</td>
 </tr>
 <tr>
-<td class="asm-label">PrintSprite_4</td>
+<td class="routine-comment" colspan="5">
+<span id="eacf"></span>
+<div class="comments">
+<div class="paragraph">
+The print column has reached the right-hand screen edge; skip the rest of this row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrintSprite_SkipColumn</td>
 <td class="address-2"><span id="eacf"></span>EACF</td>
 <td class="instruction">DEC E</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">E</span> by one.</td>
+<td class="comment-1" rowspan="3">Test whether this is the last remaining tile.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ead0"></span>EAD0</td>
 <td class="instruction">PUSH AF</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">AF</span> on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ead1"></span>EAD1</td>
 <td class="instruction">INC E</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">E</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ead2"></span>EAD2</td>
 <td class="instruction">LD A,($F336)</td>
-<td class="comment-1" rowspan="3">Increment *<a href="F336.html">ActiveSpriteID</a> by one.</td>
+<td class="comment-1" rowspan="3">Advance the sprite ID past the tile being skipped.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -300,28 +308,26 @@ Used by the routines at <a href="DFD3.html">AllTreasureCollected</a>, <a href="E
 <td class="asm-label"></td>
 <td class="address-1"><span id="ead9"></span>EAD9</td>
 <td class="instruction">POP AF</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">AF</span> from the stack.</td>
+<td class="comment-1" rowspan="2">Return if that was the last tile in the row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eada"></span>EADA</td>
 <td class="instruction">RET Z</td>
-<td class="comment-1" rowspan="1">Return if *<a href="F336.html">ActiveSpriteID</a> is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eadb"></span>EADB</td>
 <td class="instruction">DEC E</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">E</span> by one.</td>
+<td class="comment-1" rowspan="2">Skip one remaining tile and loop back to <a href="EA93.html#eacf">PrintSprite_SkipColumn</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eadc"></span>EADC</td>
-<td class="instruction">JR <a href="EA93.html#eacf">PrintSprite_4</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="EA93.html#eacf">PrintSprite_4</a>.</td>
+<td class="instruction">JR <a href="EA93.html#eacf">PrintSprite_SkipColumn</a></td>
 </tr>
 <tr>
-<td class="asm-label">PrintSprite_5</td>
+<td class="asm-label">PrintSprite_NextRow</td>
 <td class="address-2"><span id="eade"></span>EADE</td>
 <td class="instruction">LD A,($F336)</td>
 <td class="comment-1" rowspan="3">Increment *<a href="F336.html">ActiveSpriteID</a> by one.</td>
@@ -345,8 +351,8 @@ Used by the routines at <a href="DFD3.html">AllTreasureCollected</a>, <a href="E
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eae6"></span>EAE6</td>
-<td class="instruction">JP Z,<a href="EA93.html#eacd">PrintSprite_3</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="EA93.html#eacd">PrintSprite_3</a> if <span class="register">E</span> is zero.</td>
+<td class="instruction">JP Z,<a href="EA93.html#eacd">PrintSprite_RestoreSource</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="EA93.html#eacd">PrintSprite_RestoreSource</a> if <span class="register">E</span> is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -358,7 +364,7 @@ Used by the routines at <a href="DFD3.html">AllTreasureCollected</a>, <a href="E
 <td class="asm-label"></td>
 <td class="address-1"><span id="eaea"></span>EAEA</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="3">Jump to <a href="EA93.html#eaac">PrintSprite_1</a> if <span class="register">C</span> is higher than 22.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="EA93.html#eaac">PrintSprite_OffRight</a> if <span class="register">C</span> is higher than 22.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -368,13 +374,23 @@ Used by the routines at <a href="DFD3.html">AllTreasureCollected</a>, <a href="E
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eaed"></span>EAED</td>
-<td class="instruction">JR NC,<a href="EA93.html#eaac">PrintSprite_1</a></td>
+<td class="instruction">JR NC,<a href="EA93.html#eaac">PrintSprite_OffRight</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eaef"></span>EAEF</td>
-<td class="instruction">JR <a href="EA93.html#eade">PrintSprite_5</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="EA93.html#eade">PrintSprite_5</a>.</td>
+<td class="instruction">JR <a href="EA93.html#eade">PrintSprite_NextRow</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="EA93.html#eade">PrintSprite_NextRow</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="eaf1"></span>
+<div class="comments">
+<div class="paragraph">
+Clear the play area and the room buffer.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -391,19 +407,18 @@ Used by the routines at <a href="DFD3.html">AllTreasureCollected</a>, <a href="E
 <td class="asm-label"></td>
 <td class="address-1"><span id="eaf6"></span>EAF6</td>
 <td class="instruction">LD BC,$0640</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=0640.</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at <a href="A1C4.html">BufferRoom</a> and set the fill count.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eaf9"></span>EAF9</td>
 <td class="instruction">LD HL,$A1C4</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="A1C4.html">BufferRoom</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">PrintSprite_6</td>
+<td class="asm-label">PrintSprite_ClearBufferLoop</td>
 <td class="address-2"><span id="eafc"></span>EAFC</td>
 <td class="instruction">XOR A</td>
-<td class="comment-1" rowspan="2">Write 00 to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="7">Write 00 to the next byte and loop back until the room buffer is clear.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -414,19 +429,16 @@ Used by the routines at <a href="DFD3.html">AllTreasureCollected</a>, <a href="E
 <td class="asm-label"></td>
 <td class="address-1"><span id="eafe"></span>EAFE</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eaff"></span>EAFF</td>
 <td class="instruction">DEC BC</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">BC</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eb00"></span>EB00</td>
 <td class="instruction">LD A,B</td>
-<td class="comment-1" rowspan="3">Jump to <a href="EA93.html#eafc">PrintSprite_6</a> until <span class="register">BC</span> is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -436,7 +448,7 @@ Used by the routines at <a href="DFD3.html">AllTreasureCollected</a>, <a href="E
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eb02"></span>EB02</td>
-<td class="instruction">JR NZ,<a href="EA93.html#eafc">PrintSprite_6</a></td>
+<td class="instruction">JR NZ,<a href="EA93.html#eafc">PrintSprite_ClearBufferLoop</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -458,7 +470,7 @@ Next: <a href="EB05.html">EB05</a>
 </table>
 <footer>
 <div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird &copy; 2025 ArcadeGeek LTD.</div>
+<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.1.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/60051.html">Switch to decimal</a>.</div>

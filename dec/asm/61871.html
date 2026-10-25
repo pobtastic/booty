@@ -88,7 +88,7 @@ Walks <a href="23514.html">ReferenceKeysAndLockedDoors</a> looking for a key or 
 <td class="comment-1" rowspan="1"><span class="register">DE</span>=0006 (key entry length).</td>
 </tr>
 <tr>
-<td class="asm-label">FindKeyAtPosition_0</td>
+<td class="asm-label">FindKeyAtPosition_ScanLoop</td>
 <td class="address-2"><span id="61880"></span>61880</td>
 <td class="instruction">LD A,255</td>
 <td class="comment-1" rowspan="3">Jump to <a href="61700.html">Handler_Housekeeping</a> if this key entry is the terminator (255).</td>
@@ -107,7 +107,7 @@ Walks <a href="23514.html">ReferenceKeysAndLockedDoors</a> looking for a key or 
 <td class="asm-label"></td>
 <td class="address-1"><span id="61888"></span>61888</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="3">Jump to <a href="61871.html#61921">FindKeyAtPosition_1</a> if this is not the tested column.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="61871.html#61921">FindKeyAtPosition_NextKey</a> if this is not the tested column.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -117,7 +117,7 @@ Walks <a href="23514.html">ReferenceKeysAndLockedDoors</a> looking for a key or 
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="61892"></span>61892</td>
-<td class="instruction">JR NZ,<a href="61871.html#61921">FindKeyAtPosition_1</a></td>
+<td class="instruction">JR NZ,<a href="61871.html#61921">FindKeyAtPosition_NextKey</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -140,12 +140,12 @@ Walks <a href="23514.html">ReferenceKeysAndLockedDoors</a> looking for a key or 
 <td class="asm-label"></td>
 <td class="address-1"><span id="61899"></span>61899</td>
 <td class="instruction">CP B</td>
-<td class="comment-1" rowspan="2">Jump to <a href="61871.html#61921">FindKeyAtPosition_1</a> if this is not the tested row.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="61871.html#61921">FindKeyAtPosition_NextKey</a> if this is not the tested row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="61900"></span>61900</td>
-<td class="instruction">JR NZ,<a href="61871.html#61921">FindKeyAtPosition_1</a></td>
+<td class="instruction">JR NZ,<a href="61871.html#61921">FindKeyAtPosition_NextKey</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -200,7 +200,7 @@ Walks <a href="23514.html">ReferenceKeysAndLockedDoors</a> looking for a key or 
 <td class="comment-1" rowspan="1">Return.</td>
 </tr>
 <tr>
-<td class="asm-label">FindKeyAtPosition_1</td>
+<td class="asm-label">FindKeyAtPosition_NextKey</td>
 <td class="address-2"><span id="61921"></span>61921</td>
 <td class="instruction">ADD IX,DE</td>
 <td class="comment-1" rowspan="1">Move <span class="register">IX</span> on to the next key entry.</td>
@@ -208,8 +208,8 @@ Walks <a href="23514.html">ReferenceKeysAndLockedDoors</a> looking for a key or 
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="61923"></span>61923</td>
-<td class="instruction">JR <a href="61871.html#61880">FindKeyAtPosition_0</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="61871.html#61880">FindKeyAtPosition_0</a>.</td>
+<td class="instruction">JR <a href="61871.html#61880">FindKeyAtPosition_ScanLoop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="61871.html#61880">FindKeyAtPosition_ScanLoop</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -225,7 +225,7 @@ Next: <a href="61925.html">61925</a>
 </table>
 <footer>
 <div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird &copy; 2025 ArcadeGeek LTD.</div>
+<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.1.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/F1AF.html">Switch to hexadecimal</a>.</div>

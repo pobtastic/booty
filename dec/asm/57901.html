@@ -134,7 +134,7 @@ Erase the previous animal when it crosses a character boundary.
 <td class="asm-label"></td>
 <td class="address-1"><span id="57934"></span>57934</td>
 <td class="instruction">LD A,E</td>
-<td class="comment-1" rowspan="3">Jump to <a href="57901.html#57987">Handler_Animals_1</a> if the horizontal offset is not 3.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="57901.html#57987">Handler_Animals_TestLeaveOrHit</a> if the horizontal offset is not 3.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -144,13 +144,13 @@ Erase the previous animal when it crosses a character boundary.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57937"></span>57937</td>
-<td class="instruction">JR NZ,<a href="57901.html#57987">Handler_Animals_1</a></td>
+<td class="instruction">JR NZ,<a href="57901.html#57987">Handler_Animals_TestLeaveOrHit</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57939"></span>57939</td>
 <td class="instruction">LD A,(IX+4)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="57901.html#57969">Handler_Animals_0</a> if the animal is moving right.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="57901.html#57969">Handler_Animals_MoveRight</a> if the animal is moving right.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -160,7 +160,7 @@ Erase the previous animal when it crosses a character boundary.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57944"></span>57944</td>
-<td class="instruction">JR Z,<a href="57901.html#57969">Handler_Animals_0</a></td>
+<td class="instruction">JR Z,<a href="57901.html#57969">Handler_Animals_MoveRight</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -178,23 +178,23 @@ Erase the previous animal when it crosses a character boundary.
 <td class="asm-label"></td>
 <td class="address-1"><span id="57950"></span>57950</td>
 <td class="instruction">CP 2</td>
-<td class="comment-1" rowspan="2">Jump to <a href="57901.html#57987">Handler_Animals_1</a> if that column is off the left of the play area.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="57901.html#57987">Handler_Animals_TestLeaveOrHit</a> if that column is off the left of the play area.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57952"></span>57952</td>
-<td class="instruction">JR C,<a href="57901.html#57987">Handler_Animals_1</a></td>
+<td class="instruction">JR C,<a href="57901.html#57987">Handler_Animals_TestLeaveOrHit</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57954"></span>57954</td>
 <td class="instruction">CP 34</td>
-<td class="comment-1" rowspan="2">Jump to <a href="57901.html#57987">Handler_Animals_1</a> if that column is off the right of the play area.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="57901.html#57987">Handler_Animals_TestLeaveOrHit</a> if that column is off the right of the play area.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57956"></span>57956</td>
-<td class="instruction">JR NC,<a href="57901.html#57987">Handler_Animals_1</a></td>
+<td class="instruction">JR NC,<a href="57901.html#57987">Handler_Animals_TestLeaveOrHit</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -223,11 +223,11 @@ Erase the previous animal when it crosses a character boundary.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57967"></span>57967</td>
-<td class="instruction">JR <a href="57901.html#57987">Handler_Animals_1</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="57901.html#57987">Handler_Animals_1</a>.</td>
+<td class="instruction">JR <a href="57901.html#57987">Handler_Animals_TestLeaveOrHit</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="57901.html#57987">Handler_Animals_TestLeaveOrHit</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Animals_0</td>
+<td class="asm-label">Handler_Animals_MoveRight</td>
 <td class="address-2"><span id="57969"></span>57969</td>
 <td class="instruction">INC C</td>
 <td class="comment-1" rowspan="1">Step the trail column one to the right.</td>
@@ -236,7 +236,7 @@ Erase the previous animal when it crosses a character boundary.
 <td class="asm-label"></td>
 <td class="address-1"><span id="57970"></span>57970</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="3">Jump to <a href="57901.html#57987">Handler_Animals_1</a> if that column is off the right of the play area.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="57901.html#57987">Handler_Animals_TestLeaveOrHit</a> if that column is off the right of the play area.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -246,18 +246,18 @@ Erase the previous animal when it crosses a character boundary.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57973"></span>57973</td>
-<td class="instruction">JR NC,<a href="57901.html#57987">Handler_Animals_1</a></td>
+<td class="instruction">JR NC,<a href="57901.html#57987">Handler_Animals_TestLeaveOrHit</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57975"></span>57975</td>
 <td class="instruction">CP 2</td>
-<td class="comment-1" rowspan="2">Jump to <a href="57901.html#57987">Handler_Animals_1</a> if that column is off the left of the play area.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="57901.html#57987">Handler_Animals_TestLeaveOrHit</a> if that column is off the left of the play area.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57977"></span>57977</td>
-<td class="instruction">JR C,<a href="57901.html#57987">Handler_Animals_1</a></td>
+<td class="instruction">JR C,<a href="57901.html#57987">Handler_Animals_TestLeaveOrHit</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -288,10 +288,10 @@ Leave the screen, or animate and test a hit on the player.
 </td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Animals_1</td>
+<td class="asm-label">Handler_Animals_TestLeaveOrHit</td>
 <td class="address-2"><span id="57987"></span>57987</td>
 <td class="instruction">LD A,(IX+0)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="57901.html#58113">Handler_Animals_3</a> if the animal has walked off the right.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="57901.html#58113">Handler_Animals_ClearSlot</a> if the animal has walked off the right.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -301,24 +301,24 @@ Leave the screen, or animate and test a hit on the player.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57992"></span>57992</td>
-<td class="instruction">JP Z,<a href="57901.html#58113">Handler_Animals_3</a></td>
+<td class="instruction">JP Z,<a href="57901.html#58113">Handler_Animals_ClearSlot</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57995"></span>57995</td>
 <td class="instruction">CP 1</td>
-<td class="comment-1" rowspan="2">Jump to <a href="57901.html#58113">Handler_Animals_3</a> if the animal has walked off the left.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="57901.html#58113">Handler_Animals_ClearSlot</a> if the animal has walked off the left.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57997"></span>57997</td>
-<td class="instruction">JP Z,<a href="57901.html#58113">Handler_Animals_3</a></td>
+<td class="instruction">JP Z,<a href="57901.html#58113">Handler_Animals_ClearSlot</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="58000"></span>58000</td>
 <td class="instruction">LD A,(IX+6)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="57901.html#58015">Handler_Animals_2</a> if this is still a rat frame (below 37).</td>
+<td class="comment-1" rowspan="3">Jump to <a href="57901.html#58015">Handler_Animals_StoreFrame</a> if this is still a rat frame (below 37).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -328,7 +328,7 @@ Leave the screen, or animate and test a hit on the player.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="58005"></span>58005</td>
-<td class="instruction">JR C,<a href="57901.html#58015">Handler_Animals_2</a></td>
+<td class="instruction">JR C,<a href="57901.html#58015">Handler_Animals_StoreFrame</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -340,12 +340,12 @@ Leave the screen, or animate and test a hit on the player.
 <td class="asm-label"></td>
 <td class="address-1"><span id="58009"></span>58009</td>
 <td class="instruction">CP 71</td>
-<td class="comment-1" rowspan="2">Jump to <a href="57901.html#58015">Handler_Animals_2</a> if the bird frames have not wrapped.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="57901.html#58015">Handler_Animals_StoreFrame</a> if the bird frames have not wrapped.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="58011"></span>58011</td>
-<td class="instruction">JR C,<a href="57901.html#58015">Handler_Animals_2</a></td>
+<td class="instruction">JR C,<a href="57901.html#58015">Handler_Animals_StoreFrame</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -354,7 +354,7 @@ Leave the screen, or animate and test a hit on the player.
 <td class="comment-1" rowspan="1">Wrap back to the first bird frame.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Animals_2</td>
+<td class="asm-label">Handler_Animals_StoreFrame</td>
 <td class="address-2"><span id="58015"></span>58015</td>
 <td class="instruction">LD (IX+6),A</td>
 <td class="comment-1" rowspan="1">Write the new frame ID back to the slot.</td>
@@ -643,7 +643,7 @@ The animal has left the room; clear the slot.
 </td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Animals_3</td>
+<td class="asm-label">Handler_Animals_ClearSlot</td>
 <td class="address-2"><span id="58113"></span>58113</td>
 <td class="instruction">LD (IX+0),0</td>
 <td class="comment-1" rowspan="1">Clear *<a href="62236.html">TableAnimalAttributes</a>; no animal is active.</td>
@@ -679,7 +679,7 @@ Next: <a href="58123.html">58123</a>
 </table>
 <footer>
 <div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird &copy; 2025 ArcadeGeek LTD.</div>
+<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.1.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/E22D.html">Switch to hexadecimal</a>.</div>

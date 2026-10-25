@@ -155,7 +155,7 @@ Set the attributes for drawing the room scaffolding (i.e. ceilings and floors).
 </td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="asm-label">DrawRoom_SetScaffoldingInk</td>
 <td class="address-1"><span id="a921"></span>A921</td>
 <td class="instruction">LD A,$10</td>
 <td class="comment-1" rowspan="4">Set INK: *<a href="5BCF.html">ActiveRoom_ScaffoldingColour</a>.</td>
@@ -249,7 +249,7 @@ Draw the ceilings/ floors.
 <td class="asm-label"></td>
 <td class="address-1"><span id="a935"></span>A935</td>
 <td class="instruction">CALL <a href="A86E.html">ConvertDrawCoordinate</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A86E.html">ConvertDrawCoordinate</a>.</td>
+<td class="comment-1" rowspan="1">Convert this position into a room-buffer offset using <a href="A86E.html">ConvertDrawCoordinate</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -305,13 +305,13 @@ All scaffolding is two bytes wide, alternating between <a href="8478.html#8480">
 <td class="asm-label"></td>
 <td class="address-1"><span id="a940"></span>A940</td>
 <td class="instruction">CALL <a href="A893.html">PopulateRoomBuffer</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A893.html">PopulateRoomBuffer</a>.</td>
+<td class="comment-1" rowspan="1">Write it into the room buffer using <a href="A893.html">PopulateRoomBuffer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a943"></span>A943</td>
 <td class="instruction">CALL <a href="A817.html">PrintUDG</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A817.html">PrintUDG</a>.</td>
+<td class="comment-1" rowspan="1">Print that tile using <a href="A817.html">PrintUDG</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -323,19 +323,19 @@ All scaffolding is two bytes wide, alternating between <a href="8478.html#8480">
 <td class="asm-label"></td>
 <td class="address-1"><span id="a948"></span>A948</td>
 <td class="instruction">CALL <a href="A893.html">PopulateRoomBuffer</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A893.html">PopulateRoomBuffer</a>.</td>
+<td class="comment-1" rowspan="1">Write it into the room buffer using <a href="A893.html">PopulateRoomBuffer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a94b"></span>A94B</td>
 <td class="instruction">CALL <a href="A817.html">PrintUDG</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A817.html">PrintUDG</a>.</td>
+<td class="comment-1" rowspan="1">Print that tile using <a href="A817.html">PrintUDG</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a94e"></span>A94E</td>
 <td class="instruction">DJNZ <a href="A900.html#a93e">DrawRoomScaffolding_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="A900.html#a93e">DrawRoomScaffolding_Loop</a> until counter is zero.</td>
+<td class="comment-1" rowspan="1">Decrease the remaining length and loop back to <a href="A900.html#a93e">DrawRoomScaffolding_Loop</a> until this run is drawn.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -384,7 +384,7 @@ Draw the ladders.
 <td class="asm-label">DrawRoomLadders_Loop</td>
 <td class="address-2"><span id="a95c"></span>A95C</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1"><span class="register">A</span>=this ladder's column.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -401,55 +401,51 @@ Draw the ladders.
 <td class="asm-label"></td>
 <td class="address-1"><span id="a961"></span>A961</td>
 <td class="instruction">LD C,A</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="2"><span class="register">C</span>=the column, then advance to the row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a962"></span>A962</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a963"></span>A963</td>
 <td class="instruction">LD B,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="2"><span class="register">B</span>=the row, then advance past this entry.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a964"></span>A964</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a965"></span>A965</td>
 <td class="instruction">LD A,$2F</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<a href="8478.html#84f0">Graphics_Ladder</a> (2F).</td>
+<td class="comment-1" rowspan="3">Set the ladder graphic, width and height.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a967"></span>A967</td>
 <td class="instruction">LD E,$02</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=Sprite width (02).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a969"></span>A969</td>
 <td class="instruction">LD D,$05</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=Sprite height (05).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a96b"></span>A96B</td>
 <td class="instruction">CALL <a href="A83F.html">WriteSpriteBuffer</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A83F.html">WriteSpriteBuffer</a>.</td>
+<td class="comment-1" rowspan="1">Write the ladder into the room buffer using <a href="A83F.html">WriteSpriteBuffer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a96e"></span>A96E</td>
 <td class="instruction">CALL <a href="A8AF.html">PrintSpriteTiles</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A8AF.html">PrintSpriteTiles</a>.</td>
+<td class="comment-1" rowspan="1">Print the ladder using <a href="A8AF.html">PrintSpriteTiles</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -477,37 +473,34 @@ Draws the front facing doors which lead to other rooms.
 <td class="asm-label">DrawRoomDoors_Loop</td>
 <td class="address-2"><span id="a976"></span>A976</td>
 <td class="instruction">LD C,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="2"><span class="register">C</span>=the door column, then advance to the row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a977"></span>A977</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a978"></span>A978</td>
 <td class="instruction">LD B,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="2"><span class="register">B</span>=the door row, then advance to the colour.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a979"></span>A979</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a97a"></span>A97A</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="3"><span class="register">A</span>=the door colour, then skip the unused byte.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a97b"></span>A97B</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="2">Increment <span class="register">HL</span> by two.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -518,13 +511,13 @@ Draws the front facing doors which lead to other rooms.
 <td class="asm-label"></td>
 <td class="address-1"><span id="a97d"></span>A97D</td>
 <td class="instruction">PUSH AF</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">AF</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the door colour on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a97e"></span>A97E</td>
 <td class="instruction">LD A,$FF</td>
-<td class="comment-1" rowspan="3">Jump to <a href="A900.html#a996">DrawRoomKeysAndLockedDoors</a> if FF is equal to <span class="register">C</span>.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="A900.html#a996">DrawRoomKeysAndLockedDoors</a> if this door entry is the terminator (FF).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -540,7 +533,7 @@ Draws the front facing doors which lead to other rooms.
 <td class="asm-label"></td>
 <td class="address-1"><span id="a983"></span>A983</td>
 <td class="instruction">LD A,$10</td>
-<td class="comment-1" rowspan="2">Set INK to ...</td>
+<td class="comment-1" rowspan="4">Set INK from the door colour.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -551,43 +544,39 @@ Draws the front facing doors which lead to other rooms.
 <td class="asm-label"></td>
 <td class="address-1"><span id="a986"></span>A986</td>
 <td class="instruction">POP AF</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">AF</span> from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a987"></span>A987</td>
 <td class="instruction">RST $10</td>
-<td class="comment-1" rowspan="1">... the value held in <span class="register">A</span> (from the stack).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a988"></span>A988</td>
 <td class="instruction">LD A,$23</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<a href="8478.html#8490">Graphics_Door</a> (23).</td>
+<td class="comment-1" rowspan="3">Set the door graphic, width and height.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a98a"></span>A98A</td>
 <td class="instruction">LD E,$03</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=Sprite width (03).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a98c"></span>A98C</td>
 <td class="instruction">LD D,$04</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=Sprite height (04).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a98e"></span>A98E</td>
 <td class="instruction">CALL <a href="A83F.html">WriteSpriteBuffer</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A83F.html">WriteSpriteBuffer</a>.</td>
+<td class="comment-1" rowspan="1">Write the door into the room buffer using <a href="A83F.html">WriteSpriteBuffer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a991"></span>A991</td>
 <td class="instruction">CALL <a href="A8AF.html">PrintSpriteTiles</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A8AF.html">PrintSpriteTiles</a>.</td>
+<td class="comment-1" rowspan="1">Print the door using <a href="A8AF.html">PrintSpriteTiles</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -612,7 +601,7 @@ Draws the numbered keys and locked doors which correlate to them.
 <td class="comment-1" rowspan="1">Restore <span class="register">AF</span> from the stack.</td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="asm-label">DrawRoomKeysAndLockedDoors_SetInk</td>
 <td class="address-1"><span id="a997"></span>A997</td>
 <td class="instruction">LD A,$10</td>
 <td class="comment-1" rowspan="4">Set INK: *<a href="5BCF.html">ActiveRoom_ScaffoldingColour</a>.</td>
@@ -707,7 +696,7 @@ Draws the numbered keys and locked doors which correlate to them.
 <td class="comment-1" rowspan="1">Call <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/0DD9.html">CL_SET</a>.</td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="asm-label">DrawRoomKeysAndLockedDoors_SetDoorNumberInk</td>
 <td class="address-1"><span id="a9bf"></span>A9BF</td>
 <td class="instruction">LD A,$10</td>
 <td class="comment-1" rowspan="4">Set INK: *<a href="5BCF.html">ActiveRoom_ScaffoldingColour</a>.</td>
@@ -743,16 +732,16 @@ Draws the numbered keys and locked doors which correlate to them.
 <td class="asm-label"></td>
 <td class="address-1"><span id="a9cb"></span>A9CB</td>
 <td class="instruction">CALL <a href="A893.html">PopulateRoomBuffer</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A893.html">PopulateRoomBuffer</a>.</td>
+<td class="comment-1" rowspan="1">Write the door number into the room buffer using <a href="A893.html">PopulateRoomBuffer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a9ce"></span>A9CE</td>
 <td class="instruction">CALL <a href="A817.html">PrintUDG</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A817.html">PrintUDG</a>.</td>
+<td class="comment-1" rowspan="1">Print the door number using <a href="A817.html">PrintUDG</a>.</td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="asm-label">DrawRoomKeysAndLockedDoors_SetDoorBodyInk</td>
 <td class="address-1"><span id="a9d1"></span>A9D1</td>
 <td class="instruction">LD A,$10</td>
 <td class="comment-1" rowspan="4">Set INK: *<a href="5BCD.html">ActiveRoom_ClosedDoorColour</a>.</td>
@@ -806,13 +795,13 @@ Draws the numbered keys and locked doors which correlate to them.
 <td class="asm-label"></td>
 <td class="address-1"><span id="a9e0"></span>A9E0</td>
 <td class="instruction">CALL <a href="A83F.html">WriteSpriteBuffer</a></td>
-<td class="comment-1" rowspan="1">Write the locked door into the room buffer.</td>
+<td class="comment-1" rowspan="1">Write the locked door into the room buffer using <a href="A83F.html">WriteSpriteBuffer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a9e3"></span>A9E3</td>
 <td class="instruction">CALL <a href="A8AF.html">PrintSpriteTiles</a></td>
-<td class="comment-1" rowspan="1">Print the locked door.</td>
+<td class="comment-1" rowspan="1">Print the locked door using <a href="A8AF.html">PrintSpriteTiles</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -881,13 +870,13 @@ Draws the numbered keys and locked doors which correlate to them.
 <td class="asm-label"></td>
 <td class="address-1"><span id="a9ff"></span>A9FF</td>
 <td class="instruction">CALL <a href="A893.html">PopulateRoomBuffer</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A893.html">PopulateRoomBuffer</a>.</td>
+<td class="comment-1" rowspan="1">Write the key letter into the room buffer using <a href="A893.html">PopulateRoomBuffer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="aa02"></span>AA02</td>
 <td class="instruction">CALL <a href="A817.html">PrintUDG</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A817.html">PrintUDG</a>.</td>
+<td class="comment-1" rowspan="1">Print the key letter using <a href="A817.html">PrintUDG</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -933,13 +922,13 @@ All the keys share the same bottom half.
 <td class="asm-label"></td>
 <td class="address-1"><span id="aa0f"></span>AA0F</td>
 <td class="instruction">CALL <a href="A893.html">PopulateRoomBuffer</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A893.html">PopulateRoomBuffer</a>.</td>
+<td class="comment-1" rowspan="1">Write the key stem into the room buffer using <a href="A893.html">PopulateRoomBuffer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="aa12"></span>AA12</td>
 <td class="instruction">CALL <a href="A817.html">PrintUDG</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A817.html">PrintUDG</a>.</td>
+<td class="comment-1" rowspan="1">Print the key stem using <a href="A817.html">PrintUDG</a>.</td>
 </tr>
 <tr>
 <td class="asm-label">DrawRoomKeysAndLockedDoors_Next</td>
@@ -1061,13 +1050,13 @@ Draw room items.
 <td class="asm-label"></td>
 <td class="address-1"><span id="aa42"></span>AA42</td>
 <td class="instruction">CALL <a href="A83F.html">WriteSpriteBuffer</a></td>
-<td class="comment-1" rowspan="1">Write the item into the room buffer.</td>
+<td class="comment-1" rowspan="1">Write the item into the room buffer using <a href="A83F.html">WriteSpriteBuffer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="aa45"></span>AA45</td>
 <td class="instruction">CALL <a href="A8AF.html">PrintSpriteTiles</a></td>
-<td class="comment-1" rowspan="1">Print the item.</td>
+<td class="comment-1" rowspan="1">Print the item using <a href="A8AF.html">PrintSpriteTiles</a>.</td>
 </tr>
 <tr>
 <td class="asm-label">DrawRoomItems_Next</td>
@@ -1190,7 +1179,7 @@ Draw all the room "furniture", like the barrels and stacks of crates.
 <td class="asm-label"></td>
 <td class="address-1"><span id="aa76"></span>AA76</td>
 <td class="instruction">CALL <a href="A83F.html">WriteSpriteBuffer</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A83F.html">WriteSpriteBuffer</a>.</td>
+<td class="comment-1" rowspan="1">Write the furniture into the room buffer using <a href="A83F.html">WriteSpriteBuffer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1202,7 +1191,7 @@ Draw all the room "furniture", like the barrels and stacks of crates.
 <td class="asm-label"></td>
 <td class="address-1"><span id="aa7b"></span>AA7B</td>
 <td class="instruction">CALL <a href="A8AF.html">PrintSpriteTiles</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A8AF.html">PrintSpriteTiles</a>.</td>
+<td class="comment-1" rowspan="1">Print the furniture using <a href="A8AF.html">PrintSpriteTiles</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1283,7 +1272,7 @@ Next: <a href="AA97.html">AA97</a>
 </table>
 <footer>
 <div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird &copy; 2025 ArcadeGeek LTD.</div>
+<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.1.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/43264.html">Switch to decimal</a>.</div>

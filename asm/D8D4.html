@@ -41,15 +41,8 @@ Next: <a href="D8E2.html">D8E2</a>
 <div class="paragraph">
 Used by the routines at <a href="CE41.html">GoldfishGame</a>, <a href="D05B.html">GoldfishGame_RefillOxygen</a>, <a href="D0AC.html">AnimateTitleScreen</a>, <a href="D260.html">GoldfishGame_Handler_Bubbles</a> and <a href="D7E7.html">Handler_SeaCreatures_Chooser</a>.
 </div>
-</div>
-</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="d8d4"></span>
-<div class="comments">
 <div class="paragraph">
-This routine simply updates *<a href="D86F.html">D86F</a> with (*<a href="D86F.html">D86F</a>*05)+01.
+Writes (*<a href="D86F.html">TitleScreen_AnimationSeed</a>*05)+01 back to *<a href="D86F.html">TitleScreen_AnimationSeed</a>.
 </div>
 </div>
 </td>
@@ -58,25 +51,22 @@ This routine simply updates *<a href="D86F.html">D86F</a> with (*<a href="D86F.h
 <td class="asm-label">UpdateAnimationCounter</td>
 <td class="address-2"><span id="d8d4"></span>D8D4</td>
 <td class="instruction">LD A,($D86F)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="D86F.html">D86F</a>.</td>
+<td class="comment-1" rowspan="7">Write (*<a href="D86F.html">TitleScreen_AnimationSeed</a>*05)+01 to *<a href="D86F.html">TitleScreen_AnimationSeed</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d8d7"></span>D8D7</td>
 <td class="instruction">LD B,A</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=<span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d8d8"></span>D8D8</td>
 <td class="instruction">INC B</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">B</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d8d9"></span>D8D9</td>
 <td class="instruction">SLA A</td>
-<td class="comment-1" rowspan="2">Shift <span class="register">A</span> left two positions (with carry).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -87,13 +77,11 @@ This routine simply updates *<a href="D86F.html">D86F</a> with (*<a href="D86F.h
 <td class="asm-label"></td>
 <td class="address-1"><span id="d8dd"></span>D8DD</td>
 <td class="instruction">ADD A,B</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=<span class="register">B</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d8de"></span>D8DE</td>
 <td class="instruction">LD ($D86F),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="D86F.html">D86F</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -115,7 +103,7 @@ Next: <a href="D8E2.html">D8E2</a>
 </table>
 <footer>
 <div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird &copy; 2025 ArcadeGeek LTD.</div>
+<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.1.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/55508.html">Switch to decimal</a>.</div>

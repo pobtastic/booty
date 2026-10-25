@@ -73,12 +73,13 @@ Used by the routines at <a href="57901.html">Handler_Animals</a>, <a href="58336
 <td class="asm-label">PrintSpriteUpdateBuffer</td>
 <td class="address-2"><span id="59271"></span>59271</td>
 <td class="instruction">LD HL,(23606)</td>
-<td class="comment-1" rowspan="2">Stash the current *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23606.html">CHARS</a> on the stack.</td>
+<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23606.html">CHARS</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59274"></span>59274</td>
 <td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the current character set pointer on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -148,7 +149,7 @@ Used by the routines at <a href="57901.html">Handler_Animals</a>, <a href="58336
 <td class="instruction">POP BC</td>
 </tr>
 <tr>
-<td class="asm-label">PrintSpriteUpdateBuffer_0</td>
+<td class="asm-label">PrintSpriteUpdateBuffer_PrintTile</td>
 <td class="address-2"><span id="59299"></span>59299</td>
 <td class="instruction">PUSH DE</td>
 <td class="comment-1" rowspan="1">Stash <span class="register">DE</span> on the stack.</td>
@@ -202,12 +203,12 @@ Used by the routines at <a href="57901.html">Handler_Animals</a>, <a href="58336
 <td class="asm-label"></td>
 <td class="address-1"><span id="59314"></span>59314</td>
 <td class="instruction">CP 0</td>
-<td class="comment-1" rowspan="2">Jump to <a href="59271.html#59325">PrintSpriteUpdateBuffer_1</a> if <span class="register">A</span> is not equal to 0.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="59271.html#59325">PrintSpriteUpdateBuffer_TestBitSeven</a> if <span class="register">A</span> is not equal to 0.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59316"></span>59316</td>
-<td class="instruction">JR NZ,<a href="59271.html#59325">PrintSpriteUpdateBuffer_1</a></td>
+<td class="instruction">JR NZ,<a href="59271.html#59325">PrintSpriteUpdateBuffer_TestBitSeven</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -224,11 +225,11 @@ Used by the routines at <a href="57901.html">Handler_Animals</a>, <a href="58336
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59323"></span>59323</td>
-<td class="instruction">JR <a href="59271.html#59347">PrintSpriteUpdateBuffer_2</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="59271.html#59347">PrintSpriteUpdateBuffer_2</a>.</td>
+<td class="instruction">JR <a href="59271.html#59347">PrintSpriteUpdateBuffer_WriteAttribute</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="59271.html#59347">PrintSpriteUpdateBuffer_WriteAttribute</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">PrintSpriteUpdateBuffer_1</td>
+<td class="asm-label">PrintSpriteUpdateBuffer_TestBitSeven</td>
 <td class="address-2"><span id="59325"></span>59325</td>
 <td class="instruction">PUSH AF</td>
 <td class="comment-1" rowspan="2">Stash <span class="register">AF</span> and <span class="register">AF</span> on the stack.</td>
@@ -247,8 +248,8 @@ Used by the routines at <a href="57901.html">Handler_Animals</a>, <a href="58336
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59329"></span>59329</td>
-<td class="instruction">CALL NZ,<a href="59271.html#59387">PrintSpriteUpdateBuffer_4</a></td>
-<td class="comment-1" rowspan="1">Call <a href="59271.html#59387">PrintSpriteUpdateBuffer_4</a> if bit 7 is set.</td>
+<td class="instruction">CALL NZ,<a href="59271.html#59387">PrintSpriteUpdateBuffer_UseBarrelFont</a></td>
+<td class="comment-1" rowspan="1">Call <a href="59271.html#59387">PrintSpriteUpdateBuffer_UseBarrelFont</a> if bit 7 is set.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -277,8 +278,8 @@ Used by the routines at <a href="57901.html">Handler_Animals</a>, <a href="58336
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59337"></span>59337</td>
-<td class="instruction">JR Z,<a href="59271.html#59347">PrintSpriteUpdateBuffer_2</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="59271.html#59347">PrintSpriteUpdateBuffer_2</a> if bits 0-6 are zero.</td>
+<td class="instruction">JR Z,<a href="59271.html#59347">PrintSpriteUpdateBuffer_WriteAttribute</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="59271.html#59347">PrintSpriteUpdateBuffer_WriteAttribute</a> if bits 0-6 are zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -304,7 +305,7 @@ Used by the routines at <a href="57901.html">Handler_Animals</a>, <a href="58336
 <td class="comment-1" rowspan="1">Restore <span class="register">HL</span> from the stack.</td>
 </tr>
 <tr>
-<td class="asm-label">PrintSpriteUpdateBuffer_2</td>
+<td class="asm-label">PrintSpriteUpdateBuffer_WriteAttribute</td>
 <td class="address-2"><span id="59347"></span>59347</td>
 <td class="instruction">PUSH DE</td>
 <td class="comment-1" rowspan="2">Stash <span class="register">DE</span> and <span class="register">HL</span> on the stack.</td>
@@ -341,7 +342,7 @@ Used by the routines at <a href="57901.html">Handler_Animals</a>, <a href="58336
 <td class="asm-label"></td>
 <td class="address-1"><span id="59357"></span>59357</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="59271.html#59371">PrintSpriteUpdateBuffer_3</a> if *<span class="register">HL</span> is equal to 0.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="59271.html#59371">PrintSpriteUpdateBuffer_NextColumn</a> if *<span class="register">HL</span> is equal to 0.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -351,7 +352,7 @@ Used by the routines at <a href="57901.html">Handler_Animals</a>, <a href="58336
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59360"></span>59360</td>
-<td class="instruction">JR Z,<a href="59271.html#59371">PrintSpriteUpdateBuffer_3</a></td>
+<td class="instruction">JR Z,<a href="59271.html#59371">PrintSpriteUpdateBuffer_NextColumn</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -384,7 +385,7 @@ Used by the routines at <a href="57901.html">Handler_Animals</a>, <a href="58336
 <td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
-<td class="asm-label">PrintSpriteUpdateBuffer_3</td>
+<td class="asm-label">PrintSpriteUpdateBuffer_NextColumn</td>
 <td class="address-2"><span id="59371"></span>59371</td>
 <td class="instruction">POP HL</td>
 <td class="comment-1" rowspan="2">Restore <span class="register">HL</span> and <span class="register">DE</span> from the stack.</td>
@@ -403,8 +404,8 @@ Used by the routines at <a href="57901.html">Handler_Animals</a>, <a href="58336
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59374"></span>59374</td>
-<td class="instruction">JR NZ,<a href="59271.html#59299">PrintSpriteUpdateBuffer_0</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="59271.html#59299">PrintSpriteUpdateBuffer_0</a> until <span class="register">E</span> is zero.</td>
+<td class="instruction">JR NZ,<a href="59271.html#59299">PrintSpriteUpdateBuffer_PrintTile</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="59271.html#59299">PrintSpriteUpdateBuffer_PrintTile</a> until <span class="register">E</span> is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -434,12 +435,13 @@ Used by the routines at <a href="57901.html">Handler_Animals</a>, <a href="58336
 <td class="asm-label">PrintSpriteUpdateBuffer_Housekeeping</td>
 <td class="address-2"><span id="59382"></span>59382</td>
 <td class="instruction">POP HL</td>
-<td class="comment-1" rowspan="2">Restore the original value of *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23606.html">CHARS</a> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the original character set pointer from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59383"></span>59383</td>
 <td class="instruction">LD (23606),HL</td>
+<td class="comment-1" rowspan="1">Write it back to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23606.html">CHARS</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -448,7 +450,7 @@ Used by the routines at <a href="57901.html">Handler_Animals</a>, <a href="58336
 <td class="comment-1" rowspan="1">Return.</td>
 </tr>
 <tr>
-<td class="asm-label">PrintSpriteUpdateBuffer_4</td>
+<td class="asm-label">PrintSpriteUpdateBuffer_UseBarrelFont</td>
 <td class="address-2"><span id="59387"></span>59387</td>
 <td class="instruction">PUSH HL</td>
 <td class="comment-1" rowspan="1">Stash <span class="register">HL</span> on the stack.</td>
@@ -490,7 +492,7 @@ Next: <a href="59396.html">59396</a>
 </table>
 <footer>
 <div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird &copy; 2025 ArcadeGeek LTD.</div>
+<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.1.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/E787.html">Switch to hexadecimal</a>.</div>

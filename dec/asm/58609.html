@@ -83,7 +83,7 @@ Walk the lift table painting a mask under each moving lift.
 <td class="asm-label"></td>
 <td class="address-1"><span id="58619"></span>58619</td>
 <td class="instruction">LD A,(IX+5)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="58609.html#58673">Handler_LiftMasks_3</a> if this lift has no vertical movement.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="58609.html#58673">Handler_LiftMasks_NextLift</a> if this lift has no vertical movement.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -93,7 +93,7 @@ Walk the lift table painting a mask under each moving lift.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="58624"></span>58624</td>
-<td class="instruction">JR Z,<a href="58609.html#58673">Handler_LiftMasks_3</a></td>
+<td class="instruction">JR Z,<a href="58609.html#58673">Handler_LiftMasks_NextLift</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -111,7 +111,7 @@ Walk the lift table painting a mask under each moving lift.
 <td class="asm-label"></td>
 <td class="address-1"><span id="58632"></span>58632</td>
 <td class="instruction">LD A,(IX+3)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="58609.html#58695">Handler_LiftMasks_5</a> if the lift is on sub-row 3.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="58609.html#58695">Handler_LiftMasks_SubRowThree</a> if the lift is on sub-row 3.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -121,29 +121,29 @@ Walk the lift table painting a mask under each moving lift.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="58637"></span>58637</td>
-<td class="instruction">JR Z,<a href="58609.html#58695">Handler_LiftMasks_5</a></td>
+<td class="instruction">JR Z,<a href="58609.html#58695">Handler_LiftMasks_SubRowThree</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="58639"></span>58639</td>
 <td class="instruction">CP 2</td>
-<td class="comment-1" rowspan="2">Jump to <a href="58609.html#58680">Handler_LiftMasks_4</a> if the lift is on sub-row 2.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="58609.html#58680">Handler_LiftMasks_SubRowTwo</a> if the lift is on sub-row 2.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="58641"></span>58641</td>
-<td class="instruction">JR Z,<a href="58609.html#58680">Handler_LiftMasks_4</a></td>
+<td class="instruction">JR Z,<a href="58609.html#58680">Handler_LiftMasks_SubRowTwo</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="58643"></span>58643</td>
 <td class="instruction">CP 1</td>
-<td class="comment-1" rowspan="2">Jump to <a href="58609.html#58708">Handler_LiftMasks_6</a> if the lift is on sub-row 1.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="58609.html#58708">Handler_LiftMasks_SubRowOne</a> if the lift is on sub-row 1.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="58645"></span>58645</td>
-<td class="instruction">JR Z,<a href="58609.html#58708">Handler_LiftMasks_6</a></td>
+<td class="instruction">JR Z,<a href="58609.html#58708">Handler_LiftMasks_SubRowOne</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -158,13 +158,13 @@ Walk the lift table painting a mask under each moving lift.
 <td class="comment-1" rowspan="1">Call <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/3545.html">CL_SET</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_LiftMasks_0</td>
+<td class="asm-label">Handler_LiftMasks_SetFourRows</td>
 <td class="address-2"><span id="58651"></span>58651</td>
 <td class="instruction">LD D,4</td>
 <td class="comment-1" rowspan="1"><span class="register">D</span>=4 (four pixel rows of mask).</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_LiftMasks_1</td>
+<td class="asm-label">Handler_LiftMasks_NextPixelRow</td>
 <td class="address-2"><span id="58653"></span>58653</td>
 <td class="instruction">LD B,(IX+7)</td>
 <td class="comment-1" rowspan="1"><span class="register">B</span>=the lift width.</td>
@@ -200,7 +200,7 @@ Walk the lift table painting a mask under each moving lift.
 <td class="comment-1" rowspan="1">Decrease <span class="register">H</span> by one.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_LiftMasks_2</td>
+<td class="asm-label">Handler_LiftMasks_WriteRowLoop</td>
 <td class="address-2"><span id="58666"></span>58666</td>
 <td class="instruction">LD (HL),A</td>
 <td class="comment-1" rowspan="1">Write the mask byte into the display file.</td>
@@ -214,8 +214,8 @@ Walk the lift table painting a mask under each moving lift.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="58668"></span>58668</td>
-<td class="instruction">DJNZ <a href="58609.html#58666">Handler_LiftMasks_2</a></td>
-<td class="comment-1" rowspan="1">Decrease the width counter by one and loop back to <a href="58609.html#58666">Handler_LiftMasks_2</a> until this pixel row is masked.</td>
+<td class="instruction">DJNZ <a href="58609.html#58666">Handler_LiftMasks_WriteRowLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the width counter by one and loop back to <a href="58609.html#58666">Handler_LiftMasks_WriteRowLoop</a> until this pixel row is masked.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -226,11 +226,11 @@ Walk the lift table painting a mask under each moving lift.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="58671"></span>58671</td>
-<td class="instruction">JR NZ,<a href="58609.html#58653">Handler_LiftMasks_1</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="58609.html#58653">Handler_LiftMasks_1</a> until all four rows are masked.</td>
+<td class="instruction">JR NZ,<a href="58609.html#58653">Handler_LiftMasks_NextPixelRow</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="58609.html#58653">Handler_LiftMasks_NextPixelRow</a> until all four rows are masked.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_LiftMasks_3</td>
+<td class="asm-label">Handler_LiftMasks_NextLift</td>
 <td class="address-2"><span id="58673"></span>58673</td>
 <td class="instruction">LD DE,16</td>
 <td class="comment-1" rowspan="2">Move <span class="register">IX</span> on to the next sixteen-byte lift entry.</td>
@@ -257,7 +257,7 @@ Mask from two pixel rows further down (sub-row 2).
 </td>
 </tr>
 <tr>
-<td class="asm-label">Handler_LiftMasks_4</td>
+<td class="asm-label">Handler_LiftMasks_SubRowTwo</td>
 <td class="address-2"><span id="58680"></span>58680</td>
 <td class="instruction">CALL 3545</td>
 <td class="comment-1" rowspan="1">Call <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/3545.html">CL_SET</a>.</td>
@@ -298,8 +298,8 @@ Mask from two pixel rows further down (sub-row 2).
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="58693"></span>58693</td>
-<td class="instruction">JR <a href="58609.html#58651">Handler_LiftMasks_0</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="58609.html#58651">Handler_LiftMasks_0</a>.</td>
+<td class="instruction">JR <a href="58609.html#58651">Handler_LiftMasks_SetFourRows</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="58609.html#58651">Handler_LiftMasks_SetFourRows</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -312,7 +312,7 @@ Mask from one pixel row further down (sub-row 3).
 </td>
 </tr>
 <tr>
-<td class="asm-label">Handler_LiftMasks_5</td>
+<td class="asm-label">Handler_LiftMasks_SubRowThree</td>
 <td class="address-2"><span id="58695"></span>58695</td>
 <td class="instruction">CALL 3545</td>
 <td class="comment-1" rowspan="1">Call <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/3545.html">CL_SET</a>.</td>
@@ -343,8 +343,8 @@ Mask from one pixel row further down (sub-row 3).
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="58706"></span>58706</td>
-<td class="instruction">JR <a href="58609.html#58651">Handler_LiftMasks_0</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="58609.html#58651">Handler_LiftMasks_0</a>.</td>
+<td class="instruction">JR <a href="58609.html#58651">Handler_LiftMasks_SetFourRows</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="58609.html#58651">Handler_LiftMasks_SetFourRows</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -357,7 +357,7 @@ Mask from three pixel rows further down (sub-row 1).
 </td>
 </tr>
 <tr>
-<td class="asm-label">Handler_LiftMasks_6</td>
+<td class="asm-label">Handler_LiftMasks_SubRowOne</td>
 <td class="address-2"><span id="58708"></span>58708</td>
 <td class="instruction">PUSH BC</td>
 <td class="comment-1" rowspan="1">Stash the lift co-ordinates on the stack.</td>
@@ -403,7 +403,7 @@ Mask from three pixel rows further down (sub-row 1).
 <td class="comment-1" rowspan="1"><span class="register">D</span>=2 (two pixel rows of mask).</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_LiftMasks_7</td>
+<td class="asm-label">Handler_LiftMasks_ShortRow</td>
 <td class="address-2"><span id="58724"></span>58724</td>
 <td class="instruction">LD HL,(23684)</td>
 <td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23684.html">DF_CC</a>.</td>
@@ -439,7 +439,7 @@ Mask from three pixel rows further down (sub-row 1).
 <td class="comment-1" rowspan="1"><span class="register">B</span>=the lift width.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_LiftMasks_8</td>
+<td class="asm-label">Handler_LiftMasks_ShortRowLoop</td>
 <td class="address-2"><span id="58737"></span>58737</td>
 <td class="instruction">LD (HL),A</td>
 <td class="comment-1" rowspan="1">Write the mask byte into the display file.</td>
@@ -453,8 +453,8 @@ Mask from three pixel rows further down (sub-row 1).
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="58739"></span>58739</td>
-<td class="instruction">DJNZ <a href="58609.html#58737">Handler_LiftMasks_8</a></td>
-<td class="comment-1" rowspan="1">Decrease the width counter by one and loop back to <a href="58609.html#58737">Handler_LiftMasks_8</a> until this pixel row is masked.</td>
+<td class="instruction">DJNZ <a href="58609.html#58737">Handler_LiftMasks_ShortRowLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the width counter by one and loop back to <a href="58609.html#58737">Handler_LiftMasks_ShortRowLoop</a> until this pixel row is masked.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -465,8 +465,8 @@ Mask from three pixel rows further down (sub-row 1).
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="58742"></span>58742</td>
-<td class="instruction">JR NZ,<a href="58609.html#58724">Handler_LiftMasks_7</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="58609.html#58724">Handler_LiftMasks_7</a> until both rows are masked.</td>
+<td class="instruction">JR NZ,<a href="58609.html#58724">Handler_LiftMasks_ShortRow</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="58609.html#58724">Handler_LiftMasks_ShortRow</a> until both rows are masked.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -495,8 +495,8 @@ Mask from three pixel rows further down (sub-row 1).
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="58751"></span>58751</td>
-<td class="instruction">JR <a href="58609.html#58653">Handler_LiftMasks_1</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="58609.html#58653">Handler_LiftMasks_1</a>.</td>
+<td class="instruction">JR <a href="58609.html#58653">Handler_LiftMasks_NextPixelRow</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="58609.html#58653">Handler_LiftMasks_NextPixelRow</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -512,7 +512,7 @@ Next: <a href="58753.html">58753</a>
 </table>
 <footer>
 <div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird &copy; 2025 ArcadeGeek LTD.</div>
+<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.1.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/E4F1.html">Switch to hexadecimal</a>.</div>

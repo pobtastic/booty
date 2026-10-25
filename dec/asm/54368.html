@@ -85,7 +85,7 @@ Store the Sprite ID. Note; it is incremented on each UDG character block being p
 <td class="asm-label"></td>
 <td class="address-1"><span id="54369"></span>54369</td>
 <td class="instruction">DEC A</td>
-<td class="comment-1" rowspan="2">Decrease the Spite ID by one and store it at *<a href="56124.html">GoldfishGame_TempSpriteID</a>.</td>
+<td class="comment-1" rowspan="2">Decrease the sprite ID by one and store it at *<a href="56124.html">GoldfishGame_TempSpriteID</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -219,13 +219,13 @@ Action this sprite ID (+1 and print it to the screen buffer).
 <td class="asm-label"></td>
 <td class="address-1"><span id="54406"></span>54406</td>
 <td class="instruction">CALL <a href="54099.html">GoldfishGame_PrintColourUDG</a></td>
-<td class="comment-1" rowspan="1">Call <a href="54099.html">GoldfishGame_PrintColourUDG</a>.</td>
+<td class="comment-1" rowspan="1">Print this colour UDG using <a href="54099.html">GoldfishGame_PrintColourUDG</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54409"></span>54409</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="3">Call <a href="54368.html#54428">GoldfishGame_PrintSprite_0</a> if <span class="register">C</span> is equal to 2.</td>
+<td class="comment-1" rowspan="3">Call <a href="54368.html#54428">GoldfishGame_PrintSprite_SkipColumn</a> if the print column is the right-edge column (2).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -235,7 +235,7 @@ Action this sprite ID (+1 and print it to the screen buffer).
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54412"></span>54412</td>
-<td class="instruction">CALL Z,<a href="54368.html#54428">GoldfishGame_PrintSprite_0</a></td>
+<td class="instruction">CALL Z,<a href="54368.html#54428">GoldfishGame_PrintSprite_SkipColumn</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -328,28 +328,36 @@ Housekeeping, and return.
 <td class="comment-1" rowspan="1">Return.</td>
 </tr>
 <tr>
-<td class="asm-label">GoldfishGame_PrintSprite_0</td>
+<td class="routine-comment" colspan="5">
+<span id="54428"></span>
+<div class="comments">
+<div class="paragraph">
+The print column has reached the right-hand screen edge; skip the rest of this row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">GoldfishGame_PrintSprite_SkipColumn</td>
 <td class="address-2"><span id="54428"></span>54428</td>
 <td class="instruction">DEC E</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">E</span> by one.</td>
+<td class="comment-1" rowspan="3">Test whether this is the last remaining tile.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54429"></span>54429</td>
 <td class="instruction">PUSH AF</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">AF</span> on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54430"></span>54430</td>
 <td class="instruction">INC E</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">E</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54431"></span>54431</td>
 <td class="instruction">LD A,(56124)</td>
-<td class="comment-1" rowspan="3">Increment *<a href="56124.html">GoldfishGame_TempSpriteID</a> by one.</td>
+<td class="comment-1" rowspan="3">Advance the sprite ID past the tile being skipped.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -365,25 +373,23 @@ Housekeeping, and return.
 <td class="asm-label"></td>
 <td class="address-1"><span id="54438"></span>54438</td>
 <td class="instruction">POP AF</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">AF</span> from the stack.</td>
+<td class="comment-1" rowspan="2">Return if that was the last tile in the row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54439"></span>54439</td>
 <td class="instruction">RET Z</td>
-<td class="comment-1" rowspan="1">Return if <span class="register">A</span>  is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54440"></span>54440</td>
 <td class="instruction">DEC E</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">E</span> by one.</td>
+<td class="comment-1" rowspan="2">Skip one remaining tile and loop back to <a href="54368.html#54428">GoldfishGame_PrintSprite_SkipColumn</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54441"></span>54441</td>
-<td class="instruction">JR <a href="54368.html#54428">GoldfishGame_PrintSprite_0</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="54368.html#54428">GoldfishGame_PrintSprite_0</a>.</td>
+<td class="instruction">JR <a href="54368.html#54428">GoldfishGame_PrintSprite_SkipColumn</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -465,7 +471,7 @@ Next: <a href="54462.html">54462</a>
 </table>
 <footer>
 <div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird &copy; 2025 ArcadeGeek LTD.</div>
+<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.1.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/D460.html">Switch to hexadecimal</a>.</div>

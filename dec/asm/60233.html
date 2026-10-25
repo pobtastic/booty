@@ -73,18 +73,18 @@ Used by the routines at <a href="58123.html">PlayerControls_Kempston</a> and <a 
 <td class="asm-label"></td>
 <td class="address-1"><span id="60239"></span>60239</td>
 <td class="instruction">CP 3</td>
-<td class="comment-1" rowspan="2">Jump to <a href="60233.html#60266">PlayerMoveLeft_0</a> if *<a href="62001.html#62018">PlayerActionState</a> is not on a ladder.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="60233.html#60266">PlayerMoveLeft_FaceAndWalk</a> if *<a href="62001.html#62018">PlayerActionState</a> is not on a ladder.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60241"></span>60241</td>
-<td class="instruction">JR NZ,<a href="60233.html#60266">PlayerMoveLeft_0</a></td>
+<td class="instruction">JR NZ,<a href="60233.html#60266">PlayerMoveLeft_FaceAndWalk</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60243"></span>60243</td>
 <td class="instruction">LD A,(IX+3)</td>
-<td class="comment-1" rowspan="3">Return if *<a href="62001.html#62004">62004</a> is not 3.</td>
+<td class="comment-1" rowspan="3">Return if *<a href="62001.html#62004">PlayerVerticalPosition</a> is not 3.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -100,7 +100,7 @@ Used by the routines at <a href="58123.html">PlayerControls_Kempston</a> and <a 
 <td class="asm-label"></td>
 <td class="address-1"><span id="60249"></span>60249</td>
 <td class="instruction">LD A,255</td>
-<td class="comment-1" rowspan="2">Force *<a href="62252.html#62253">62253</a> so the middle foot does not see a floor.</td>
+<td class="comment-1" rowspan="2">Force *<a href="62252.html#62253">PlayerCollisionMask_Middle</a> so the middle foot does not see a floor.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -111,7 +111,7 @@ Used by the routines at <a href="58123.html">PlayerControls_Kempston</a> and <a 
 <td class="asm-label"></td>
 <td class="address-1"><span id="60254"></span>60254</td>
 <td class="instruction">LD A,(IX+1)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="60233.html#60266">PlayerMoveLeft_0</a> if *<a href="62001.html#62002">62002</a> is at the top of the ladder.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="60233.html#60266">PlayerMoveLeft_FaceAndWalk</a> if *<a href="62001.html#62002">PlayerVerticalCoordinate</a> is at the top of the ladder.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -121,13 +121,13 @@ Used by the routines at <a href="58123.html">PlayerControls_Kempston</a> and <a 
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60260"></span>60260</td>
-<td class="instruction">JR Z,<a href="60233.html#60266">PlayerMoveLeft_0</a></td>
+<td class="instruction">JR Z,<a href="60233.html#60266">PlayerMoveLeft_FaceAndWalk</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60262"></span>60262</td>
 <td class="instruction">CP (IX+19)</td>
-<td class="comment-1" rowspan="2">Return if *<a href="62001.html#62002">62002</a> is not at the bottom of the ladder.</td>
+<td class="comment-1" rowspan="2">Return if *<a href="62001.html#62002">PlayerVerticalCoordinate</a> is not at the bottom of the ladder.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -145,10 +145,10 @@ Face and walk left.
 </td>
 </tr>
 <tr>
-<td class="asm-label">PlayerMoveLeft_0</td>
+<td class="asm-label">PlayerMoveLeft_FaceAndWalk</td>
 <td class="address-2"><span id="60266"></span>60266</td>
 <td class="instruction">LD A,(IX+17)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="60233.html#60281">PlayerMoveLeft_1</a> if *<a href="62001.html#62018">PlayerActionState</a> is already facing left.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="60233.html#60281">PlayerMoveLeft_AdvanceFrame</a> if *<a href="62001.html#62018">PlayerActionState</a> is already facing left.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -158,7 +158,7 @@ Face and walk left.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60271"></span>60271</td>
-<td class="instruction">JR Z,<a href="60233.html#60281">PlayerMoveLeft_1</a></td>
+<td class="instruction">JR Z,<a href="60233.html#60281">PlayerMoveLeft_AdvanceFrame</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -173,7 +173,7 @@ Face and walk left.
 <td class="comment-1" rowspan="1">Write the frame before the first left-facing walk sprite to *<a href="62001.html#62007">PlayerSpriteID</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">PlayerMoveLeft_1</td>
+<td class="asm-label">PlayerMoveLeft_AdvanceFrame</td>
 <td class="address-2"><span id="60281"></span>60281</td>
 <td class="instruction">LD A,(IX+6)</td>
 <td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="62001.html#62007">PlayerSpriteID</a>.</td>
@@ -194,12 +194,12 @@ Face and walk left.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60289"></span>60289</td>
 <td class="instruction">CP 128</td>
-<td class="comment-1" rowspan="2">Jump to <a href="60233.html#60297">PlayerMoveLeft_2</a> if the walk cycle has not wrapped.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="60233.html#60297">PlayerMoveLeft_SetDirection</a> if the walk cycle has not wrapped.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60291"></span>60291</td>
-<td class="instruction">JR NZ,<a href="60233.html#60297">PlayerMoveLeft_2</a></td>
+<td class="instruction">JR NZ,<a href="60233.html#60297">PlayerMoveLeft_SetDirection</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -208,10 +208,10 @@ Face and walk left.
 <td class="comment-1" rowspan="1">Reset *<a href="62001.html#62007">PlayerSpriteID</a> to the first left-facing frame.</td>
 </tr>
 <tr>
-<td class="asm-label">PlayerMoveLeft_2</td>
+<td class="asm-label">PlayerMoveLeft_SetDirection</td>
 <td class="address-2"><span id="60297"></span>60297</td>
 <td class="instruction">INC (IX+4)</td>
-<td class="comment-1" rowspan="1">Set *<a href="62001.html#62005">62005</a> to move left.</td>
+<td class="comment-1" rowspan="1">Set *<a href="62001.html#62005">PlayerHorizontalMovement</a> to move left.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -233,7 +233,7 @@ Next: <a href="60301.html">60301</a>
 </table>
 <footer>
 <div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird &copy; 2025 ArcadeGeek LTD.</div>
+<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.1.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/EB49.html">Switch to hexadecimal</a>.</div>

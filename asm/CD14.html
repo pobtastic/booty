@@ -249,39 +249,46 @@ As we've just set FE to every address, this means that every generated interrupt
 <td class="comment-1" rowspan="1">Enable interrupts.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="cd56"></span>
+<div class="comments">
+<div class="paragraph">
+Write 00 to the 80 bytes at <a href="A06C.html">Graphics_MaskSprite</a>. Later routines use this block as blank source tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cd56"></span>CD56</td>
 <td class="instruction">LD HL,$A06C</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="A06C.html">Graphics_MaskSprite</a>.</td>
+<td class="comment-1" rowspan="3">Point <span class="register">HL</span> at <a href="A06C.html">Graphics_MaskSprite</a> and set the fill byte and count.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cd59"></span>CD59</td>
 <td class="instruction">LD B,$80</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=80.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cd5b"></span>CD5B</td>
 <td class="instruction">XOR A</td>
-<td class="comment-1" rowspan="2">Write 00 to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
-<td class="asm-label">GameEntryPoint_0</td>
+<td class="asm-label">Clear_Mask_Sprite_Loop</td>
 <td class="address-2"><span id="cd5c"></span>CD5C</td>
 <td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="3">Write 00 to the next byte and loop back until all 80 tiles are clear.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cd5d"></span>CD5D</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cd5e"></span>CD5E</td>
-<td class="instruction">DJNZ <a href="CD14.html#cd5c">GameEntryPoint_0</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="CD14.html#cd5c">GameEntryPoint_0</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="CD14.html#cd5c">Clear_Mask_Sprite_Loop</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -344,7 +351,7 @@ Next: <a href="CD6F.html">CD6F</a>
 </table>
 <footer>
 <div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird &copy; 2025 ArcadeGeek LTD.</div>
+<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.1.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/52500.html">Switch to decimal</a>.</div>

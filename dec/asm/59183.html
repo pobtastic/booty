@@ -117,7 +117,7 @@ Writes a sprite into the in-game room buffer. Clone of <a href="43071.html">Writ
 <td class="instruction">LD (62261),A</td>
 </tr>
 <tr>
-<td class="asm-label">WriteGameSpriteBuffer_0</td>
+<td class="asm-label">WriteGameSpriteBuffer_NextRow</td>
 <td class="address-2"><span id="59195"></span>59195</td>
 <td class="instruction">LD A,(62261)</td>
 <td class="comment-1" rowspan="2">Reload the remaining width.</td>
@@ -156,7 +156,7 @@ Writes a sprite into the in-game room buffer. Clone of <a href="43071.html">Writ
 <td class="instruction">POP BC</td>
 </tr>
 <tr>
-<td class="asm-label">WriteGameSpriteBuffer_1</td>
+<td class="asm-label">WriteGameSpriteBuffer_NextTile</td>
 <td class="address-2"><span id="59206"></span>59206</td>
 <td class="instruction">LD A,(62262)</td>
 <td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="62262.html">ActiveSpriteID</a>.</td>
@@ -171,12 +171,12 @@ Writes a sprite into the in-game room buffer. Clone of <a href="43071.html">Writ
 <td class="asm-label"></td>
 <td class="address-1"><span id="59210"></span>59210</td>
 <td class="instruction">CP 0</td>
-<td class="comment-1" rowspan="2">Jump to <a href="59183.html#59217">WriteGameSpriteBuffer_2</a> if the tile ID wrapped.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="59183.html#59217">WriteGameSpriteBuffer_WriteTile</a> if the tile ID wrapped.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59212"></span>59212</td>
-<td class="instruction">JR Z,<a href="59183.html#59217">WriteGameSpriteBuffer_2</a></td>
+<td class="instruction">JR Z,<a href="59183.html#59217">WriteGameSpriteBuffer_WriteTile</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -185,7 +185,7 @@ Writes a sprite into the in-game room buffer. Clone of <a href="43071.html">Writ
 <td class="comment-1" rowspan="1">Write it back to *<a href="62262.html">ActiveSpriteID</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">WriteGameSpriteBuffer_2</td>
+<td class="asm-label">WriteGameSpriteBuffer_WriteTile</td>
 <td class="address-2"><span id="59217"></span>59217</td>
 <td class="instruction">CALL <a href="59396.html">PopulateGameRoomBuffer</a></td>
 <td class="comment-1" rowspan="1">Write that tile into the game room buffer.</td>
@@ -199,8 +199,8 @@ Writes a sprite into the in-game room buffer. Clone of <a href="43071.html">Writ
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59221"></span>59221</td>
-<td class="instruction">JR NZ,<a href="59183.html#59206">WriteGameSpriteBuffer_1</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="59183.html#59206">WriteGameSpriteBuffer_1</a> until this row is complete.</td>
+<td class="instruction">JR NZ,<a href="59183.html#59206">WriteGameSpriteBuffer_NextTile</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="59183.html#59206">WriteGameSpriteBuffer_NextTile</a> until this row is complete.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -211,8 +211,8 @@ Writes a sprite into the in-game room buffer. Clone of <a href="43071.html">Writ
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59224"></span>59224</td>
-<td class="instruction">JR Z,<a href="59183.html#59229">WriteGameSpriteBuffer_3</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="59183.html#59229">WriteGameSpriteBuffer_3</a> if every row is written.</td>
+<td class="instruction">JR Z,<a href="59183.html#59229">WriteGameSpriteBuffer_Done</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="59183.html#59229">WriteGameSpriteBuffer_Done</a> if every row is written.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -223,11 +223,11 @@ Writes a sprite into the in-game room buffer. Clone of <a href="43071.html">Writ
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59227"></span>59227</td>
-<td class="instruction">JR <a href="59183.html#59195">WriteGameSpriteBuffer_0</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="59183.html#59195">WriteGameSpriteBuffer_0</a>.</td>
+<td class="instruction">JR <a href="59183.html#59195">WriteGameSpriteBuffer_NextRow</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="59183.html#59195">WriteGameSpriteBuffer_NextRow</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">WriteGameSpriteBuffer_3</td>
+<td class="asm-label">WriteGameSpriteBuffer_Done</td>
 <td class="address-2"><span id="59229"></span>59229</td>
 <td class="instruction">POP HL</td>
 <td class="comment-1" rowspan="4">Restore <span class="register">HL</span>, <span class="register">DE</span>, <span class="register">BC</span> and <span class="register">AF</span> from the stack.</td>
@@ -267,7 +267,7 @@ Next: <a href="59234.html">59234</a>
 </table>
 <footer>
 <div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird &copy; 2025 ArcadeGeek LTD.</div>
+<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.1.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/E72F.html">Switch to hexadecimal</a>.</div>

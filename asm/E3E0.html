@@ -132,7 +132,7 @@ Used by the routine at <a href="DEA8.html">InitialiseGame</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="e402"></span>E402</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="3">Jump to <a href="E3E0.html#e412">Handler_Explosion_0</a> if the spark is off the right.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="E3E0.html#e412">Handler_Explosion_AddVelocity</a> if the spark is off the right.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -142,18 +142,18 @@ Used by the routine at <a href="DEA8.html">InitialiseGame</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e405"></span>E405</td>
-<td class="instruction">JR NC,<a href="E3E0.html#e412">Handler_Explosion_0</a></td>
+<td class="instruction">JR NC,<a href="E3E0.html#e412">Handler_Explosion_AddVelocity</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e407"></span>E407</td>
 <td class="instruction">CP $02</td>
-<td class="comment-1" rowspan="2">Jump to <a href="E3E0.html#e412">Handler_Explosion_0</a> if the spark is off the left.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="E3E0.html#e412">Handler_Explosion_AddVelocity</a> if the spark is off the left.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e409"></span>E409</td>
-<td class="instruction">JR C,<a href="E3E0.html#e412">Handler_Explosion_0</a></td>
+<td class="instruction">JR C,<a href="E3E0.html#e412">Handler_Explosion_AddVelocity</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -184,7 +184,7 @@ Used by the routine at <a href="DEA8.html">InitialiseGame</a>.
 <td class="instruction">POP BC</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Explosion_0</td>
+<td class="asm-label">Handler_Explosion_AddVelocity</td>
 <td class="address-2"><span id="e412"></span>E412</td>
 <td class="instruction">LD A,(IX+$03)</td>
 <td class="comment-1" rowspan="3">Add the spark's vertical velocity.</td>
@@ -304,7 +304,7 @@ Used by the routine at <a href="DEA8.html">InitialiseGame</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="e440"></span>E440</td>
 <td class="instruction">LD A,($F232)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="F231.html#f232">F232</a>.</td>
+<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="F231.html#f232">PlayerVerticalCoordinate</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -445,7 +445,7 @@ Next: <a href="E46F.html">E46F</a>
 </table>
 <footer>
 <div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird &copy; 2025 ArcadeGeek LTD.</div>
+<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.1.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/58336.html">Switch to decimal</a>.</div>

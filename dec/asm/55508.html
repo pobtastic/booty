@@ -41,15 +41,8 @@ Next: <a href="55522.html">55522</a>
 <div class="paragraph">
 Used by the routines at <a href="52801.html">GoldfishGame</a>, <a href="53339.html">GoldfishGame_RefillOxygen</a>, <a href="53420.html">AnimateTitleScreen</a>, <a href="53856.html">GoldfishGame_Handler_Bubbles</a> and <a href="55271.html">Handler_SeaCreatures_Chooser</a>.
 </div>
-</div>
-</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="55508"></span>
-<div class="comments">
 <div class="paragraph">
-This routine simply updates *<a href="55407.html">55407</a> with (*<a href="55407.html">55407</a>*5)+1.
+Writes (*<a href="55407.html">TitleScreen_AnimationSeed</a>*5)+1 back to *<a href="55407.html">TitleScreen_AnimationSeed</a>.
 </div>
 </div>
 </td>
@@ -58,25 +51,22 @@ This routine simply updates *<a href="55407.html">55407</a> with (*<a href="5540
 <td class="asm-label">UpdateAnimationCounter</td>
 <td class="address-2"><span id="55508"></span>55508</td>
 <td class="instruction">LD A,(55407)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="55407.html">55407</a>.</td>
+<td class="comment-1" rowspan="7">Write (*<a href="55407.html">TitleScreen_AnimationSeed</a>*5)+1 to *<a href="55407.html">TitleScreen_AnimationSeed</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="55511"></span>55511</td>
 <td class="instruction">LD B,A</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=<span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="55512"></span>55512</td>
 <td class="instruction">INC B</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">B</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="55513"></span>55513</td>
 <td class="instruction">SLA A</td>
-<td class="comment-1" rowspan="2">Shift <span class="register">A</span> left two positions (with carry).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -87,13 +77,11 @@ This routine simply updates *<a href="55407.html">55407</a> with (*<a href="5540
 <td class="asm-label"></td>
 <td class="address-1"><span id="55517"></span>55517</td>
 <td class="instruction">ADD A,B</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=<span class="register">B</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="55518"></span>55518</td>
 <td class="instruction">LD (55407),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="55407.html">55407</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -115,7 +103,7 @@ Next: <a href="55522.html">55522</a>
 </table>
 <footer>
 <div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird &copy; 2025 ArcadeGeek LTD.</div>
+<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.1.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/D8D4.html">Switch to hexadecimal</a>.</div>

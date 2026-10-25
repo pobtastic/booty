@@ -117,7 +117,7 @@ Writes a sprite into the room buffer, starting from sprite ID <span class="regis
 <td class="instruction">LD ($BAA3),A</td>
 </tr>
 <tr>
-<td class="asm-label">WriteSpriteBuffer_0</td>
+<td class="asm-label">WriteSpriteBuffer_NextRow</td>
 <td class="address-2"><span id="a84b"></span>A84B</td>
 <td class="instruction">LD A,($BAA3)</td>
 <td class="comment-1" rowspan="2">Reload the remaining width.</td>
@@ -156,7 +156,7 @@ Writes a sprite into the room buffer, starting from sprite ID <span class="regis
 <td class="instruction">POP BC</td>
 </tr>
 <tr>
-<td class="asm-label">WriteSpriteBuffer_1</td>
+<td class="asm-label">WriteSpriteBuffer_NextTile</td>
 <td class="address-2"><span id="a856"></span>A856</td>
 <td class="instruction">LD A,($BAA2)</td>
 <td class="comment-1" rowspan="3">Advance *<a href="BAA2.html">DrawSpriteID</a> to the next tile ID.</td>
@@ -186,8 +186,8 @@ Writes a sprite into the room buffer, starting from sprite ID <span class="regis
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a861"></span>A861</td>
-<td class="instruction">JR NZ,<a href="A83F.html#a856">WriteSpriteBuffer_1</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="A83F.html#a856">WriteSpriteBuffer_1</a> until this row is complete.</td>
+<td class="instruction">JR NZ,<a href="A83F.html#a856">WriteSpriteBuffer_NextTile</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A83F.html#a856">WriteSpriteBuffer_NextTile</a> until this row is complete.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -198,8 +198,8 @@ Writes a sprite into the room buffer, starting from sprite ID <span class="regis
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a864"></span>A864</td>
-<td class="instruction">JR Z,<a href="A83F.html#a869">WriteSpriteBuffer_2</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="A83F.html#a869">WriteSpriteBuffer_2</a> if every row is written.</td>
+<td class="instruction">JR Z,<a href="A83F.html#a869">WriteSpriteBuffer_Done</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A83F.html#a869">WriteSpriteBuffer_Done</a> if every row is written.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -210,11 +210,11 @@ Writes a sprite into the room buffer, starting from sprite ID <span class="regis
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a867"></span>A867</td>
-<td class="instruction">JR <a href="A83F.html#a84b">WriteSpriteBuffer_0</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="A83F.html#a84b">WriteSpriteBuffer_0</a>.</td>
+<td class="instruction">JR <a href="A83F.html#a84b">WriteSpriteBuffer_NextRow</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A83F.html#a84b">WriteSpriteBuffer_NextRow</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">WriteSpriteBuffer_2</td>
+<td class="asm-label">WriteSpriteBuffer_Done</td>
 <td class="address-2"><span id="a869"></span>A869</td>
 <td class="instruction">POP HL</td>
 <td class="comment-1" rowspan="4">Restore <span class="register">HL</span>, <span class="register">DE</span>, <span class="register">BC</span> and <span class="register">AF</span> from the stack.</td>
@@ -254,7 +254,7 @@ Next: <a href="A86E.html">A86E</a>
 </table>
 <footer>
 <div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird &copy; 2025 ArcadeGeek LTD.</div>
+<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.1.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/43071.html">Switch to decimal</a>.</div>

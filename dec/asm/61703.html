@@ -113,7 +113,7 @@ Picks up the key at <span class="register">BC</span>, blanks it, and reprints an
 <td class="asm-label"></td>
 <td class="address-1"><span id="61729"></span>61729</td>
 <td class="instruction">LD A,(IX+3)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="61703.html#61742">Handler_KeysAndLockedDoors_0</a> if the player is on this key's row.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="61703.html#61742">Handler_KeysAndLockedDoors_CollectKey</a> if the player is on this key's row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -123,7 +123,7 @@ Picks up the key at <span class="register">BC</span>, blanks it, and reprints an
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="61733"></span>61733</td>
-<td class="instruction">JR Z,<a href="61703.html#61742">Handler_KeysAndLockedDoors_0</a></td>
+<td class="instruction">JR Z,<a href="61703.html#61742">Handler_KeysAndLockedDoors_CollectKey</a></td>
 </tr>
 <tr>
 <td class="asm-label">Handler_KeysAndLockedDoors_Next</td>
@@ -153,7 +153,7 @@ Collect this key and blank its graphic.
 </td>
 </tr>
 <tr>
-<td class="asm-label">Handler_KeysAndLockedDoors_0</td>
+<td class="asm-label">Handler_KeysAndLockedDoors_CollectKey</td>
 <td class="address-2"><span id="61742"></span>61742</td>
 <td class="instruction">LD A,6</td>
 <td class="comment-1" rowspan="2">Queue the collected-key sound at <a href="65534.html">SoundFlag_General</a>.</td>
@@ -208,12 +208,13 @@ Collect this key and blank its graphic.
 <td class="asm-label"></td>
 <td class="address-1"><span id="61766"></span>61766</td>
 <td class="instruction">LD HL,(23606)</td>
-<td class="comment-1" rowspan="2">Stash *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23606.html">CHARS</a> on the stack.</td>
+<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23606.html">CHARS</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="61769"></span>61769</td>
 <td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the current character set pointer on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -242,12 +243,13 @@ Collect this key and blank its graphic.
 <td class="asm-label"></td>
 <td class="address-1"><span id="61781"></span>61781</td>
 <td class="instruction">POP HL</td>
-<td class="comment-1" rowspan="2">Restore the original value of *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23606.html">CHARS</a> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the original character set pointer from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="61782"></span>61782</td>
 <td class="instruction">LD (23606),HL</td>
+<td class="comment-1" rowspan="1">Write it back to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23606.html">CHARS</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -271,7 +273,7 @@ Collect this key and blank its graphic.
 <td class="asm-label"></td>
 <td class="address-1"><span id="61791"></span>61791</td>
 <td class="instruction">LD A,(IX+16)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="61703.html#61866">Handler_KeysAndLockedDoors_1</a> if *<a href="62001.html#62017">PlayerKeyHeld</a> is empty.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="61703.html#61866">Handler_KeysAndLockedDoors_RestoreKey</a> if *<a href="62001.html#62017">PlayerKeyHeld</a> is empty.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -281,7 +283,7 @@ Collect this key and blank its graphic.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="61796"></span>61796</td>
-<td class="instruction">JR Z,<a href="61703.html#61866">Handler_KeysAndLockedDoors_1</a></td>
+<td class="instruction">JR Z,<a href="61703.html#61866">Handler_KeysAndLockedDoors_RestoreKey</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -309,12 +311,13 @@ Drop the previously held key back into the room.
 <td class="asm-label"></td>
 <td class="address-1"><span id="61803"></span>61803</td>
 <td class="instruction">LD HL,(23606)</td>
-<td class="comment-1" rowspan="2">Stash *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23606.html">CHARS</a> on the stack.</td>
+<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23606.html">CHARS</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="61806"></span>61806</td>
 <td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the current character set pointer on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -454,12 +457,13 @@ Drop the previously held key back into the room.
 <td class="asm-label"></td>
 <td class="address-1"><span id="61860"></span>61860</td>
 <td class="instruction">POP HL</td>
-<td class="comment-1" rowspan="2">Restore the original value of *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23606.html">CHARS</a> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the original character set pointer from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="61861"></span>61861</td>
 <td class="instruction">LD (23606),HL</td>
+<td class="comment-1" rowspan="1">Write it back to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23606.html">CHARS</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -468,7 +472,7 @@ Drop the previously held key back into the room.
 <td class="comment-1" rowspan="1">Restore the player slot from the stack.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_KeysAndLockedDoors_1</td>
+<td class="asm-label">Handler_KeysAndLockedDoors_RestoreKey</td>
 <td class="address-2"><span id="61866"></span>61866</td>
 <td class="instruction">POP AF</td>
 <td class="comment-1" rowspan="1">Restore the new key ID from the stack.</td>
@@ -499,7 +503,7 @@ Next: <a href="61871.html">61871</a>
 </table>
 <footer>
 <div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird &copy; 2025 ArcadeGeek LTD.</div>
+<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.1.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/F107.html">Switch to hexadecimal</a>.</div>

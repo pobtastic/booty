@@ -41,6 +41,9 @@ Next: <a href="E72F.html">E72F</a>
 <div class="paragraph">
 Used by the routines at <a href="DEA8.html">InitialiseGame</a>, <a href="DFD3.html">AllTreasureCollected</a>, <a href="E064.html">PrintStatusBarIcons</a>, <a href="E0A9.html">PrintStatusBar</a>, <a href="E5F4.html">Handler_Items</a>, <a href="E787.html">PrintSpriteUpdateBuffer</a>, <a href="EA93.html">PrintSprite</a> and <a href="EED7.html">PrintShiftedSprite</a>.
 </div>
+<div class="paragraph">
+Prints one colour character at the current screen position. Identical clone of <a href="D353.html">GoldfishGame_PrintColourUDG</a>; the non-colour version is <a href="A817.html">PrintUDG</a>.
+</div>
 </div>
 <table class="input">
 <tr class="asm-input-header">
@@ -54,6 +57,16 @@ Used by the routines at <a href="DEA8.html">InitialiseGame</a>, <a href="DFD3.ht
 </td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="e6dc"></span>
+<div class="comments">
+<div class="paragraph">
+Point <span class="register">HL'</span> at this character's pixels and <span class="register">DE'</span> at the current screen cell.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">PrintColourCharacter</td>
 <td class="address-2"><span id="e6dc"></span>E6DC</td>
 <td class="instruction">EXX</td>
@@ -63,7 +76,7 @@ Used by the routines at <a href="DEA8.html">InitialiseGame</a>, <a href="DFD3.ht
 <td class="asm-label"></td>
 <td class="address-1"><span id="e6dd"></span>E6DD</td>
 <td class="instruction">LD E,A</td>
-<td class="comment-1" rowspan="8"><span class="register">DE'</span>=<span class="register">A</span>*08.</td>
+<td class="comment-1" rowspan="8"><span class="register">DE'</span>=the character code*08.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -115,7 +128,7 @@ Used by the routines at <a href="DEA8.html">InitialiseGame</a>, <a href="DFD3.ht
 <td class="asm-label"></td>
 <td class="address-1"><span id="e6f0"></span>E6F0</td>
 <td class="instruction">LD DE,($5C84)</td>
-<td class="comment-1" rowspan="3">Increment *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C84.html">DF_CC</a> by one.</td>
+<td class="comment-1" rowspan="4">Advance *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C84.html">DF_CC</a> and leave <span class="register">DE'</span> on the cell just claimed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -131,17 +144,13 @@ Used by the routines at <a href="DEA8.html">InitialiseGame</a>, <a href="DFD3.ht
 <td class="asm-label"></td>
 <td class="address-1"><span id="e6f9"></span>E6F9</td>
 <td class="instruction">DEC DE</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">DE'</span> by one.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="e6fa"></span>
 <div class="comments">
 <div class="paragraph">
-All character blocks are 1 x 8 bytes.
-</div>
-<div class="paragraph">
-Copy the data from the current character set to the screen buffer.
+Copy the eight pixel rows into the screen buffer.
 </div>
 </div>
 </td>
@@ -150,44 +159,41 @@ Copy the data from the current character set to the screen buffer.
 <td class="asm-label"></td>
 <td class="address-1"><span id="e6fa"></span>E6FA</td>
 <td class="instruction">LD B,$08</td>
-<td class="comment-1" rowspan="1"><span class="register">B'</span>=08 (byte counter).</td>
+<td class="comment-1" rowspan="1"><span class="register">B'</span>=08.</td>
 </tr>
 <tr>
 <td class="asm-label">PrintColourCharacter_Loop</td>
 <td class="address-2"><span id="e6fc"></span>E6FC</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1">Fetch the byte from the character set.</td>
+<td class="comment-1" rowspan="4">Copy one pixel row and move down one screen line.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e6fd"></span>E6FD</td>
 <td class="instruction">LD (DE),A</td>
-<td class="comment-1" rowspan="1">Write the byte to the screen buffer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e6fe"></span>E6FE</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment the character set data pointer in <span class="register">HL'</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e6ff"></span>E6FF</td>
 <td class="instruction">INC D</td>
-<td class="comment-1" rowspan="1">Move down one line in the screen buffer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e700"></span>E700</td>
 <td class="instruction">DJNZ <a href="E6DC.html#e6fc">PrintColourCharacter_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease the byte counter by one and loop back to <a href="E6DC.html#e6fc">PrintColourCharacter_Loop</a> until all lines of the letter have been written to the screen buffer.</td>
+<td class="comment-1" rowspan="1">Decrease the row counter and loop back to <a href="E6DC.html#e6fc">PrintColourCharacter_Loop</a> until all 08 rows are written.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="e702"></span>
 <div class="comments">
 <div class="paragraph">
-Calculate the attribute buffer position.
+Write *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C8F.html">ATTR_T</a> into the matching attribute cell.
 </div>
 </div>
 </td>
@@ -202,31 +208,29 @@ Calculate the attribute buffer position.
 <td class="asm-label"></td>
 <td class="address-1"><span id="e706"></span>E706</td>
 <td class="instruction">LD HL,$5800</td>
-<td class="comment-1" rowspan="1"><span class="register">HL'</span>=5800 (attribute buffer location).</td>
+<td class="comment-1" rowspan="1"><span class="register">HL'</span>=5800.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e709"></span>E709</td>
 <td class="instruction">DEC C</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">C'</span> by one.</td>
+<td class="comment-1" rowspan="3">Advance the print column in *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C88.html">S_POSN</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e70a"></span>E70A</td>
 <td class="instruction">LD ($5C88),BC</td>
-<td class="comment-1" rowspan="1">Write <span class="register">BC'</span> to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C88.html">S_POSN</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e70e"></span>E70E</td>
 <td class="instruction">INC C</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">C'</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e70f"></span>E70F</td>
 <td class="instruction">LD A,$21</td>
-<td class="comment-1" rowspan="3"><span class="register">E'</span>=21-<span class="register">C'</span>.</td>
+<td class="comment-1" rowspan="5"><span class="register">HL'</span>+=21-<span class="register">C'</span> (0-based column).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -242,19 +246,17 @@ Calculate the attribute buffer position.
 <td class="asm-label"></td>
 <td class="address-1"><span id="e713"></span>E713</td>
 <td class="instruction">LD D,$00</td>
-<td class="comment-1" rowspan="1"><span class="register">D'</span>=00.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e715"></span>E715</td>
 <td class="instruction">ADD HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL'</span>+=<span class="register">DE'</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e716"></span>E716</td>
 <td class="instruction">LD A,$18</td>
-<td class="comment-1" rowspan="3"><span class="register">E'</span>=18-<span class="register">B'</span>.</td>
+<td class="comment-1" rowspan="3"><span class="register">E'</span>=18-<span class="register">B'</span> (0-based row).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -270,7 +272,7 @@ Calculate the attribute buffer position.
 <td class="asm-label"></td>
 <td class="address-1"><span id="e71a"></span>E71A</td>
 <td class="instruction">SLA E</td>
-<td class="comment-1" rowspan="4">Shift <span class="register">E'</span> left four positions (with carry).</td>
+<td class="comment-1" rowspan="8">Multiply the row by 20 and add it to the attribute address.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -291,37 +293,32 @@ Calculate the attribute buffer position.
 <td class="asm-label"></td>
 <td class="address-1"><span id="e722"></span>E722</td>
 <td class="instruction">RL D</td>
-<td class="comment-1" rowspan="1">Rotate <span class="register">D'</span> left.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e724"></span>E724</td>
 <td class="instruction">SLA E</td>
-<td class="comment-1" rowspan="1">Shift <span class="register">E'</span> left (with carry).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e726"></span>E726</td>
 <td class="instruction">RL D</td>
-<td class="comment-1" rowspan="1">Rotate <span class="register">D'</span> left.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e728"></span>E728</td>
 <td class="instruction">ADD HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL'</span>+=<span class="register">DE'</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e729"></span>E729</td>
 <td class="instruction">LD A,($5C8F)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C8F.html">ATTR_T</a>.</td>
+<td class="comment-1" rowspan="2">Write *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C8F.html">ATTR_T</a> to that attribute cell.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e72c"></span>E72C</td>
 <td class="instruction">LD (HL),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">HL'</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -349,7 +346,7 @@ Next: <a href="E72F.html">E72F</a>
 </table>
 <footer>
 <div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird &copy; 2025 ArcadeGeek LTD.</div>
+<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.1.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/59100.html">Switch to decimal</a>.</div>

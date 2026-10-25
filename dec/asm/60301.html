@@ -168,12 +168,13 @@ Opens the door at <span class="register">HL</span>, plays the unlock sound, and 
 <td class="asm-label"></td>
 <td class="address-1"><span id="60339"></span>60339</td>
 <td class="instruction">LD HL,(23606)</td>
-<td class="comment-1" rowspan="2">Stash *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23606.html">CHARS</a> on the stack.</td>
+<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23606.html">CHARS</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60342"></span>60342</td>
 <td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the current character set pointer on the stack.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -235,12 +236,13 @@ Blank the locked-door graphic with empty mask tiles.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60363"></span>60363</td>
 <td class="instruction">POP HL</td>
-<td class="comment-1" rowspan="2">Restore the previous value of *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23606.html">CHARS</a> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the previous character set pointer from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60364"></span>60364</td>
 <td class="instruction">LD (23606),HL</td>
+<td class="comment-1" rowspan="1">Write it back to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23606.html">CHARS</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -284,7 +286,7 @@ Next: <a href="60376.html">60376</a>
 </table>
 <footer>
 <div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird &copy; 2025 ArcadeGeek LTD.</div>
+<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.1.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/EB8D.html">Switch to hexadecimal</a>.</div>
