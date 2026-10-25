@@ -1,10 +1,10 @@
-; Copyright Firebird 1984, 2025 ArcadeGeek LTD.
+; Copyright Firebird 1984, 2026 ArcadeGeek LTD.
 ; NOTE: Disassembly is Work-In-Progress.
 ; Label naming is loosely based on Action_ActionName_SubAction e.g. Print_HighScore_Loop.
 
 > $4000 @rom
 > $4000 @start
-> $4000 @expand=#DEF1(#SKOOLKID(addr)(name)#HTML(<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/#IF({{mode[base]}}==16)(hex/)asm/#IF({{mode[base]}}==16)(#EVAL({addr},16,4),#EVAL({addr})).html">){name}#HTML(</a>))
+> $4000 @expand=#DEF1(#SKOOLKID(addr,anchor=0)(name)#HTML(<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/#IF({{mode[base]}}==16)(hex/)asm/#IF({{mode[base]}}==16)(#EVAL({addr},16,4),#EVAL({addr})).html#IF({anchor})(#CHR(35)#IF({{mode[base]}}==16)(#EVAL({anchor},16,4),#EVAL({anchor})))">){name}#HTML(</a>))
 > $4000 @expand=#DEF(#POKE()(anchor,text) #LINK(Pokes#$anchor)($text))
 > $4000 @expand=#DEF(#ANIMATE(delay,count=$50)(name=$a)#FRAMES#(($name-1,$delay;#FOR$02,$count||x|$name-x|;||))($name-animation))
 > $4000 @set-handle-unsupported-macros=1
@@ -192,6 +192,7 @@ B $5BFC,$01
 g $5BFD Golden Key Position
 @ $5BFD label=PositionGoldenKey
 B $5BFD,$01 Horizontal position.
+@ $5BFE label=PositionGoldenKey_Vertical
 B $5BFE,$01 Vertical position.
 
 g $5BFF Golden Key Timer
@@ -402,6 +403,14 @@ b $A06C Graphics: Mask Sprite
   $A06C,$08 #UDGTABLE { #UDG(#PC) } UDGTABLE#
 L $A06C,$08,$10
 
+g $A0EC Working Shift Buffer
+@ $A0EC label=Working_Shift_Buffer
+D $A0EC Pixel-shift workspace. #R$D647 and #R$EED7 copy the blank
+. tiles from #R$A06C here before shifting a sprite.
+B $A0EC,$08
+@ $A0F4 label=Working_Shift_Output
+B $A0F4,$17
+
 b $A10B Walk Mask Sources
 @ $A10B label=WalkMaskSources
 D $A10B Leftover assembler listing. #R$EBD8 copies *#R$A10B, *#R$A12B
@@ -488,22 +497,22 @@ N $A80D Handle all other room IDs.
 
 c $A817 Print UDG
 @ $A817 label=PrintUDG
+D $A817 Prints one UDG at the current screen position, without writing
+. an attribute. The colour versions are #R$E6DC and #R$D353.
 R $A817 A Sprite ID
-N $A817 Compare against the colour version #R$E6DC and the clone of it at #R$D353.
+N $A817 Point #REGhl' at this character's pixels and #REGde' at the
+. current screen cell.
   $A817,$01 Switch to the shadow registers.
-  $A818,$0F #REGde'=#REGa*#N$08.
+  $A818,$0F #REGde'=the character code*#N$08.
   $A827,$04 #REGhl'=*#SKOOLKID$5C36(CHARS)+#REGde'.
-  $A82B,$09 Increment *#SKOOLKID$5C84(DF_CC) by one.
-  $A834,$01 Decrease #REGde' by one.
-N $A835 All character blocks are 1 x 8 bytes.
-N $A835 Copy the data from the current character set to the screen buffer.
-  $A835,$02 #REGb'=#N$08 (byte counter).
+  $A82B,$0A Advance *#SKOOLKID$5C84(DF_CC) and leave #REGde' on the
+. cell just claimed.
+N $A835 Copy the eight pixel rows into the screen buffer.
+  $A835,$02 #REGb'=#N$08.
 @ $A837 label=PrintUDG_Loop
-  $A837,$01 #REGa=*#REGhl'.
-  $A838,$01 Write #REGa to *#REGde'.
-  $A839,$01 Increment #REGhl' by one.
-  $A83A,$01 Increment #REGd' by one.
-  $A83B,$02 Decrease counter by one and loop back to #R$A837 until counter is zero.
+  $A837,$04 Copy one pixel row and move down one screen line.
+  $A83B,$02 Decrease the row counter and loop back to #R$A837 until
+. all #N$08 rows are written.
   $A83D,$01 Switch back to the normal registers.
   $A83E,$01 Return.
 
@@ -521,10 +530,12 @@ R $A83F E Width
 . lands on it.
   $A844,$03 Write the tile ID to *#R$BAA2.
   $A847,$04 Remember the remaining width in *#R$BAA3.
+@ $A84B label=WriteSpriteBuffer_NextRow
   $A84B,$04 Reload the remaining width.
   $A84F,$02 Stash the position and size.
   $A851,$03 Convert this tile into a room-buffer offset.
   $A854,$02 Restore the position and size.
+@ $A856 label=WriteSpriteBuffer_NextTile
   $A856,$07 Advance *#R$BAA2 to the next tile ID.
   $A85D,$03 Write that tile into the room buffer.
   $A860,$01 Move one column across.
@@ -534,6 +545,7 @@ R $A83F E Width
   $A866,$01 Move one row up.
   $A867,$02 Jump to #R$A84B.
 
+@ $A869 label=WriteSpriteBuffer_Done
   $A869,$04 Restore #REGhl, #REGde, #REGbc and #REGaf from the stack.
   $A86D,$01 Return.
 
@@ -583,10 +595,12 @@ R $A8AF E Width
 . lands on it.
   $A8B1,$03 Write the tile ID to *#R$BAA2.
   $A8B4,$04 Remember the remaining width in *#R$BAA3.
+@ $A8B8 label=PrintSpriteTiles_NextRow
   $A8B8,$04 Reload the remaining width.
   $A8BC,$02 Stash the position and size.
   $A8BE,$03 Set the cursor to this tile.
   $A8C1,$02 Restore the position and size.
+@ $A8C3 label=PrintSpriteTiles_NextTile
   $A8C3,$07 Advance *#R$BAA2 to the next tile ID.
   $A8CA,$03 Print that tile.
   $A8CD,$01 Move one column across.
@@ -595,6 +609,7 @@ R $A8AF E Width
   $A8D1,$02 Jump to #R$A8D6 if every row is printed.
   $A8D3,$01 Move one row up.
   $A8D4,$02 Jump to #R$A8B8.
+@ $A8D6 label=PrintSpriteTiles_Done
   $A8D6,$01 Restore #REGhl from the stack.
   $A8D7,$01 Return.
 
@@ -603,13 +618,10 @@ c $A8D8 Clear Room Buffer
 N $A8D8 First off, blank the screen.
   $A8D8,$05 Clear the bottom #N$18 lines using #SKOOLKID$0E44(CL_LINE).
 N $A8DD Clear the room buffer.
-  $A8DD,$03 Set a counter in #REGbc with the length of the room buffer (#N$0320 bytes).
-  $A8E0,$03 #REGhl=#R$A1C4.
+  $A8DD,$06 Point #REGhl at #R$A1C4 and count #N$0320 bytes.
 @ $A8E3 label=ClearRoomBuffer_Loop
-  $A8E3,$03 Write #N$00 to *#REGhl.
-  $A8E6,$01 Increment the room buffer pointer by one.
-  $A8E7,$01 Decrease the room buffer counter by one.
-  $A8E8,$04 Jump to #R$A8E3 until the room buffer counter is zero.
+  $A8E3,$09 Write #N$00 to the next byte and loop back until the
+. room buffer is clear.
 N $A8EC Clear the room attribute buffer. Setting each value to the INK value of the PAPER colour (?)
   $A8EC,$03 #REGbc=Counter; the length of the room attribute buffer (#N$0320).
 @ $A8EF label=ClearRoomAttributeBuffer_Loop
@@ -634,6 +646,7 @@ N $A900 Clear the screen to BLACK.
 N $A91B Set the UDG graphics pointer.
   $A91B,$06 Write #R$8478(#N$8378) to *#SKOOLKID$5C36(CHARS).
 N $A921 Set the attributes for drawing the room scaffolding (i.e. ceilings and floors).
+@ $A921 label=DrawRoom_SetScaffoldingInk
   $A921,$07 Set INK: *#R$5BCF.
 N $A928 Fetch the address of the current room data buffer.
   $A928,$03 #REGhl=*#R$5BE8.
@@ -645,7 +658,8 @@ N $A92B Draw the ceilings/ floors.
   $A92F,$05 Jump to #R$A952 if this scaffolding entry is the
 . terminator (#N$FF).
   $A934,$01 Stash the current room data buffer on the stack.
-  $A935,$03 Call #R$A86E.
+  $A935,$03 Convert this position into a room-buffer offset
+. using #R$A86E.
 N $A938 Set the co-ordinates of where we're going to PRINT AT.
   $A938,$03 Call #SKOOLKID$0DD9(CL_SET).
   $A93B,$01 Restore the current room data buffer from the stack.
@@ -654,55 +668,47 @@ N $A938 Set the co-ordinates of where we're going to PRINT AT.
 N $A93E All scaffolding is two bytes wide, alternating between #R$8480 and #R$8488.
 @ $A93E label=DrawRoomScaffolding_Loop
   $A93E,$02 #REGa=#R$8480 (#N$21).
-  $A940,$03 Call #R$A893.
-  $A943,$03 Call #R$A817.
+  $A940,$03 Write it into the room buffer using #R$A893.
+  $A943,$03 Print that tile using #R$A817.
   $A946,$02 #REGa=#R$8488 (#N$22).
-  $A948,$03 Call #R$A893.
-  $A94B,$03 Call #R$A817.
-  $A94E,$02 Decrease counter by one and loop back to #R$A93E until counter is zero.
+  $A948,$03 Write it into the room buffer using #R$A893.
+  $A94B,$03 Print that tile using #R$A817.
+  $A94E,$02 Decrease the remaining length and loop back to #R$A93E
+. until this run is drawn.
   $A950,$02 Jump to #R$A92B.
 N $A952 Draw the ladders.
 @ $A952 label=DrawRoomLadders
   $A952,$07 Set INK: *#R$5BD2.
   $A959,$03 #REGhl=*#R$5BD8.
 @ $A95C label=DrawRoomLadders_Loop
-  $A95C,$01 #REGa=*#REGhl.
+  $A95C,$01 #REGa=this ladder's column.
   $A95D,$04 Jump to #R$A973 if this ladder entry is the terminator
 . (#N$FF).
-  $A961,$01 #REGc=#REGa.
-  $A962,$01 Increment #REGhl by one.
-  $A963,$01 #REGb=*#REGhl.
-  $A964,$01 Increment #REGhl by one.
-  $A965,$02 #REGa=#R$84F0 (#N$2F).
-  $A967,$02 #REGe=Sprite width (#N$02).
-  $A969,$02 #REGd=Sprite height (#N$05).
-  $A96B,$03 Call #R$A83F.
-  $A96E,$03 Call #R$A8AF.
+  $A961,$02 #REGc=the column, then advance to the row.
+  $A963,$02 #REGb=the row, then advance past this entry.
+  $A965,$06 Set the ladder graphic, width and height.
+  $A96B,$03 Write the ladder into the room buffer using #R$A83F.
+  $A96E,$03 Print the ladder using #R$A8AF.
   $A971,$02 Jump to #R$A95C.
 N $A973 Draws the front facing doors which lead to other rooms.
 @ $A973 label=DrawRoomDoors
   $A973,$03 #REGhl=*#R$5BD6.
 @ $A976 label=DrawRoomDoors_Loop
-  $A976,$01 #REGc=*#REGhl.
-  $A977,$01 Increment #REGhl by one.
-  $A978,$01 #REGb=*#REGhl.
-  $A979,$01 Increment #REGhl by one.
-  $A97A,$01 #REGa=*#REGhl.
-  $A97B,$02 Increment #REGhl by two.
-  $A97D,$01 Stash #REGaf on the stack.
-  $A97E,$05 Jump to #R$A996 if #N$FF is equal to #REGc.
-  $A983,$03 Set INK to ...
-  $A986,$01 Restore #REGaf from the stack.
-  $A987,$01 ... the value held in #REGa (from the stack).
-  $A988,$02 #REGa=#R$8490 (#N$23).
-  $A98A,$02 #REGe=Sprite width (#N$03).
-  $A98C,$02 #REGd=Sprite height (#N$04).
-  $A98E,$03 Call #R$A83F.
-  $A991,$03 Call #R$A8AF.
+  $A976,$02 #REGc=the door column, then advance to the row.
+  $A978,$02 #REGb=the door row, then advance to the colour.
+  $A97A,$03 #REGa=the door colour, then skip the unused byte.
+  $A97D,$01 Stash the door colour on the stack.
+  $A97E,$05 Jump to #R$A996 if this door entry is the terminator
+. (#N$FF).
+  $A983,$05 Set INK from the door colour.
+  $A988,$06 Set the door graphic, width and height.
+  $A98E,$03 Write the door into the room buffer using #R$A83F.
+  $A991,$03 Print the door using #R$A8AF.
   $A994,$02 Jump to #R$A976.
 N $A996 Draws the numbered keys and locked doors which correlate to them.
 @ $A996 label=DrawRoomKeysAndLockedDoors
   $A996,$01 Restore #REGaf from the stack.
+@ $A997 label=DrawRoomKeysAndLockedDoors_SetInk
   $A997,$07 Set INK: *#R$5BCF.
   $A99E,$04 Point #REGix at *#R$5BDA.
 @ $A9A2 label=DrawRoomKeysAndLockedDoors_Loop
@@ -715,19 +721,23 @@ N $A996 Draws the numbered keys and locked doors which correlate to them.
   $A9B8,$01 Stash the door position on the stack.
   $A9B9,$03 Convert the door into a room-buffer offset.
   $A9BC,$03 Call #SKOOLKID$0DD9(CL_SET).
+@ $A9BF label=DrawRoomKeysAndLockedDoors_SetDoorNumberInk
   $A9BF,$07 Set INK: *#R$5BCF.
   $A9C6,$03 #REGa=this key's ID.
   $A9C9,$02 #REGa+=#N$38 (door number graphic).
-  $A9CB,$03 Call #R$A893.
-  $A9CE,$03 Call #R$A817.
+  $A9CB,$03 Write the door number into the room buffer using
+. #R$A893.
+  $A9CE,$03 Print the door number using #R$A817.
+@ $A9D1 label=DrawRoomKeysAndLockedDoors_SetDoorBodyInk
   $A9D1,$07 Set INK: *#R$5BCD.
   $A9D8,$01 Restore the door position from the stack.
   $A9D9,$01 Move one row down for the door body.
   $A9DA,$02 #REGa=#R$85D8 (#N$4C).
   $A9DC,$02 #REGe=Sprite width (#N$01).
   $A9DE,$02 #REGd=Sprite height (#N$04).
-  $A9E0,$03 Write the locked door into the room buffer.
-  $A9E3,$03 Print the locked door.
+  $A9E0,$03 Write the locked door into the room buffer using
+. #R$A83F.
+  $A9E3,$03 Print the locked door using #R$A8AF.
   $A9E6,$03 #REGc=the key column.
   $A9E9,$03 #REGb=the key row.
   $A9EC,$01 Stash the key position on the stack.
@@ -736,16 +746,17 @@ N $A996 Draws the numbered keys and locked doors which correlate to them.
   $A9F3,$07 Set INK: *#R$5BCC.
   $A9FA,$03 #REGa=this key's ID.
   $A9FD,$02 #REGa+=#N$41 (key letter; see #R$8588).
-  $A9FF,$03 Call #R$A893.
-  $AA02,$03 Call #R$A817.
+  $A9FF,$03 Write the key letter into the room buffer using
+. #R$A893.
+  $AA02,$03 Print the key letter using #R$A817.
   $AA05,$01 Restore the key position from the stack.
   $AA06,$01 Move one row down for the key stem.
   $AA07,$03 Convert it into a room-buffer offset.
   $AA0A,$03 Call #SKOOLKID$0DD9(CL_SET).
 N $AA0D All the keys share the same bottom half.
   $AA0D,$02 #REGa=#R$85D0 (#N$4B).
-  $AA0F,$03 Call #R$A893.
-  $AA12,$03 Call #R$A817.
+  $AA0F,$03 Write the key stem into the room buffer using #R$A893.
+  $AA12,$03 Print the key stem using #R$A817.
 @ $AA15 label=DrawRoomKeysAndLockedDoors_Next
   $AA15,$05 Move #REGix on to the next six-byte key entry.
   $AA1A,$02 Jump to #R$A9A2.
@@ -762,8 +773,8 @@ N $AA1C Draw room items.
   $AA3B,$02 #REGd=Sprite height (#N$02).
   $AA3D,$02 #REGe=Sprite width (#N$02).
   $AA3F,$03 #REGa=the item UDG.
-  $AA42,$03 Write the item into the room buffer.
-  $AA45,$03 Print the item.
+  $AA42,$03 Write the item into the room buffer using #R$A83F.
+  $AA45,$03 Print the item using #R$A8AF.
 @ $AA48 label=DrawRoomItems_Next
   $AA48,$05 Move #REGix on to the next seven-byte item entry.
   $AA4D,$02 Jump to #R$AA20.
@@ -781,9 +792,9 @@ N $AA4F Draw all the room "furniture", like the barrels and stacks of crates.
   $AA6F,$02 #REGe=Sprite width (#N$06).
   $AA71,$03 #REGa=the furniture UDG.
   $AA74,$02,b$01 Set bit 7.
-  $AA76,$03 Call #R$A83F.
+  $AA76,$03 Write the furniture into the room buffer using #R$A83F.
   $AA79,$02,b$01 Keep only bits 0-6.
-  $AA7B,$03 Call #R$A8AF.
+  $AA7B,$03 Print the furniture using #R$A8AF.
   $AA7E,$05 #REGix+=#N($0004,$04,$04).
   $AA83,$02 Jump to #R$AA59.
 N $AA85 Copy the room attributes buffer to the screen.
@@ -793,7 +804,7 @@ N $AA85 Copy the room attributes buffer to the screen.
   $AA8B,$03 #REGbc=#N$0300.
   $AA8E,$02 Copy #N$0300 bytes of data from #R$A4E4 to the attribute buffer.
 M $AA85,$0B Copy #N$0300 bytes of data from #R$A4E4 to the attribute buffer.
-  $AA90,$06 Set the border to *#R$5BD0 using #SKOOLKID$229B(BORDER).
+  $AA90,$06 Set the border to *#R$5BD0 using #SKOOLKID$2294,$229B(BORDER) at #N$229B.
   $AA96,$01 Return.
 
 c $AA97 Unpack All Rooms
@@ -1003,6 +1014,7 @@ g $BAA9 Table: Room Data
 D $BAA9 Note that room ID 22 is never used, and hence is #N($0000,$04,$04).
 . Room ID 21 is a valid reference (and does have data), but also is not used in the game.
 W $BAA9,$02 Room #EVAL($16-(#PC-$BAA9)/$02,$0A,$02).
+@ $BAAB label=TableRoomData_Room21
 L $BAA9,$02,$16,$02
 
 g $BAD5 Buffer Pointer
@@ -4452,11 +4464,12 @@ N $CD47 This sets interrupt mode #N$02; when the system generates an interrupt,
   $CD4B,$02 Set interrupt mode #N$02.
   $CD4D,$08 Write #N$03 to: #LIST { *#R$FFF7 } { *#R$FFF8 } LIST#
   $CD55,$01 Enable interrupts.
-  $CD56,$03 #REGhl=#R$A06C.
-  $CD59,$02 #REGb=#N$80.
-  $CD5B,$02 Write #N$00 to *#REGhl.
-  $CD5D,$01 Increment #REGhl by one.
-  $CD5E,$02 Decrease counter by one and loop back to #R$CD5C until counter is zero.
+N $CD56 Write #N$00 to the #N$80 bytes at #R$A06C. Later routines use
+. this block as blank source tiles.
+  $CD56,$06 Point #REGhl at #R$A06C and set the fill byte and count.
+@ $CD5C label=Clear_Mask_Sprite_Loop
+  $CD5C,$04 Write #N$00 to the next byte and loop back until all
+. #N$80 tiles are clear.
   $CD60,$01 Switch to the shadow registers.
   $CD61,$01 Stash #REGhl' on the stack.
   $CD62,$01 Switch back to the normal registers.
@@ -4488,7 +4501,7 @@ N $CD86 #PUSHS #UDGTABLE {
 E $CD86 Continue on to #R$CDD1.
   $CD86,$05 Write #N$04 to *#R$5BF1.
   $CD8B,$08 Call #R$CD6F if no control method has been set yet (as-in, game has just been loaded).
-  $CD93,$05 Set the border to MAGENTA using #SKOOLKID$229B(BORDER).
+  $CD93,$05 Set the border to MAGENTA using #SKOOLKID$2294,$229B(BORDER) at #N$229B.
   $CD98,$05 Write MAGENTA to *#R$5BD0.
   $CD9D,$03 #REGde=#N$4000.
   $CDA0,$03 #REGbc=#N$1B00.
@@ -4515,7 +4528,7 @@ c $CDD1 Display Title Screen
 N $CDD1 #PUSHS #UDGTABLE { #SIM(start=$CDD1,stop=$CE1E)#SCR$02(title-screen) } UDGTABLE# #POPS
   $CDD1,$05 Write #COLOUR$00 (#N$00) to *#SKOOLKID$5C8D(ATTR_P).
   $CDD6,$03 Call #R$D4BE.
-  $CDD9,$05 Set the border to BLACK using #SKOOLKID$229B(BORDER).
+  $CDD9,$05 Set the border to BLACK using #SKOOLKID$2294,$229B(BORDER) at #N$229B.
   $CDDE,$05 Write #COLOUR$00 (#N$00) to *#R$5BD0.
 @ $CDE3 label=Print_TitleScreen
   $CDE3,$03 #REGde=#R$D9FD.
@@ -4570,8 +4583,9 @@ N $CE4A Pause to let the message sink in...
   $CE53,$04 Jump to #R$CE4D until the pause loop counter is zero.
 N $CE57 Initialise the number of goldfish needed to complete this mini-game.
 N $CE57 See #POKE(goldfishGameNumberOfFish,Fish To Be Caught (Hidden Game)).
+@ $CE57 label=GoldfishGame_InitialiseFishNeeded
   $CE57,$05 Write #N$14 to *#R$DB44.
-  $CE5C,$05 Set the border to CYAN using #SKOOLKID$229B(BORDER).
+  $CE5C,$05 Set the border to CYAN using #SKOOLKID$2294,$229B(BORDER) at #N$229B.
   $CE61,$05 Write CYAN (#N$05) to *#R$5BD0.
   $CE66,$05 Write #COLOUR$38 (#N$38) to *#SKOOLKID$5C8D(ATTR_P).
   $CE6B,$03 Call #R$D4BE.
@@ -4656,13 +4670,10 @@ N $CF1E #PUSHS #UDGTABLE
 . UDGTABLE# #POPS
   $CF1E,$03 Call #R$D2F8.
 N $CF21 Reset any bubble data.
-  $CF21,$03 #REGhl=#R$DD2A.
-  $CF24,$02 #REGa=#N$00.
-  $CF26,$02 #REGb=#N$6E.
+  $CF21,$07 Point #REGhl at #R$DD2A and set the fill byte and count.
 @ $CF28 label=GoldfishGame_ClearBubblesLoop
-  $CF28,$01 Write #N$00 to *#REGhl.
-  $CF29,$01 Increment #REGhl by one.
-  $CF2A,$02 Decrease counter by one and loop back to #R$CF28 until counter is zero.
+  $CF28,$04 Write #N$00 to the next byte and loop back until the
+. bubble table is clear.
 N $CF2C Set player game entry variables.
   $CF2C,$05 Write #N$00 to *#R$DB42.
   $CF31,$05 Write #N$13 to *#R$D33E.
@@ -4747,8 +4758,7 @@ N $CFF6 The player has hit a sprite; test whether it is a fish
   $D006,$02 Stash the other sprite on the stack.
   $D008,$03 #REGhl=#N($0064,$04,$04).
   $D00B,$03 #REGde=#N($0064,$04,$04).
-N $D00E #HTML(#AUDIO0(goldfish-caught-fish.wav)
-. (#INCLUDE(GoldfishGameCaughtFish)))
+N $D00E #HTML(#AUDIO0(goldfish-caught-fish.wav)(#INCLUDE(GoldfishGameCaughtFish)))
   $D00E,$03 Call #SKOOLKID$03B5(BEEPER).
   $D011,$02 Restore the other sprite from the stack.
   $D013,$07 Jump to #R$D047 if this sprite is not a collectable fish.
@@ -4762,6 +4772,7 @@ N $D01A The player has caught a fish; add it to the count and
   $D02A,$03 #REGd=the fish height.
   $D02D,$07 Jump to #R$D035 if the horizontal offset is #N$03.
   $D034,$01 Widen the erase by one column.
+@ $D035 label=GoldfishGame_Collision_BlankSprite
   $D035,$06 Write #R$A06C(#N$9F6C) to *#SKOOLKID$5C36(CHARS).
   $D03B,$02 #REGa=a blank character.
   $D03D,$03 Erase the fish.
@@ -4773,8 +4784,7 @@ N $D047 A sea creature steals all collected fish.
   $D04B,$02 Stash #REGix on the stack.
   $D04D,$03 #REGhl=#N($00C8,$04,$04).
   $D050,$03 #REGde=#N($0032,$04,$04).
-N $D053 #HTML(#AUDIO0(goldfish-hit-creature.wav)
-. (#INCLUDE(GoldfishGameHitCreature)))
+N $D053 #HTML(#AUDIO0(goldfish-hit-creature.wav)(#INCLUDE(GoldfishGameHitCreature)))
   $D053,$03 Call #SKOOLKID$03B5(BEEPER).
   $D056,$02 Restore #REGix from the stack.
   $D058,$03 Jump to #R$CFA0.
@@ -4784,27 +4794,26 @@ c $D05B Goldfish Game: Refill Oxygen
 N $D05B Fill the air gauge back up to maximum.
   $D05B,$05 Write #N$13 to *#R$D33E.
   $D060,$03 Call #R$D2F8.
-  $D063,$02 #REGb=#N$0A.
-  $D065,$01 Stash #REGbc on the stack.
-  $D066,$02 #REGa=#N$15.
-  $D068,$02 #REGc=#N$FE.
-  $D06A,$02 #REGb=#N$FF.
+  $D063,$02 #REGb=#N$0A (outer tone repeats).
+@ $D065 label=GoldfishGame_RefillOxygen_ToneLoop
+  $D065,$01 Stash the remaining tone count on the stack.
+  $D066,$06 Point #REGbc at the speaker and load a long delay.
 N $D06C #HTML(#AUDIO0(goldfish-air.wav)(#INCLUDE(GoldfishGameAir)))
-  $D06C,$02 Send #REGa to the speaker port.
-  $D06E,$03 Call #R$D8D4.
-  $D071,$01 #REGb=#REGa.
-  $D072,$02 Decrease counter by one and loop back to #R$D072 until counter is zero.
-  $D074,$03 Call #R$D8D4.
-  $D077,$01 #REGb=#REGa.
-  $D078,$02 #REGa=#N$05.
-  $D07A,$01 Stash #REGbc on the stack.
-  $D07B,$02 #REGc=#N$FE.
-  $D07D,$02 #REGb=#N$FF.
-  $D07F,$02 Send #REGa to the speaker port.
-  $D081,$01 Restore #REGbc from the stack.
-  $D082,$02 Decrease counter by one and loop back to #R$D078 until counter is zero.
-  $D084,$01 Restore #REGbc from the stack.
-  $D085,$02 Decrease counter by one and loop back to #R$D065 until counter is zero.
+  $D06C,$02 Click the speaker.
+  $D06E,$04 Use the animation seed as an inner delay count.
+@ $D072 label=GoldfishGame_RefillOxygen_InnerDelay
+  $D072,$02 Spin until that delay count is zero.
+  $D074,$04 Use the animation seed as a pause count.
+@ $D078 label=GoldfishGame_RefillOxygen_PauseLoop
+  $D078,$02 #REGa=#N$05 (quieter click).
+  $D07A,$01 Stash the pause count on the stack.
+  $D07B,$04 Point #REGbc at the speaker.
+  $D07F,$02 Click the speaker.
+  $D081,$01 Restore the pause count from the stack.
+  $D082,$02 Decrease the pause count and loop back to #R$D078.
+  $D084,$01 Restore the tone count from the stack.
+  $D085,$02 Decrease the tone count and loop back to #R$D065 until
+. every tone is played.
   $D087,$03 Jump to #R$CF36.
 
 c $D08A Start Game
@@ -4965,10 +4974,11 @@ N $D192 Don't clear the whole screen. Leave the header from the title screen.
 N $D19D Pause to let the message sink in...
   $D19D,$02 #REGb=#N$0A (pause loops).
 @ $D19F label=UserDefinedKeys_PauseLoop
-  $D19F,$01 Stash #REGbc on the stack.
+  $D19F,$01 Stash the pause count on the stack.
   $D1A0,$03 Call #R$D3A6.
-  $D1A3,$01 Restore #REGbc from the stack.
-  $D1A4,$02 Decrease counter by one and loop back to #R$D19F until counter is zero.
+  $D1A3,$01 Restore the pause count from the stack.
+  $D1A4,$02 Decrease the pause count and loop back to #R$D19F until
+. all #N$0A pauses are done.
 N $D1A6 Display each (current) user-defined key, and the relevant messaging.
   $D1A6,$05 Call #R$D20D using key position: #N$00.
   $D1AB,$05 Call #R$D20D using key position: #N$01.
@@ -4990,10 +5000,11 @@ N $D1CD Create an offset for the currently in-focus key position using #REGde.
 N $D1D9 A small pause loop to give the user a chance to release the key.
   $D1D9,$02 #REGb=#N$02 (pause loops).
 @ $D1DB label=UserDefinedKeys_Debounce
-  $D1DB,$01 Stash #REGbc on the stack.
+  $D1DB,$01 Stash the pause count on the stack.
   $D1DC,$03 Call #R$D3A6.
-  $D1DF,$01 Restore #REGbc from the stack.
-  $D1E0,$02 Decrease counter by one and loop back to #R$D1DB until counter is zero.
+  $D1DF,$01 Restore the pause count from the stack.
+  $D1E0,$02 Decrease the pause count and loop back to #R$D1DB until
+. the key can be released.
 N $D1E2 Move onto the next key position.
   $D1E2,$07 Increment *#R$D20C by one.
   $D1E9,$05 Loop back to #R$D197 until all #N$05 keys have been defined.
@@ -5091,7 +5102,7 @@ N $D275 Fetch the current pixel co-ordinates.
   $D275,$03 #REGc=this bubble's horizontal pixel.
   $D278,$03 #REGb=this bubble's vertical pixel.
 N $D27B Inverse PLOT erases the single-pixel bubble.
-  $D27B,$03 Call #SKOOLKID$22E5(PLOT_SUB).
+  $D27B,$03 Call #SKOOLKID$22DC,$22E5(PLOT_SUB).
 N $D27E Prepare to draw the moved bubble.
   $D27E,$06 Set INVERSE: OFF
   $D284,$03 #REGc=this bubble's horizontal pixel.
@@ -5107,7 +5118,7 @@ N $D299 Store the new pixel co-ordinates.
   $D29C,$03 Write the new vertical pixel back to the bubble.
 N $D29F Draw the bubble.
 @ $D29F label=Handler_Bubbles_Plot
-  $D29F,$03 Call #SKOOLKID$22E5(PLOT_SUB).
+  $D29F,$03 Call #SKOOLKID$22DC,$22E5(PLOT_SUB).
 N $D2A2 Move onto the next bubble.
 @ $D2A2 label=Handler_Bubbles_Next
   $D2A2,$01 Restore the bubble counter from the stack.
@@ -5129,9 +5140,7 @@ N $D2BF Start the bubble from *#R$DC0E.
   $D2BF,$04 #REGbc=*#R$DC0E.
   $D2C3,$02 #REGa=#N$21.
   $D2C5,$01 Invert the player column.
-  $D2C6,$02 Shift #REGa left (with carry).
-  $D2C8,$02 Shift #REGa left (with carry).
-  $D2CA,$02 Shift #REGa left (with carry).
+  $D2C6,$06 Convert it to a pixel column (*#N$08).
   $D2CC,$02 #REGa+=#N$06.
   $D2CE,$03 Write the pixel column to the new bubble.
   $D2D1,$01 #REGa=the player row.
@@ -5196,58 +5205,54 @@ c $D33F Goldfish Game: Erase Sprite
 R $D33F BC Print co-ordinates
 R $D33F D Sprite height
 R $D33F E Sprite width
-  $D33F,$04 Stash the current character set pointer at *#SKOOLKID$5C36(CHARS) on the stack.
+  $D33F,$03 #REGhl=*#SKOOLKID$5C36(CHARS).
+  $D342,$01 Stash the current character set pointer on the stack.
   $D343,$06 Write #R$A06C(#N$9F6C) to *#SKOOLKID$5C36(CHARS).
   $D349,$02 #REGa=#N$20.
   $D34B,$03 Call #R$D460.
-  $D34E,$04 Restore the previous character set pointer from the stack, and write it to *#SKOOLKID$5C36(CHARS).
+  $D34E,$01 Restore the previous character set pointer from the
+. stack.
+  $D34F,$03 Write it to *#SKOOLKID$5C36(CHARS).
   $D352,$01 Return.
 
 c $D353 Goldfish Game: Print Colour UDG
 @ $D353 label=GoldfishGame_PrintColourUDG
-N $D353 Identical clone of #R$E6DC.
-N $D353 Compare against the non-colour version at #R$A817.
+D $D353 Prints one colour UDG at the current screen position.
+. Identical clone of #R$E6DC; the non-colour version is #R$A817.
 R $D353 A Character to print
+N $D353 Point #REGhl' at this character's pixels and #REGde' at the
+. current screen cell.
   $D353,$01 Switch to the shadow registers.
-  $D354,$0F #REGde'=#REGa*#N$08.
+  $D354,$0F #REGde'=the character code*#N$08.
   $D363,$04 #REGhl'=*#SKOOLKID$5C36(CHARS)+#REGde'.
-  $D367,$09 Increment *#SKOOLKID$5C84(DF_CC) by one.
-  $D370,$01 Decrease #REGde' by one.
-N $D371 All character blocks are 1 x 8 bytes.
-N $D371 Copy the data from the current character set to the screen buffer.
-  $D371,$02 #REGb'=#N$08 (byte counter).
+  $D367,$0A Advance *#SKOOLKID$5C84(DF_CC) and leave #REGde' on the
+. cell just claimed.
+N $D371 Copy the eight pixel rows into the screen buffer.
+  $D371,$02 #REGb'=#N$08.
 @ $D373 label=PrintColourUDG_Loop
-  $D373,$01 #REGa=*#REGhl'.
-  $D374,$01 Write #REGa to *#REGde'.
-  $D375,$01 Increment #REGhl' by one.
-  $D376,$01 Increment #REGd' by one.
-  $D377,$02 Decrease counter by one and loop back to #R$D373 until counter is zero.
-N $D379 Calculate the attribute buffer position.
+  $D373,$04 Copy one pixel row and move down one screen line.
+  $D377,$02 Decrease the row counter and loop back to #R$D373 until
+. all #N$08 rows are written.
+N $D379 Write *#SKOOLKID$5C8F(ATTR_T) into the matching attribute
+. cell.
   $D379,$04 #REGbc'=*#SKOOLKID$5C88(S_POSN).
-  $D37D,$03 #REGhl'=#N$5800 (attribute buffer location).
-  $D380,$01 Decrease #REGc' by one.
-  $D381,$04 Write #REGbc' to *#SKOOLKID$5C88(S_POSN).
-  $D385,$01 Increment #REGc' by one.
-  $D386,$04 #REGe'=#N$21-#REGc'.
-  $D38A,$02 #REGd'=#N$00.
-  $D38C,$01 #REGhl'+=#REGde'.
-  $D38D,$04 #REGe'=#N$18-#REGb'.
-  $D391,$08 Shift #REGe' left four positions (with carry).
-  $D399,$02 Rotate #REGd' left.
-  $D39B,$02 Shift #REGe' left (with carry).
-  $D39D,$02 Rotate #REGd' left.
-  $D39F,$01 #REGhl'+=#REGde'.
-  $D3A0,$03 #REGa=*#SKOOLKID$5C8F(ATTR_T).
-  $D3A3,$01 Write #REGa to *#REGhl'.
+  $D37D,$03 #REGhl'=#N$5800.
+  $D380,$06 Advance the print column in *#SKOOLKID$5C88(S_POSN).
+  $D386,$07 #REGhl'+=#N$21-#REGc' (0-based column).
+  $D38D,$04 #REGe'=#N$18-#REGb' (0-based row).
+  $D391,$0F Multiply the row by #N$20 and add it to the attribute
+. address.
+  $D3A0,$04 Write *#SKOOLKID$5C8F(ATTR_T) to that attribute cell.
   $D3A4,$01 Switch back to the normal registers.
   $D3A5,$01 Return.
 
 c $D3A6 Small Pause
 @ $D3A6 label=SmallPause
+D $D3A6 Busy-wait for a short delay.
   $D3A6,$03 #REGbc=#N$1388.
 @ $D3A9 label=SmallPause_Loop
-  $D3A9,$01 Decrease #REGbc by one.
-  $D3AA,$04 Jump to #R$D3A9 until #REGbc is zero.
+  $D3A9,$05 Decrease #REGbc and loop back to #R$D3A9 until it is
+. zero.
   $D3AE,$01 Return.
 
 c $D3AF Handler: Sea Creature Animation
@@ -5269,9 +5274,11 @@ N $D3AF Has the creature moved horizontally?
   $D3BB,$01 Restore the result from the stack.
   $D3BC,$03 Erase the left-hand trail if it stepped right.
   $D3BF,$02 Jump to #R$D3CC.
+@ $D3C1 label=Handler_SeaCreatureAnimation_TestHorizontal
   $D3C1,$06 Jump to #R$D3CC if the horizontal offset has not changed.
   $D3C7,$05 Erase the left-hand trail if the offset wrapped.
 N $D3CC Has the creature moved vertically?
+@ $D3CC label=Handler_SeaCreatureAnimation_TestVertical
   $D3CC,$01 #REGa=the new row.
   $D3CD,$03 Subtract the previous row.
   $D3D0,$02 Jump to #R$D3DE if the row has not changed.
@@ -5281,11 +5288,14 @@ N $D3CC Has the creature moved vertically?
   $D3D8,$01 Restore the result from the stack.
   $D3D9,$03 Erase the upper trail if it stepped down.
   $D3DC,$02 Jump to #R$D3E9.
+@ $D3DE label=Handler_SeaCreatureAnimation_TestVerticalOffset
   $D3DE,$06 Jump to #R$D3E9 if the vertical offset has not changed.
   $D3E4,$05 Erase the upper trail if the offset wrapped.
+@ $D3E9 label=Handler_SeaCreatureAnimation_Return
   $D3E9,$01 Return.
 
 N $D3EA Erase the column the creature just left (stepped left).
+@ $D3EA label=Handler_SeaCreatureAnimation_EraseLeftColumn
   $D3EA,$02 Stash the new position and offsets on the stack.
   $D3EC,$03 #REGc=the previous column.
   $D3EF,$03 #REGb=the previous row.
@@ -5293,10 +5303,12 @@ N $D3EA Erase the column the creature just left (stepped left).
   $D3F5,$02 #REGe=#N$01 (one column).
   $D3F7,$07 Jump to #R$D3FF if the vertical offset is #N$03.
   $D3FE,$01 Widen the erase by one row.
+@ $D3FF label=Handler_SeaCreatureAnimation_EraseLeftTiles
   $D3FF,$03 Erase those tiles.
   $D402,$02 Restore the new position and offsets from the stack.
   $D404,$01 Return.
 N $D405 Erase the column the creature just left (stepped right).
+@ $D405 label=Handler_SeaCreatureAnimation_EraseRightColumn
   $D405,$02 Stash the new position and offsets on the stack.
   $D407,$03 #REGa=the previous column.
   $D40A,$03 #REGc=the sprite width.
@@ -5307,10 +5319,12 @@ N $D405 Erase the column the creature just left (stepped right).
   $D415,$02 #REGe=#N$01 (one column).
   $D417,$07 Jump to #R$D41F if the vertical offset is #N$03.
   $D41E,$01 Widen the erase by one row.
+@ $D41F label=Handler_SeaCreatureAnimation_EraseRightTiles
   $D41F,$03 Erase those tiles.
   $D422,$02 Restore the new position and offsets from the stack.
   $D424,$01 Return.
 N $D425 Erase the row the creature just left (stepped down).
+@ $D425 label=Handler_SeaCreatureAnimation_EraseDownRow
   $D425,$02 Stash the new position and offsets on the stack.
   $D427,$03 #REGa=the previous row.
   $D42A,$03 #REGd=the sprite height.
@@ -5321,11 +5335,13 @@ N $D425 Erase the row the creature just left (stepped down).
   $D435,$02 #REGd=#N$01 (one row).
   $D437,$07 Jump to #R$D43F if the horizontal offset is #N$03.
   $D43E,$01 Widen the erase by one column.
+@ $D43F label=Handler_SeaCreatureAnimation_EraseDownTiles
   $D43F,$03 Erase those tiles.
   $D442,$02 Restore the new position and offsets from the stack.
   $D444,$01 Return.
 
 N $D445 Erase the row the creature just left (stepped up).
+@ $D445 label=Handler_SeaCreatureAnimation_EraseUpRow
   $D445,$02 Stash the new position and offsets on the stack.
   $D447,$03 #REGc=the previous column.
   $D44A,$03 #REGb=the previous row.
@@ -5333,6 +5349,7 @@ N $D445 Erase the row the creature just left (stepped up).
   $D44F,$03 #REGe=the sprite width.
   $D452,$07 Jump to #R$D45A if the horizontal offset is #N$03.
   $D459,$01 Widen the erase by one column.
+@ $D45A label=Handler_SeaCreatureAnimation_EraseUpTiles
   $D45A,$03 Erase those tiles.
   $D45D,$02 Restore the new position and offsets from the stack.
   $D45F,$01 Return.
@@ -5346,7 +5363,7 @@ R $D460 E Sprite width
   $D460,$01 Preserve #REGhl on the stack as it's not actively used.
 N $D461 Store the Sprite ID. Note; it is incremented on each UDG character
 . block being printed (see #R$D47F), hence why it's -#N$01 here.
-  $D461,$04 Decrease the Spite ID by one and store it at *#R$DB3C.
+  $D461,$04 Decrease the sprite ID by one and store it at *#R$DB3C.
   $D465,$04 Store the Sprite width at *#R$DB3B.
 N $D469 Ensure that we're printing within the screen boundaries.
 @ $D469 label=GoldfishGame_PrintSprite_Loop
@@ -5361,8 +5378,9 @@ N $D47B Set the current printing location.
 N $D47F Action this sprite ID (+#N$01, and print it to the screen buffer).
 @ $D47F label=GoldfishGame_PrintSprite_PrintUDG
   $D47F,$07 Increment *#R$DB3C by one.
-  $D486,$03 Call #R$D353.
-  $D489,$06 Call #R$D49C if #REGc is equal to #N$02.
+  $D486,$03 Print this colour UDG using #R$D353.
+  $D489,$06 Call #R$D49C if the print column is the right-edge
+. column (#N$02).
 N $D48F Keep track of where we're printing to on the screen.
   $D48F,$01 Move right one character block.
   $D490,$01 Decrease the sprite width counter by one.
@@ -5377,14 +5395,13 @@ N $D49A Housekeeping, and return.
 @ $D49A label=GoldfishGame_PrintSprite_Return
   $D49A,$01 Restore #REGhl from the stack.
   $D49B,$01 Return.
-  $D49C,$01 Decrease #REGe by one.
-  $D49D,$01 Stash #REGaf on the stack.
-  $D49E,$01 Increment #REGe by one.
-  $D49F,$07 Increment *#R$DB3C by one.
-  $D4A6,$01 Restore #REGaf from the stack.
-  $D4A7,$01 Return if #REGa  is zero.
-  $D4A8,$01 Decrease #REGe by one.
-  $D4A9,$02 Jump to #R$D49C.
+N $D49C The print column has reached the right-hand screen edge; skip
+. the rest of this row.
+@ $D49C label=GoldfishGame_PrintSprite_SkipColumn
+  $D49C,$03 Test whether this is the last remaining tile.
+  $D49F,$07 Advance the sprite ID past the tile being skipped.
+  $D4A6,$02 Return if that was the last tile in the row.
+  $D4A8,$03 Skip one remaining tile and loop back to #R$D49C.
 N $D4AB Try to discover the printable part of the sprite.
 @ $D4AB label=GoldfishGame_FindViewableSprite
   $D4AB,$07 Increment *#R$DB3C by one.
@@ -5420,6 +5437,7 @@ D $D4CC Applies movement, animates and reprints the goldfish player at
   $D4D0,$06 Set PAPER: BLUE (#N$01).
   $D4D6,$07 Jump to #R$D4E1 if there is no vertical movement.
   $D4DD,$04 Cancel horizontal movement while moving vertically.
+@ $D4E1 label=GoldfishGame_UpdatePlayer_ApplyDeltas
   $D4E1,$03 Apply the player's movement deltas.
   $D4E4,$06 Jump to #R$D547 if the player hit the right edge.
   $D4EA,$05 Jump to #R$D547 if the player hit the left edge.
@@ -5428,6 +5446,7 @@ D $D4CC Applies movement, animates and reprints the goldfish player at
   $D4FA,$06 Jump to #R$D50C if the column changed.
   $D500,$06 Jump to #R$D50C if the row changed.
   $D506,$06 Jump to #R$D50C if the vertical offset did not change.
+@ $D50C label=GoldfishGame_UpdatePlayer_StorePosition
   $D50C,$03 Write the new horizontal co-ordinate back to the player.
   $D50F,$03 Write the new vertical co-ordinate back to the player.
   $D512,$03 Write the new horizontal offset back to the player.
@@ -5447,6 +5466,7 @@ D $D4CC Applies movement, animates and reprints the goldfish player at
   $D53B,$06 Copy the vertical offset to the previous-vertical-offset
 . slot.
   $D541,$06 Copy the horizontal offset to the previous-offset slot.
+@ $D547 label=GoldfishGame_UpdatePlayer_HitEdge
   $D547,$04 Clear horizontal movement.
   $D54B,$04 Clear vertical movement.
   $D54F,$01 Return.
@@ -5575,8 +5595,10 @@ N $D616 Fetch the current position and apply horizontal movement.
   $D626,$04 Jump to #R$D630 if the offset overflowed (moving right).
   $D62A,$04 Jump to #R$D633 if the offset is still in-range.
   $D62E,$02 Step the horizontal co-ordinate two left, then...
+@ $D630 label=Handler_SeaCreatureMovement_StepColumnRight
   $D630,$01 ...one right, so a crossed boundary updates the column.
   $D631,$02,b$01 Keep the horizontal offset in the range #N$00-#N$03.
+@ $D633 label=Handler_SeaCreatureMovement_StoreHorizontalOffset
   $D633,$01 #REGe=the updated horizontal offset.
 N $D634 Apply vertical movement the same way.
   $D634,$03 #REGa=vertical movement.
@@ -5584,146 +5606,152 @@ N $D634 Apply vertical movement the same way.
   $D638,$04 Jump to #R$D642 if the offset overflowed (moving down).
   $D63C,$04 Jump to #R$D645 if the offset is still in-range.
   $D640,$02 Step the vertical co-ordinate two up, then...
+@ $D642 label=Handler_SeaCreatureMovement_StepRowDown
   $D642,$01 ...one down, so a crossed boundary updates the row.
   $D643,$02,b$01 Keep the vertical offset in the range #N$00-#N$03.
+@ $D645 label=Handler_SeaCreatureMovement_StoreVerticalOffset
   $D645,$01 #REGd=the updated vertical offset.
   $D646,$01 Return.
 
 c $D647 Goldfish Game: Print Shifted Sprite
 @ $D647 label=GoldfishGame_PrintShiftedSprite
-D $D647 Pixel-shifts a sprite into a working buffer and prints it. Clone used
-. in the main game is at #R$EED7.
+D $D647 Copies the blank tiles from #R$A06C into #R$A0EC, bit-rotates
+. the sprite into that buffer by its sub-cell offsets, then prints
+. the result. Clone used in the main game is at #R$EED7.
 R $D647 IX Sprite data
-  $D647,$03 #REGde=#R$A0EC (working shift buffer).
-  $D64A,$03 #REGhl=#R$A06C (blank source tiles).
-  $D64D,$03 #REGbc=#N($0080,$04,$04).
-  $D650,$02 Copy the blank tiles into the working shift buffer.
+N $D647 Clear the working shift buffer to blank tiles.
+  $D647,$0B Copy #N$80 blank tiles from #R$A06C to #R$A0EC.
+N $D652 Set the print colour and keep the current character set.
   $D652,$07 Set INK from the sprite attribute.
   $D659,$03 #REGhl=*#SKOOLKID$5C36(CHARS).
-  $D65C,$05 Stash #REGhl, #REGiy and the sprite slot on the stack.
-  $D661,$03 #REGe=the sprite frame ID.
-  $D664,$02 #REGd=#N$00.
-  $D666,$02 Shift #REGe left (with carry).
-  $D668,$02 Rotate #REGd left.
-  $D66A,$02 Shift #REGe left (with carry).
-  $D66C,$02 Rotate #REGd left.
-  $D66E,$02 Shift #REGe left (with carry).
-  $D670,$02 Rotate #REGd left.
-M $D661,$11 #REGde=the sprite frame ID*#N$08.
+  $D65C,$05 Stash the character set, #REGiy and the sprite slot on
+. the stack.
+N $D661 Point #REGhl at this frame's source UDGs.
+  $D661,$11 #REGde=the sprite frame ID*#N$08.
   $D672,$01 Add that offset to the current character set.
-  $D673,$03 #REGb=the horizontal offset.
-  $D676,$01 Increment #REGb by one.
-  $D677,$02 #REGc=#N$00.
-  $D679,$04 Write the pixel-shift count to *#R$DB38.
+N $D673 Count how many bit-pairs to rotate (horizontal offset+#N$01).
+  $D673,$0A Write the pixel-shift count to *#R$DB38.
+N $D67D Fetch the sprite size.
   $D67D,$03 #REGe=the sprite width.
   $D680,$03 #REGd=the sprite height.
-  $D683,$01 #REGa=#REGd.
-  $D684,$01 Increment #REGa by one.
-  $D685,$06 Shift #REGa left three positions (with carry).
-  $D68B,$01 #REGc=#REGa.
-  $D68C,$02 #REGb=#N$00.
-  $D68E,$04 #REGiy=#R$A0F4.
-  $D692,$02 #REGiy+=#REGbc.
-  $D694,$01 #REGc=#REGe.
-  $D695,$06 Shift #REGc left three positions (with carry).
-  $D69B,$02 #REGb=#N$00.
-  $D69D,$04 Write #REGbc to *#R$DB36.
+N $D683 Point #REGiy one character column beyond the sprite so the
+. bits rotated out of the current column land in the next one.
+  $D683,$11 Point #REGiy at the overflow column in the shift buffer.
+N $D694 Byte width of one source pixel-row, for stepping #REGhl.
+  $D694,$0D Write the source row stride to *#R$DB36.
   $D6A1,$04 #REGix=#R$A0F4.
-  $D6A5,$03 Stash #REGhl, #REGde and #REGhl on the stack.
-  $D6A8,$02 #REGb=#N$08.
-  $D6AA,$01 Stash #REGbc on the stack.
-  $D6AB,$01 #REGa=*#REGhl.
-  $D6AC,$04 #REGbc=*#R$DB38.
-  $D6B0,$02 Shift #REGa left (with carry).
-  $D6B2,$02 Rotate #REGc left.
-  $D6B4,$02 Shift #REGa left (with carry).
-  $D6B6,$02 Rotate #REGc left.
-  $D6B8,$02 Decrease counter by one and loop back to #R$D6B0 until counter is zero.
-  $D6BA,$03 Write #REGa to *#REGiy+#N$00.
-  $D6BD,$01 #REGa=#REGc.
-  $D6BE,$03 Merge the bits from *#REGix+#N$00.
-  $D6C1,$03 Write #REGa to *#REGix+#N$00.
-  $D6C4,$01 Increment #REGhl by one.
-  $D6C5,$02 Increment #REGix by one.
-  $D6C7,$02 Increment #REGiy by one.
-  $D6C9,$01 Restore #REGbc from the stack.
-  $D6CA,$02 Decrease counter by one and loop back to #R$D6AA until counter is zero.
-  $D6CC,$01 Restore #REGhl from the stack.
-  $D6CD,$04 #REGbc=*#R$DB36.
-  $D6D1,$01 #REGhl+=#REGbc.
-  $D6D2,$01 Decrease #REGd by one.
-  $D6D3,$02 Jump to #R$D6A7 until #REGd is zero.
-  $D6D5,$01 Restore #REGde from the stack.
-  $D6D6,$03 #REGbc=#N($0008,$04,$04).
-  $D6D9,$02 #REGix+=#REGbc.
-  $D6DB,$02 #REGiy+=#REGbc.
-  $D6DD,$01 Restore #REGhl from the stack.
-  $D6DE,$01 #REGhl+=#REGbc.
-  $D6DF,$01 Decrease #REGe by one.
-  $D6E0,$02 Jump to #R$D6A5 until #REGe is zero.
+N $D6A5 For each source column, rotate #N$08 pixel rows into the
+. current and next buffer columns.
+@ $D6A5 label=GoldfishGame_PrintShiftedSprite_ColumnLoop
+  $D6A5,$02 Stash the source-column pointer and the remaining size
+. on the stack.
+@ $D6A7 label=GoldfishGame_PrintShiftedSprite_RowLoop
+  $D6A7,$01 Stash the source pointer on the stack.
+  $D6A8,$02 #REGb=#N$08 (pixel rows).
+@ $D6AA label=GoldfishGame_PrintShiftedSprite_CopyLoop
+  $D6AA,$01 Stash the pixel-row counter on the stack.
+  $D6AB,$05 Fetch the source byte and the pixel-shift count.
+N $D6B0 Rotate two pixels per pass into the overflow byte.
+@ $D6B0 label=GoldfishGame_PrintShiftedSprite_ShiftLoop
+  $D6B0,$08 Shift two pixels from the source byte into the overflow
+. byte.
+  $D6B8,$02 Decrease the shift count and loop back to #R$D6B0 until
+. the rotation is complete.
+  $D6BA,$03 Write the overflow pixels to the next column.
+  $D6BD,$07 Merge the shifted pixels into the current column.
+  $D6C4,$05 Advance the source and both column pointers.
+  $D6C9,$01 Restore the pixel-row counter from the stack.
+  $D6CA,$02 Decrease the pixel-row counter and loop back to #R$D6AA
+. until all #N$08 rows are copied.
+  $D6CC,$01 Restore the source pointer from the stack.
+  $D6CD,$08 Advance it by one sprite row and loop back to #R$D6A7
+. until every character row is done.
+  $D6D5,$01 Restore the remaining size from the stack.
+  $D6D6,$07 Step both buffer pointers on to the next character
+. column.
+  $D6DD,$01 Restore the source-column pointer from the stack.
+  $D6DE,$04 Step it on and loop back to #R$D6A5 until every column
+. is done.
+N $D6E2 Character #N$20 is #N$0100 bytes after #R$9FEC, which lands on
+. #R$A0EC. Add twice the vertical offset plus #N$02 so printing
+. starts on the correct scanline.
   $D6E2,$03 #REGhl=#R$9FEC.
-  $D6E5,$02 Restore #REGix from the stack.
-  $D6E7,$03 #REGa=the vertical offset.
-  $D6EA,$01 Increment #REGa by one.
-  $D6EB,$02 Shift #REGa left (with carry).
-  $D6ED,$01 #REGe=#REGa.
-  $D6EE,$02 #REGd=#N$00.
-  $D6F0,$01 #REGhl+=#REGde.
-  $D6F1,$03 Write #REGhl to *#SKOOLKID$5C36(CHARS).
-  $D6F4,$03 #REGd=the sprite height.
-  $D6F7,$03 #REGe=the sprite width.
-  $D6FA,$07 Jump to #R$D702 if the horizontal offset is #N$03.
-  $D701,$01 Increment #REGe by one.
-  $D702,$01 Increment #REGd by one.
-  $D703,$01 #REGa=#REGd.
-  $D704,$03 Write #REGa to *#R$DB38.
-  $D707,$07 Jump to #R$D70F if #N$03 is not equal to *#REGix+#N$03.
-  $D70E,$01 Decrease #REGd by one.
-  $D70F,$03 #REGb=*#REGix+#N$01.
-  $D712,$03 #REGc=*#REGix+#N$00.
-  $D715,$01 #REGa=#REGd.
-  $D716,$02 #REGa=#N$20.
+  $D6E5,$02 Restore the sprite slot from the stack.
+  $D6E7,$0D Point the character set at the working buffer, offset by
+. the vertical sub-cell position.
+N $D6F4 Print one extra column or row unless the sprite is already on
+. the last sub-cell (#N$03).
+  $D6F4,$06 #REGde=the sprite height and width.
+  $D6FA,$07 Jump to #R$D702 if the horizontal offset is already
+. #N$03.
+  $D701,$01 Add one extra printed column.
+@ $D702 label=GoldfishGame_PrintShiftedSprite_AdjustRow
+  $D702,$01 Add one extra printed row.
+  $D703,$04 Store the tile-to-tile character step in *#R$DB38.
+  $D707,$07 Jump to #R$D70F if the vertical offset is not #N$03.
+  $D70E,$01 Keep the original printed height (no extra row).
+@ $D70F label=GoldfishGame_PrintShiftedSprite_LoadHeight
+  $D70F,$06 #REGbc=the sprite row and column.
+  $D715,$01 This load is unused; the next instruction overwrites
+. #REGa.
+  $D716,$02 #REGa=#N$20 (first shifted-buffer character).
   $D718,$02 Restore #REGiy from the stack.
-  $D71A,$02 #REGa=#N$20.
-  $D71C,$03 Stash #REGaf, #REGde and #REGbc on the stack.
-  $D71F,$01 #REGd=#REGa.
-  $D720,$05 Jump to #R$D759 if #REGc is higher than #N$22.
-  $D725,$01 Stash #REGde on the stack.
+  $D71A,$02 #REGa=#N$20 (first shifted-buffer character).
+N $D71C Print the shifted buffer row by row.
+@ $D71C label=GoldfishGame_PrintShiftedSprite_PrintRow
+  $D71C,$03 Stash the character code, remaining size and print
+. position on the stack.
+  $D71F,$01 #REGd=the starting character code.
+  $D720,$05 Jump to #R$D759 if the print column is off the left of
+. the screen.
+@ $D725 label=GoldfishGame_PrintShiftedSprite_PrintTile
+  $D725,$01 Stash the character code and remaining width on the
+. stack.
+N $D726 Set the co-ordinates of where we're going to PRINT AT.
   $D726,$03 Call #SKOOLKID$0DD9(CL_SET).
-  $D729,$02 Restore #REGde and #REGbc from the stack.
-  $D72B,$01 Stash #REGbc on the stack.
-  $D72C,$01 #REGa=#REGd.
-  $D72D,$03 Call #R$D353.
-  $D730,$01 #REGa=#REGc.
-  $D731,$02 Compare #REGa with #N$02.
-  $D733,$03 Call #R$D74C if #REGa is equal to #N$02.
-  $D736,$01 Decrease #REGc by one.
-  $D737,$05 #REGd+=*#R$DB38.
-  $D73C,$01 Decrease #REGe by one.
-  $D73D,$02 Jump to #R$D72D until #REGe is zero.
-  $D73F,$03 Restore #REGbc, #REGde and #REGaf from the stack.
-  $D742,$01 Decrease #REGb by one.
-  $D743,$01 Increment #REGa by one.
-  $D744,$01 Decrease #REGd by one.
-  $D745,$02 Jump to #R$D71C until #REGd is zero.
-  $D747,$01 Restore #REGhl from the stack.
-  $D748,$03 Write #REGhl to *#SKOOLKID$5C36(CHARS).
+  $D729,$02 Restore the character code, remaining width and print
+. position from the stack.
+  $D72B,$01 Stash the print position on the stack.
+  $D72C,$01 #REGa=the character code.
+@ $D72D label=GoldfishGame_PrintShiftedSprite_PrintTileLoop
+  $D72D,$03 Print this colour UDG using #R$D353.
+  $D730,$06 Call #R$D74C if the print column is the right-edge
+. column (#N$02).
+  $D736,$01 Move one column right.
+  $D737,$05 Advance the character code by one printed column.
+  $D73C,$03 Decrease the remaining width and loop back to #R$D72D
+. until this row is done.
+  $D73F,$03 Restore the print position, remaining size and character
+. code from the stack.
+  $D742,$01 Move one row down.
+  $D743,$01 Advance the starting character code.
+  $D744,$03 Decrease the remaining printed height and loop back to
+. #R$D71C until every row is printed.
+N $D747 Restore the original character set and return.
+@ $D747 label=GoldfishGame_PrintShiftedSprite_RestoreSource
+  $D747,$01 Restore the original character set pointer from the
+. stack.
+  $D748,$03 Write it back to *#SKOOLKID$5C36(CHARS).
   $D74B,$01 Return.
-  $D74C,$01 Decrease #REGe by one.
-  $D74D,$01 Stash #REGaf on the stack.
-  $D74E,$01 Increment #REGe by one.
-  $D74F,$01 Restore #REGaf from the stack.
-  $D750,$01 Return if #REGe is zero.
-  $D751,$01 Decrease #REGe by one.
-  $D752,$05 #REGd+=*#R$DB38.
-  $D757,$02 Jump to #R$D74C.
-  $D759,$05 #REGd+=*#R$DB38.
-  $D75E,$01 Decrease #REGe by one.
-  $D75F,$03 Jump to #R$D76B if #REGe is zero.
-  $D762,$01 Decrease #REGc by one.
-  $D763,$05 Jump to #R$D759 if #REGc is higher than #N$22.
+N $D74C The print column has reached the right-hand screen edge; skip
+. the rest of this row.
+@ $D74C label=GoldfishGame_PrintShiftedSprite_SkipColumn
+  $D74C,$05 Return if this was the last tile in the row.
+  $D751,$08 Skip one remaining tile and loop back to #R$D74C.
+N $D759 The print column is off the left of the screen; skip tiles
+. until it is back on-screen.
+@ $D759 label=GoldfishGame_PrintShiftedSprite_NextRow
+  $D759,$06 Advance the character code and consume one tile.
+  $D75F,$03 Jump to #R$D76B if no tiles remain.
+  $D762,$01 Move one column right.
+  $D763,$05 Jump to #R$D759 if the print column is still off the
+. left.
   $D768,$03 Jump to #R$D725.
-  $D76B,$03 Restore #REGbc, #REGbc and #REGbc from the stack.
+N $D76B Discard the stacked print state and restore the character
+. set.
+@ $D76B label=GoldfishGame_PrintShiftedSprite_RestoreRegisters
+  $D76B,$03 Discard the stacked character code, size and print
+. position.
   $D76E,$03 Jump to #R$D747.
 
 c $D771 Free-Up Sea Creature Slot
@@ -5801,9 +5829,11 @@ N $D810 Fetch a random-ish number.
   $D825,$04 #REGiy=#R$DB46.
   $D829,$01 #REGl=#REGa.
   $D82A,$04 #REGbc=*#R$DD98.
+@ $D82E label=Handler_SeaCreatures_Chooser_ScanLoop
   $D82E,$07 Jump to #R$D843 if *#REGiy+#N$0A is equal to #N$00.
   $D835,$06 Jump to #R$D843 if *#REGiy+#N$01 is not equal to #REGl.
   $D83B,$08 Jump to #R$D867 if *#REGiy+#N$00 is higher than #N$0F.
+@ $D843 label=Handler_SeaCreatures_Chooser_NextSlot
   $D843,$05 #REGiy+=#N($0018,$04,$04).
   $D848,$02 Decrease counter by one and loop back to #R$D82E until counter is zero.
   $D84A,$02 Restore #REGiy from the stack.
@@ -5814,13 +5844,15 @@ N $D810 Fetch a random-ish number.
   $D85C,$04 Write #N$01 to *#REGix+#N$02.
   $D860,$04 Write #N$01 to *#REGix+#N$0B.
   $D864,$03 Jump to #R$D7DE.
+@ $D867 label=Handler_SeaCreatures_Chooser_Done
   $D867,$02 Restore #REGiy from the stack.
   $D869,$03 Jump to #R$D7DE.
   $D86C,$02 Restore #REGix from the stack.
   $D86E,$01 Return.
 
-b $D86F
-  $D86F,$01
+b $D86F Title Screen Animation Seed
+@ $D86F label=TitleScreen_AnimationSeed
+B $D86F,$01
 
 c $D870 Goldfish Game: Print Boats
 @ $D870 label=GoldfishGame_PrintBoats
@@ -5851,45 +5883,44 @@ N $D8A2 #PUSHS #UDGTABLE {
 .   ||
 .   #ANIMATE$23(boats)
 . } UDGTABLE# #POPS
+N $D8A2 Every other frame, scroll the on-screen boats one pixel left.
   $D8A2,$03 #REGa=*#R$D93D.
   $D8A5,$02,b$01 Keep only bit 0.
-  $D8A7,$01 Return if the result is zero.
-  $D8A8,$03 #REGde=#N$4000 (screen buffer location).
-  $D8AB,$02 #REGb=#N$08.
-  $D8AD,$02 Stash #REGbc and #REGde on the stack.
-  $D8AF,$02 #REGb=#N$08.
-  $D8B1,$02 Stash #REGbc and #REGde on the stack.
-  $D8B3,$01 #REGa=*#REGde.
-  $D8B4,$02 Rotate #REGa left.
-  $D8B6,$01 Stash #REGaf on the stack.
-  $D8B7,$03 #REGhl=#N($001F,$04,$04).
-  $D8BA,$01 #REGhl+=#REGde.
-  $D8BB,$02 #REGb=#N$20.
-  $D8BD,$01 Restore #REGaf from the stack.
-  $D8BE,$02 Rotate *#REGhl left.
-  $D8C0,$01 Stash #REGaf on the stack.
-  $D8C1,$01 Decrease #REGhl by one.
-  $D8C2,$02 Decrease counter by one and loop back to #R$D8BD until counter is zero.
-  $D8C4,$02 Restore #REGaf and #REGde from the stack.
-  $D8C6,$03 #REGhl=#N($0020,$04,$04).
-  $D8C9,$01 #REGhl+=#REGde.
-  $D8CA,$01 Exchange the #REGde and #REGhl registers.
-  $D8CB,$01 Restore #REGbc from the stack.
-  $D8CC,$02 Decrease counter by one and loop back to #R$D8B1 until counter is zero.
-  $D8CE,$02 Restore #REGde and #REGbc from the stack.
-  $D8D0,$01 Increment #REGd by one.
-  $D8D1,$02 Decrease counter by one and loop back to #R$D8AD until counter is zero.
+  $D8A7,$01 Return if this is a skipped frame.
+N $D8A8 Walk the top third of the display: eight pixel-row groups,
+. then eight scanlines in each group.
+  $D8A8,$03 #REGde=#N$4000 (top of the screen).
+  $D8AB,$02 #REGb=#N$08 (pixel-row groups).
+@ $D8AD label=GoldfishGame_AnimateBoats_BoatLoop
+  $D8AD,$02 Stash the group counter and the scanline pointer on the
+. stack.
+  $D8AF,$02 #REGb=#N$08 (scanlines in this group).
+@ $D8B1 label=GoldfishGame_AnimateBoats_CopyLoop
+  $D8B1,$02 Stash the scanline counter and pointer on the stack.
+  $D8B3,$03 Seed the carry with the leftmost pixel of this scanline.
+  $D8B6,$05 Point #REGhl at the rightmost byte of the scanline.
+  $D8BB,$02 #REGb=#N$20 (bytes in one scanline).
+@ $D8BD label=GoldfishGame_AnimateBoats_ByteLoop
+  $D8BD,$04 Rotate this screen byte left through the carry.
+  $D8C1,$03 Step left one byte and loop back to #R$D8BD until the
+. whole scanline has scrolled.
+  $D8C4,$02 Restore the carry and the scanline pointer from the
+. stack.
+  $D8C6,$05 Move #REGde on to the next scanline in this character
+. row.
+  $D8CB,$01 Restore the scanline counter from the stack.
+  $D8CC,$02 Decrease the scanline counter and loop back to #R$D8B1
+. until all #N$08 scanlines are done.
+  $D8CE,$02 Restore the scanline pointer and group counter from the
+. stack.
+  $D8D0,$03 Move to the next pixel-row group and loop back to
+. #R$D8AD until all #N$08 groups are done.
   $D8D3,$01 Return.
 
 c $D8D4 Update Animation Counter
 @ $D8D4 label=UpdateAnimationCounter
-N $D8D4 This routine simply updates *#R$D86F with (*#R$D86F*#N$05)+#N$01.
-  $D8D4,$03 #REGa=*#R$D86F.
-  $D8D7,$01 #REGb=#REGa.
-  $D8D8,$01 Increment #REGb by one.
-  $D8D9,$04 Shift #REGa left two positions (with carry).
-  $D8DD,$01 #REGa+=#REGb.
-  $D8DE,$03 Write #REGa to *#R$D86F.
+D $D8D4 Writes (*#R$D86F*#N$05)+#N$01 back to *#R$D86F.
+  $D8D4,$0D Write (*#R$D86F*#N$05)+#N$01 to *#R$D86F.
   $D8E1,$01 Return.
 
 c $D8E2 Goldfish Game: Animate Sand
@@ -5911,7 +5942,7 @@ N $D8FB Print the current sand UDGs to the screen buffer.
   $D8FB,$02 #REGa=#N$20 (base sprite ID).
 @ $D8FD label=PrintSand_Loop
   $D8FD,$01 Stash the current sand sprite ID on the stack.
-  $D8FE,$03 Call #R$D353.
+  $D8FE,$03 Print this colour UDG using #R$D353.
   $D901,$01 Restore the current sand sprite ID from the stack.
   $D902,$01 Move onto the next sand sprite ID.
   $D903,$04 Keep looping back to #R$D8FD until the sand sprite ID is equal to #N$40.
@@ -5930,12 +5961,11 @@ N $D907 Now move all the UDGs one pixel to the right. The next time this
   $D916,$03 #REGde=#N($0008,$04,$04).
   $D919,$02 #REGb=#N$20 (UDG counter; the total number of sand UDGs in the row).
   $D91B,$01 Stash #REGaf on the stack.
+N $D91C Rotate this pixel row right across all #N$20 sand UDGs.
 @ $D91C label=AnimateSandUDG_Loop
-  $D91C,$01 Restore #REGaf from the stack.
-  $D91D,$02 Rotate *#REGhl right.
-  $D91F,$01 Stash #REGaf on the stack.
-  $D920,$01 #REGhl+=#REGde.
-  $D921,$02 Decrease counter by one and loop back to #R$D91C until counter is zero.
+  $D91C,$04 Rotate the next UDG byte right through the carry.
+  $D920,$03 Step on to the next UDG and loop back to #R$D91C until
+. the row is done.
   $D923,$02 Restore #REGaf and #REGde from the stack.
   $D925,$01 Increment #REGde by one.
   $D926,$01 Restore the line counter from the stack.
@@ -6032,7 +6062,7 @@ B $DA4D,$02 INVERSE: #MAP(#PEEK(#PC+$01))(OFF,1:ON).
 B $DA4F,$01 Terminator.
 
 t $DA50 Messaging: Menu Item - Interface 2 Joystick
-@ $DA50 label= Messaging_MenuInterface2Joystick
+@ $DA50 label=Messaging_MenuInterface2Joystick
 B $DA50,$03 PRINT AT: #N(#PEEK(#PC+$01)), #N(#PEEK(#PC+$02)).
   $DA53,$18 "#STR(#PC,$04,$18)".
 B $DA6B,$02 INVERSE: #MAP(#PEEK(#PC+$01))(OFF,1:ON).
@@ -6115,18 +6145,14 @@ B $DB35,$01 Terminator.
 
 g $DB36 Goldfish Game: Sprite Row Stride
 @ $DB36 label=GoldfishGame_SpriteRowStride
-D $DB36 Used by the routine at #R$D647.
-.
-. Byte width of the source sprite, used when #R$D647 advances to the
-. next pixel row.
+D $DB36 Byte width of the source sprite, used when #R$D647 advances
+. to the next pixel row.
 W $DB36,$02
 
 g $DB38 Goldfish Game: Sprite Shift Work
 @ $DB38 label=GoldfishGame_SpriteShiftWork
-D $DB38 Used by the routine at #R$D647.
-.
-. First holds the bit-rotate count while shifting, then the tile step
-. when printing.
+D $DB38 First holds the bit-rotate count while shifting, then the
+. tile step when printing.
 B $DB38,$03
 
 g $DB3B Goldfish Game: Temporary Sprite Width
@@ -6177,6 +6203,7 @@ W $DB56,$02 +#N$10: UDG graphics pointer.
   $DB5B,$01 +#N$15:
   $DB5C,$01 +#N$16:
   $DB5D,$01 +#N$17:
+@ $DBAA label=Data_SeaCreatures_SecondHalf
 L $DB46,$18,$08
 
 u $DC06
@@ -6185,8 +6212,10 @@ B $DC06,$08
 g $DC0E Goldfish Game: Player Attributes
 @ $DC0E label=GoldfishGame_PlayerAttributes
 B $DC0E,$01 Horizontal co-ordinate (#N$18-#N$0E).
+@ $DC0F label=GoldfishGame_PlayerVerticalCoordinate
 B $DC0F,$01 Vertical co-ordinate (#N$10-#N$06).
 B $DC10,$01 Horizontal position in character block (#N$00-#N$03).
+@ $DC11 label=GoldfishGame_PlayerVerticalPosition
 B $DC11,$01 Vertical position in character block (#N$00-#N$03).
 @ $DC12 label=GoldfishGame_FlagPlayerHorizontal
 B $DC12,$01 Horizontal movement indicator:
@@ -6243,8 +6272,9 @@ B $DD2F,$01 Horizontal velocity.
 B $DD34,$01 State: #TABLE(default,centre,centre) { =h Byte | =h State } { #N$00 | Inactive } { #N$01 | Active } TABLE#
 L $DD2A,$0B,$0A
 
-b $DD98
-  $DD98,$02
+g $DD98 Goldfish Game Creature Burst
+@ $DD98 label=GoldfishGame_CreatureBurst
+W $DD98,$02
 
 t $DD9A Messaging: Goldfish Game
 @ $DD9A label=Messaging_GoldfishGame
@@ -6314,6 +6344,7 @@ N $DF2F The player doesn't display during the demo mode, he can still "die"
   $DF3A,$07 Jump to #R$DF45 if *#R$E820 is equal to #N$00.
   $DF41,$01 Decrease #REGa by one.
   $DF42,$03 Write #REGa to *#R$E820.
+@ $DF45 label=InitialiseGame_ReadControls
   $DF45,$08 Call #R$E30B if *#R$5BEA is set to Kempston joystick (#N$0C).
   $DF4D,$08 Call #R$ED35 if *#R$5BEA is not set to Kempston joystick (#N$0C).
   $DF55,$03 Call #R$E5F4.
@@ -6544,12 +6575,15 @@ N $E142 Pick a spawn row from #R$F317.
 N $E151 Abort if a locked door already sits on that row.
   $E151,$04 #REGix=*#R$5BDA.
   $E155,$01 #REGb=the door-row to match.
+@ $E156 label=AnimalsEventTiming_ScanDoors
   $E156,$07 Jump to #R$E172 if this entry is the terminator (#N$FF).
   $E15D,$06 Jump to #R$E16B if this door's vertical is not the match row.
   $E163,$08 Jump to #R$E118 if a key or locked door already occupies
 . this row.
+@ $E16B label=AnimalsEventTiming_NextDoor
   $E16B,$05 Move #REGix on to the next six-byte door entry.
   $E170,$02 Jump to #R$E156.
+@ $E172 label=AnimalsEventTiming_ChooseSide
   $E172,$04 Point #REGix at #R$F31C.
 N $E176 Choose whether the animal enters from the left or the right.
   $E176,$03 Call #R$E349.
@@ -6564,6 +6598,7 @@ N $E17D Enter from the left, moving left.
   $E191,$04 Write #N$02 to the previous horizontal co-ordinate.
   $E195,$02 Jump to #R$E1AF.
 N $E197 Enter from the right, moving right.
+@ $E197 label=AnimalsEventTiming_EnterFromRight
   $E197,$04 Write the right-hand column (#N$25) to the horizontal
 . co-ordinate.
   $E19B,$04 Write #N$00 to the horizontal offset.
@@ -6572,6 +6607,7 @@ N $E197 Enter from the right, moving right.
   $E1A7,$04 Write #N$00 to the previous horizontal offset.
   $E1AB,$04 Write #N$24 to the previous horizontal co-ordinate.
 N $E1AF Choose a rat or a bird.
+@ $E1AF label=AnimalsEventTiming_ChooseSpecies
   $E1AF,$03 Call #R$E349.
   $E1B2,$02 Test bit 5 of #REGa.
   $E1B4,$02 Jump to #R$E1FE if this should be a bird.
@@ -6582,6 +6618,7 @@ N $E1B6 Spawn a rat on the chosen row, but only if that scanline is empty.
 . #SKOOLKID$0DD9(CL_SET).
   $E1BF,$03 #REGhl=*#SKOOLKID$5C84(DF_CC).
   $E1C2,$02 #REGb=#N$20 (one character row).
+@ $E1C4 label=AnimalsEventTiming_CopyScreenLoop
   $E1C4,$01 Fetch a screen byte.
   $E1C5,$01 Advance the screen pointer.
   $E1C6,$05 Jump to #R$E118 if this byte is not empty (#N$FF).
@@ -6603,6 +6640,7 @@ N $E1B6 Spawn a rat on the chosen row, but only if that scanline is empty.
   $E1F9,$04 Else use the right-facing rat frame (#N$24).
   $E1FD,$01 Return.
 N $E1FE Spawn a bird three rows below the chosen spawn row.
+@ $E1FE label=AnimalsEventTiming_SpawnBird
   $E1FE,$01 Restore the spawn-row pointer from the stack.
   $E1FF,$01 #REGa=the spawn row.
   $E200,$03 Add #N$03 for the bird's flying height.
@@ -6645,6 +6683,7 @@ N $E24E Erase the previous animal when it crosses a character boundary.
   $E269,$03 #REGd=the animal height.
   $E26C,$03 Erase the previous animal from the room buffer.
   $E26F,$02 Jump to #R$E283.
+@ $E271 label=Handler_Animals_MoveRight
   $E271,$01 Step the trail column one to the right.
   $E272,$05 Jump to #R$E283 if that column is off the right of the play
 . area.
@@ -6654,12 +6693,14 @@ N $E24E Erase the previous animal when it crosses a character boundary.
   $E27D,$03 #REGd=the animal height.
   $E280,$03 Erase the previous animal from the room buffer.
 N $E283 Leave the screen, or animate and test a hit on the player.
+@ $E283 label=Handler_Animals_TestLeaveOrHit
   $E283,$08 Jump to #R$E301 if the animal has walked off the right.
   $E28B,$05 Jump to #R$E301 if the animal has walked off the left.
   $E290,$07 Jump to #R$E29F if this is still a rat frame (below #N$25).
   $E297,$02 Advance the bird animation by one frame.
   $E299,$04 Jump to #R$E29F if the bird frames have not wrapped.
   $E29D,$02 Wrap back to the first bird frame.
+@ $E29F label=Handler_Animals_StoreFrame
   $E29F,$03 Write the new frame ID back to the slot.
   $E2A2,$03 Print the animal.
   $E2A5,$06 Copy the horizontal co-ordinate to the previous-horizontal
@@ -6700,6 +6741,7 @@ N $E2F7 See #POKE(immuneBirdsRats,Immune To Birds & Rats).
   $E2F9,$05 Queue the "touched by animal" sound at #R$FFFE.
   $E2FE,$03 Jump to #R$E3A4 to lose a life.
 N $E301 The animal has left the room; clear the slot.
+@ $E301 label=Handler_Animals_ClearSlot
   $E301,$04 Clear *#R$F31C; no animal is active.
   $E305,$05 Stop the animal sound at #R$FFFF.
   $E30A,$01 Return.
@@ -6862,6 +6904,7 @@ c $E3E0 Handler: Explosion
   $E40B,$02 Stash the spark position and size on the stack.
   $E40D,$03 Erase the spark's previous tile.
   $E410,$02 Restore the spark position and size from the stack.
+@ $E412 label=Handler_Explosion_AddVelocity
   $E412,$05 Add the spark's vertical velocity.
   $E417,$05 Add the spark's horizontal velocity.
   $E41C,$03 Advance this spark's timer.
@@ -6916,6 +6959,7 @@ c $E47A Handler: Bomb
 @ $E47A label=Handler_Bomb
   $E47A,$06 Return if *#R$E479 shows no bomb on screen.
 N $E480 Only continue every other frame.
+@ $E480 label=Handler_Bomb_FrameSkip
   $E480,$03 #REGa=*#R$F341.
   $E483,$01 Increment #REGa by one.
   $E484,$02,b$01 Keep *#R$F341 as #N$00 or #N$01.
@@ -6973,46 +7017,55 @@ N $E4F5 Walk the lift table painting a mask under each moving lift.
   $E513,$04 Jump to #R$E554 if the lift is on sub-row #N$01.
   $E517,$01 Move one row up for sub-row #N$00.
   $E518,$03 Call #SKOOLKID$0DD9(CL_SET).
+@ $E51B label=Handler_LiftMasks_SetFourRows
   $E51B,$02 #REGd=#N$04 (four pixel rows of mask).
+@ $E51D label=Handler_LiftMasks_NextPixelRow
   $E51D,$03 #REGb=the lift width.
   $E520,$02 #REGa=#N$FF (solid mask byte).
   $E522,$03 #REGhl=*#SKOOLKID$5C84(DF_CC).
   $E525,$01 Increment #REGh by one.
   $E526,$03 Write #REGhl to *#SKOOLKID$5C84(DF_CC).
   $E529,$01 Decrease #REGh by one.
+@ $E52A label=Handler_LiftMasks_WriteRowLoop
   $E52A,$01 Write the mask byte into the display file.
   $E52B,$01 Advance one column.
   $E52C,$02 Decrease the width counter by one and loop back to #R$E52A
 . until this pixel row is masked.
   $E52E,$01 Move on to the next pixel row.
   $E52F,$02 Jump to #R$E51D until all four rows are masked.
+@ $E531 label=Handler_LiftMasks_NextLift
   $E531,$05 Move #REGix on to the next sixteen-byte lift entry.
   $E536,$02 Jump to #R$E4F5.
 N $E538 Mask from two pixel rows further down (sub-row #N$02).
+@ $E538 label=Handler_LiftMasks_SubRowTwo
   $E538,$03 Call #SKOOLKID$0DD9(CL_SET).
   $E53B,$03 #REGhl=*#SKOOLKID$5C84(DF_CC).
   $E53E,$04 Increment #REGh by four.
   $E542,$03 Write #REGhl to *#SKOOLKID$5C84(DF_CC).
   $E545,$02 Jump to #R$E51B.
 N $E547 Mask from one pixel row further down (sub-row #N$03).
+@ $E547 label=Handler_LiftMasks_SubRowThree
   $E547,$03 Call #SKOOLKID$0DD9(CL_SET).
   $E54A,$03 #REGhl=*#SKOOLKID$5C84(DF_CC).
   $E54D,$02 Increment #REGh by two.
   $E54F,$03 Write #REGhl to *#SKOOLKID$5C84(DF_CC).
   $E552,$02 Jump to #R$E51B.
 N $E554 Mask from three pixel rows further down (sub-row #N$01).
+@ $E554 label=Handler_LiftMasks_SubRowOne
   $E554,$01 Stash the lift co-ordinates on the stack.
   $E555,$03 Call #SKOOLKID$0DD9(CL_SET).
   $E558,$03 #REGhl=*#SKOOLKID$5C84(DF_CC).
   $E55B,$04 #REGh+=#N$06.
   $E55F,$03 Write #REGhl to *#SKOOLKID$5C84(DF_CC).
   $E562,$02 #REGd=#N$02 (two pixel rows of mask).
+@ $E564 label=Handler_LiftMasks_ShortRow
   $E564,$03 #REGhl=*#SKOOLKID$5C84(DF_CC).
   $E567,$01 Increment #REGh by one.
   $E568,$03 Write #REGhl to *#SKOOLKID$5C84(DF_CC).
   $E56B,$01 Decrease #REGh by one.
   $E56C,$02 #REGa=#N$FF (solid mask byte).
   $E56E,$03 #REGb=the lift width.
+@ $E571 label=Handler_LiftMasks_ShortRowLoop
   $E571,$01 Write the mask byte into the display file.
   $E572,$01 Advance one column.
   $E573,$02 Decrease the width counter by one and loop back to #R$E571
@@ -7134,6 +7187,7 @@ N $E653 Restore the default ZX Spectrum font.
   $E692,$03 #REGa=this item's row.
   $E695,$01 Move one row down for the golden-key position.
   $E696,$03 Write it to *#R$5BFE.
+@ $E699 label=Item_Collected_TestTreasure
   $E699,$03 Test whether any treasure remains.
   $E69C,$01 Stash that result on the stack.
   $E69D,$03 Print the remaining treasure if it is not zero.
@@ -7154,45 +7208,32 @@ t $E6BC Messaging: Find The Gold Key
 
 c $E6DC Print Colour Character
 @ $E6DC label=PrintColourCharacter
+D $E6DC Prints one colour character at the current screen position.
+. Identical clone of #R$D353; the non-colour version is #R$A817.
 R $E6DC A Character to print
+N $E6DC Point #REGhl' at this character's pixels and #REGde' at the
+. current screen cell.
   $E6DC,$01 Switch to the shadow registers.
-  $E6DD,$03 Creates an offset in #REGde' using #REGa.
-  $E6E0,$02 Shift #REGe' left (with carry).
-  $E6E2,$02 Rotate #REGd' left.
-  $E6E4,$02 Shift #REGe' left (with carry).
-  $E6E6,$02 Rotate #REGd' left.
-  $E6E8,$02 Shift #REGe' left (with carry).
-  $E6EA,$02 Rotate #REGd' left.
-M $E6DD,$0F #REGde'=#REGa*#N$08.
+  $E6DD,$0F #REGde'=the character code*#N$08.
   $E6EC,$04 #REGhl'=*#SKOOLKID$5C36(CHARS)+#REGde'.
-  $E6F0,$09 Increment *#SKOOLKID$5C84(DF_CC) by one.
-  $E6F9,$01 Decrease #REGde' by one.
-N $E6FA All character blocks are 1 x 8 bytes.
-N $E6FA Copy the data from the current character set to the screen buffer.
-  $E6FA,$02 #REGb'=#N$08 (byte counter).
+  $E6F0,$0A Advance *#SKOOLKID$5C84(DF_CC) and leave #REGde' on the
+. cell just claimed.
+N $E6FA Copy the eight pixel rows into the screen buffer.
+  $E6FA,$02 #REGb'=#N$08.
 @ $E6FC label=PrintColourCharacter_Loop
-  $E6FC,$01 Fetch the byte from the character set.
-  $E6FD,$01 Write the byte to the screen buffer.
-  $E6FE,$01 Increment the character set data pointer in #REGhl' by one.
-  $E6FF,$01 Move down one line in the screen buffer.
-  $E700,$02 Decrease the byte counter by one and loop back to #R$E6FC until all lines of the letter have been written to the screen buffer.
-N $E702 Calculate the attribute buffer position.
+  $E6FC,$04 Copy one pixel row and move down one screen line.
+  $E700,$02 Decrease the row counter and loop back to #R$E6FC until
+. all #N$08 rows are written.
+N $E702 Write *#SKOOLKID$5C8F(ATTR_T) into the matching attribute
+. cell.
   $E702,$04 #REGbc'=*#SKOOLKID$5C88(S_POSN).
-  $E706,$03 #REGhl'=#N$5800 (attribute buffer location).
-  $E709,$01 Decrease #REGc' by one.
-  $E70A,$04 Write #REGbc' to *#SKOOLKID$5C88(S_POSN).
-  $E70E,$01 Increment #REGc' by one.
-  $E70F,$04 #REGe'=#N$21-#REGc'.
-  $E713,$02 #REGd'=#N$00.
-  $E715,$01 #REGhl'+=#REGde'.
-  $E716,$04 #REGe'=#N$18-#REGb'.
-  $E71A,$08 Shift #REGe' left four positions (with carry).
-  $E722,$02 Rotate #REGd' left.
-  $E724,$02 Shift #REGe' left (with carry).
-  $E726,$02 Rotate #REGd' left.
-  $E728,$01 #REGhl'+=#REGde'.
-  $E729,$03 #REGa=*#SKOOLKID$5C8F(ATTR_T).
-  $E72C,$01 Write #REGa to *#REGhl'.
+  $E706,$03 #REGhl'=#N$5800.
+  $E709,$06 Advance the print column in *#SKOOLKID$5C88(S_POSN).
+  $E70F,$07 #REGhl'+=#N$21-#REGc' (0-based column).
+  $E716,$04 #REGe'=#N$18-#REGb' (0-based row).
+  $E71A,$0F Multiply the row by #N$20 and add it to the attribute
+. address.
+  $E729,$04 Write *#SKOOLKID$5C8F(ATTR_T) to that attribute cell.
   $E72D,$01 Switch back to the normal registers.
   $E72E,$01 Return.
 
@@ -7209,14 +7250,17 @@ R $E72F E Width
 . lands on it.
   $E734,$03 Write the tile ID to *#R$F336.
   $E737,$04 Remember the remaining width in *#R$F335.
+@ $E73B label=WriteGameSpriteBuffer_NextRow
   $E73B,$04 Reload the remaining width.
   $E73F,$02 Stash the position and size.
   $E741,$03 Convert this tile into a room-buffer offset.
   $E744,$02 Restore the position and size.
+@ $E746 label=WriteGameSpriteBuffer_NextTile
   $E746,$03 #REGa=*#R$F336.
   $E749,$01 Advance to the next tile ID.
   $E74A,$04 Jump to #R$E751 if the tile ID wrapped.
   $E74E,$03 Write it back to *#R$F336.
+@ $E751 label=WriteGameSpriteBuffer_WriteTile
   $E751,$03 Write that tile into the game room buffer.
   $E754,$01 Move one column across.
   $E755,$02 Jump to #R$E746 until this row is complete.
@@ -7224,6 +7268,7 @@ R $E72F E Width
   $E758,$02 Jump to #R$E75D if every row is written.
   $E75A,$01 Move one row up.
   $E75B,$02 Jump to #R$E73B.
+@ $E75D label=WriteGameSpriteBuffer_Done
   $E75D,$04 Restore #REGhl, #REGde, #REGbc and #REGaf from the stack.
   $E761,$01 Return.
 
@@ -7250,7 +7295,8 @@ R $E787 B Vertical position
 R $E787 C Horizontal position
 R $E787 D Height
 R $E787 E Width
-  $E787,$04 Stash the current *#SKOOLKID$5C36(CHARS) on the stack.
+  $E787,$03 #REGhl=*#SKOOLKID$5C36(CHARS).
+  $E78A,$01 Stash the current character set pointer on the stack.
   $E78B,$06 Write #R$8478(#N$8378) to *#SKOOLKID$5C36(CHARS).
   $E791,$04 Write #REGe to *#R$F335.
 @ $E795 label=PrintSpriteUpdateBuffer_Loop
@@ -7259,6 +7305,7 @@ R $E787 E Width
   $E79B,$03 Call #R$E762.
   $E79E,$03 Call #SKOOLKID$0DD9(CL_SET).
   $E7A1,$02 Restore the width/ height and the co-ordinates from the stack.
+@ $E7A3 label=PrintSpriteUpdateBuffer_PrintTile
   $E7A3,$01 Stash #REGde on the stack.
   $E7A4,$07 Increment *#R$F330 by one.
   $E7AB,$01 Decrease #REGhl by one.
@@ -7269,6 +7316,7 @@ R $E787 E Width
   $E7B6,$02 #REGa=#N$20.
   $E7B8,$03 Call #R$E6DC.
   $E7BB,$02 Jump to #R$E7D3.
+@ $E7BD label=PrintSpriteUpdateBuffer_TestBitSeven
   $E7BD,$02 Stash #REGaf and #REGaf on the stack.
   $E7BF,$02,b$01 Keep only bit 7.
   $E7C1,$03 Call #R$E7FB if bit 7 is set.
@@ -7280,6 +7328,7 @@ R $E787 E Width
   $E7CB,$01 Stash #REGhl on the stack.
   $E7CC,$06 Write #R$8478(#N$8378) to *#SKOOLKID$5C36(CHARS).
   $E7D2,$01 Restore #REGhl from the stack.
+@ $E7D3 label=PrintSpriteUpdateBuffer_WriteAttribute
   $E7D3,$02 Stash #REGde and #REGhl on the stack.
   $E7D5,$03 #REGhl=*#R$F330.
   $E7D8,$01 Decrease #REGhl by one.
@@ -7290,6 +7339,7 @@ R $E787 E Width
   $E7E8,$01 Decrease #REGhl by one.
   $E7E9,$01 #REGhl+=#REGde.
   $E7EA,$01 Write #REGa to *#REGhl.
+@ $E7EB label=PrintSpriteUpdateBuffer_NextColumn
   $E7EB,$02 Restore #REGhl and #REGde from the stack.
   $E7ED,$01 Decrease #REGe by one.
   $E7EE,$02 Jump to #R$E7A3 until #REGe is zero.
@@ -7298,9 +7348,11 @@ R $E787 E Width
   $E7F3,$01 Decrease #REGb by one.
   $E7F4,$02 Jump to #R$E795.
 @ $E7F6 label=PrintSpriteUpdateBuffer_Housekeeping
-  $E7F6,$04 Restore the original value of *#SKOOLKID$5C36(CHARS)
-. from the stack.
+  $E7F6,$01 Restore the original character set pointer from the
+. stack.
+  $E7F7,$03 Write it back to *#SKOOLKID$5C36(CHARS).
   $E7FA,$01 Return.
+@ $E7FB label=PrintSpriteUpdateBuffer_UseBarrelFont
   $E7FB,$01 Stash #REGhl on the stack.
   $E7FC,$06 Write #R$8778(#N$8678) to *#SKOOLKID$5C36(CHARS).
   $E802,$01 Restore #REGhl from the stack.
@@ -7369,6 +7421,7 @@ N $E845 Test whether the player is standing on this lift.
   $E87C,$07 Jump to #R$E884 if the lift horizontal offset is higher
 . than #N$02.
   $E883,$01 Widen the overlap test by one.
+@ $E884 label=Handler_Lifts_OverlapLoop
   $E884,$01 #REGa=a byte from the lower scanline.
   $E885,$01 AND it with the matching byte from the lift.
   $E886,$02 Jump to #R$E88E if the player overlaps this lift.
@@ -7378,6 +7431,7 @@ N $E845 Test whether the player is standing on this lift.
 . whole lift width has been tested.
   $E88C,$02 Jump to #R$E8B5.
 
+@ $E88E label=Handler_Lifts_PlayerOnLift
   $E88E,$05 Set *#R$E820; the player is on this lift.
   $E893,$07 Jump to #R$E8A4 if this lift is not moving horizontally.
   $E89A,$02 Compare the overlap byte with #N$FF.
@@ -7385,6 +7439,7 @@ N $E845 Test whether the player is standing on this lift.
   $E89D,$03 Nudge the player right if the overlap is solid.
   $E8A0,$01 Restore #REGaf from the stack.
   $E8A1,$03 Nudge the player left if the overlap is not solid.
+@ $E8A4 label=Handler_Lifts_NudgeVertical
   $E8A4,$07 Jump to #R$E8B5 if this lift is not moving vertically.
   $E8AB,$02 Compare the overlap byte with #N$FF.
   $E8AD,$01 Stash #REGaf on the stack.
@@ -7406,40 +7461,49 @@ N $E845 Test whether the player is standing on this lift.
   $E8D4,$05 Move #REGix on to the next sixteen-byte lift entry.
   $E8D9,$03 Jump to #R$E837.
 N $E8DC Reverse horizontal travel when the lift hits a bound.
+@ $E8DC label=Handler_Lifts_ReverseHorizontal
   $E8DC,$07 Jump to #R$E8F2 if the lift is moving right.
   $E8E3,$05 Return if the horizontal co-ordinate is not the left bound.
   $E8E8,$05 Return if the horizontal offset is not the left bound.
   $E8ED,$04 Reverse horizontal movement to the right.
   $E8F1,$01 Return.
+@ $E8F2 label=Handler_Lifts_ReverseHorizontalRight
   $E8F2,$05 Return if the horizontal co-ordinate is not the right bound.
   $E8F7,$05 Return if the horizontal offset is not the right bound.
   $E8FC,$04 Reverse horizontal movement to the left.
   $E900,$01 Return.
 N $E901 Reverse vertical travel when the lift hits a bound.
+@ $E901 label=Handler_Lifts_ReverseVertical
   $E901,$07 Jump to #R$E917 if the lift is moving down.
   $E908,$05 Return if the vertical co-ordinate is not the top bound.
   $E90D,$05 Return if the vertical offset is not the top bound.
   $E912,$04 Reverse vertical movement to down.
   $E916,$01 Return.
 
+@ $E917 label=Handler_Lifts_ReverseVerticalDown
   $E917,$05 Return if the vertical co-ordinate is not the bottom bound.
   $E91C,$05 Return if the vertical offset is not the bottom bound.
   $E921,$04 Reverse vertical movement to up.
   $E925,$01 Return.
 
+@ $E926 label=Handler_Lifts_NudgePlayerLeft
   $E926,$07 Nudge the player's horizontal movement left.
   $E92D,$01 Return.
 
+@ $E92E label=Handler_Lifts_NudgePlayerRight
   $E92E,$07 Nudge the player's horizontal movement right.
   $E935,$01 Return.
 
+@ $E936 label=Handler_Lifts_NudgePlayerUp
   $E936,$07 Nudge the player's vertical movement up.
   $E93D,$01 Return.
 
+@ $E93E label=Handler_Lifts_NudgePlayerDown
   $E93E,$07 Nudge the player's vertical movement down.
   $E945,$01 Return.
 
 N $E946 Stationary lift: still test whether the player is standing on it.
+@ $E946 label=Handler_Lifts_Stationary
   $E946,$03 #REGa=the player's previous vertical offset.
   $E949,$01 Increment #REGa by one.
   $E94A,$02,b$01 Keep only bits 0-1.
@@ -7447,10 +7511,12 @@ N $E946 Stationary lift: still test whether the player is standing on it.
   $E952,$03 #REGc=*#REGix+#N$00.
   $E955,$03 #REGb=*#REGix+#N$01.
   $E958,$03 #REGa=*#REGix+#N$03.
+@ $E95B label=Handler_Lifts_StationaryCompareOffset
   $E95B,$02 Compare #REGa with #N$00.
   $E95D,$03 #REGa=*#R$F23F.
   $E960,$02 Jump to #R$E963 if #REGa was equal to #N$00 on line #R$E95B.
   $E962,$01 Decrease #REGa by one.
+@ $E963 label=Handler_Lifts_StationaryCompareRow
   $E963,$02 #REGa-=#N$02.
   $E965,$04 Jump to #R$E8B5 if #REGa is not equal to #REGb.
   $E969,$03 #REGa=*#REGix+#N$03.
@@ -7467,6 +7533,7 @@ N $E946 Stationary lift: still test whether the player is standing on it.
   $E986,$01 Restore #REGaf from the stack.
   $E987,$05 Call #R$E9C2 if #REGa is equal to #N$00.
   $E98C,$03 #REGb=*#REGix+#N$07.
+@ $E98F label=Handler_Lifts_StationaryOverlapLoop
   $E98F,$01 #REGa=*#REGde.
   $E990,$01 Merge the bits from *#REGhl.
   $E991,$03 Jump to #R$E88E if the result is not zero.
@@ -7474,12 +7541,14 @@ N $E946 Stationary lift: still test whether the player is standing on it.
   $E995,$01 Increment #REGde by one.
   $E996,$02 Decrease counter by one and loop back to #R$E98F until counter is zero.
   $E998,$03 Jump to #R$E8B5.
+@ $E99B label=Handler_Lifts_ScanlineOffsetOne
   $E99B,$03 Call #SKOOLKID$0DD9(CL_SET).
   $E99E,$03 #REGhl=*#SKOOLKID$5C84(DF_CC).
   $E9A1,$05 Increment #REGh by five.
   $E9A6,$02 #REGde=#REGhl (using the stack).
   $E9A8,$01 Increment #REGh by one.
   $E9A9,$01 Return.
+@ $E9AA label=Handler_Lifts_ScanlineOffsetTwo
   $E9AA,$03 Call #SKOOLKID$0DD9(CL_SET).
   $E9AD,$03 #REGhl=*#SKOOLKID$5C84(DF_CC).
   $E9B0,$03 Increment #REGh by three.
@@ -7487,6 +7556,7 @@ N $E946 Stationary lift: still test whether the player is standing on it.
   $E9B5,$01 Increment #REGh by one.
   $E9B6,$01 Return.
 
+@ $E9B7 label=Handler_Lifts_ScanlineOffsetThree
   $E9B7,$03 Call #SKOOLKID$0DD9(CL_SET).
   $E9BA,$03 #REGhl=*#SKOOLKID$5C84(DF_CC).
   $E9BD,$01 Increment #REGh by one.
@@ -7494,6 +7564,7 @@ N $E946 Stationary lift: still test whether the player is standing on it.
   $E9C0,$01 Increment #REGh by one.
   $E9C1,$01 Return.
 
+@ $E9C2 label=Handler_Lifts_ScanlineOffsetZero
   $E9C2,$01 Stash #REGbc on the stack.
   $E9C3,$03 Call #SKOOLKID$0DD9(CL_SET).
   $E9C6,$01 Restore #REGbc from the stack.
@@ -7532,21 +7603,27 @@ R $E9E2 E Current horizontal offset
   $E9EF,$03 Call #R$EA38 if #REGa is not equal to #N$FF.
   $E9F2,$02 Jump to #R$E9FF.
 
+@ $E9F4 label=EraseSpriteTrail_TestHorizontal
   $E9F4,$06 Jump to #R$E9FF if #REGe is equal to *#REGix+#N$0B.
   $E9FA,$05 Call #R$EA38 if #REGe is equal to #N$03.
+@ $E9FF label=EraseSpriteTrail_TestVertical
   $E9FF,$01 #REGa=#REGb.
   $EA00,$03 #REGa-=*#REGix+#N$0E.
   $EA03,$02 Jump to #R$EA11 if the result is zero.
+@ $EA05 label=EraseSpriteTrail_CompareVerticalDelta
   $EA05,$02 Compare #REGa with #N$FF.
   $EA07,$01 Stash #REGaf on the stack.
   $EA08,$03 Call #R$EA78 if #REGa was equal to #N$FF (on line #R$EA05).
   $EA0B,$01 Restore #REGaf from the stack.
   $EA0C,$03 Call #R$EA58 if #REGa was not equal to #N$FF (on line #R$EA05).
   $EA0F,$02 Jump to #R$EA1C.
+@ $EA11 label=EraseSpriteTrail_TestVerticalOffset
   $EA11,$06 Jump to #R$EA1C if #REGd is equal to *#REGix+#N$0F.
   $EA17,$05 Call #R$EA58 if #REGd is equal to #N$03.
+@ $EA1C label=EraseSpriteTrail_Return
   $EA1C,$01 Return.
 
+@ $EA1D label=EraseSpriteTrail_EraseLeftColumn
   $EA1D,$02 Stash #REGbc and #REGde on the stack.
   $EA1F,$03 #REGc=*#REGix+#N$0D.
   $EA22,$03 #REGb=*#REGix+#N$0E.
@@ -7554,10 +7631,12 @@ R $E9E2 E Current horizontal offset
   $EA28,$02 #REGe=#N$01.
   $EA2A,$07 Jump to #R$EA32 if *#REGix+#N$0F is equal to #N$03.
   $EA31,$01 Increment #REGd by one.
+@ $EA32 label=EraseSpriteTrail_EraseLeftTiles
   $EA32,$03 Call #R$E787.
   $EA35,$02 Restore #REGde and #REGbc from the stack.
   $EA37,$01 Return.
 
+@ $EA38 label=EraseSpriteTrail_EraseRightColumn
   $EA38,$02 Stash #REGbc and #REGde on the stack.
   $EA3A,$03 #REGa=*#REGix+#N$0D.
   $EA3D,$03 #REGc=*#REGix+#N$07.
@@ -7568,10 +7647,12 @@ R $E9E2 E Current horizontal offset
   $EA48,$02 #REGe=#N$01.
   $EA4A,$07 Jump to #R$EA52 if *#REGix+#N$03 is equal to #N$03.
   $EA51,$01 Increment #REGd by one.
+@ $EA52 label=EraseSpriteTrail_EraseRightTiles
   $EA52,$03 Call #R$E787.
   $EA55,$02 Restore #REGde and #REGbc from the stack.
   $EA57,$01 Return.
 
+@ $EA58 label=EraseSpriteTrail_EraseDownRow
   $EA58,$02 Stash #REGbc and #REGde on the stack.
   $EA5A,$03 #REGa=*#REGix+#N$0E.
   $EA5D,$03 #REGd=*#REGix+#N$08.
@@ -7582,10 +7663,12 @@ R $E9E2 E Current horizontal offset
   $EA68,$02 #REGd=#N$01.
   $EA6A,$07 Jump to #R$EA72 if *#REGix+#N$02 is equal to #N$03.
   $EA71,$01 Increment #REGe by one.
+@ $EA72 label=EraseSpriteTrail_EraseDownTiles
   $EA72,$03 Call #R$E787.
   $EA75,$02 Restore #REGde and #REGbc from the stack.
   $EA77,$01 Return.
 
+@ $EA78 label=EraseSpriteTrail_EraseUpRow
   $EA78,$02 Stash #REGbc and #REGde on the stack.
   $EA7A,$03 #REGc=*#REGix+#N$0D.
   $EA7D,$03 #REGb=*#REGix+#N$0E.
@@ -7593,12 +7676,15 @@ R $E9E2 E Current horizontal offset
   $EA82,$03 #REGe=*#REGix+#N$07.
   $EA85,$07 Jump to #R$EA8D if *#REGix+#N$0B is equal to #N$03.
   $EA8C,$01 Increment #REGe by one.
+@ $EA8D label=EraseSpriteTrail_EraseUpTiles
   $EA8D,$03 Call #R$E787.
   $EA90,$02 Restore #REGde and #REGbc from the stack.
   $EA92,$01 Return.
 
 c $EA93 Print Sprite
 @ $EA93 label=PrintSprite
+D $EA93 Prints a rectangular sprite, clipping at the screen edges.
+. Goldfish-game clone is #R$D460.
 R $EA93 A Sprite ID
 R $EA93 B Vertical co-ordinate
 R $EA93 C Horizontal co-ordinate
@@ -7608,46 +7694,48 @@ R $EA93 E Width (in character blocks)
   $EA94,$01 Decrease #REGa by one.
   $EA95,$03 Write #REGa to *#R$F336.
   $EA98,$04 Write #REGe to *#R$F335.
+@ $EA9C label=PrintSprite_RowLoop
   $EA9C,$06 Jump to #R$EACD if #REGc is lower than #N$02.
   $EAA2,$04 #REGe=*#R$F335.
   $EAA6,$06 Jump to #R$EADE if #REGc is higher than #N$22.
+@ $EAAC label=PrintSprite_OffRight
   $EAAC,$02 Stash #REGbc and #REGde on the stack.
   $EAAE,$03 Call #SKOOLKID$0DD9(CL_SET).
   $EAB1,$01 Restore #REGde from the stack.
+@ $EAB2 label=PrintSprite_AdvanceTile
   $EAB2,$07 Increment *#R$F336 by one.
-  $EAB9,$03 Call #R$E6DC.
-  $EABC,$06 Call #R$EACF if #REGc is equal to #N$02.
-  $EAC2,$01 Decrease #REGc by one.
-  $EAC3,$01 Decrease #REGe by one.
-  $EAC4,$02 Jump to #R$EAB2 until #REGe is zero.
-  $EAC6,$01 Restore #REGbc from the stack.
-  $EAC7,$01 Decrease #REGd by one.
-  $EAC8,$02 Jump to #R$EACD if #REGd is zero.
-  $EACA,$01 Decrease #REGb by one.
-  $EACB,$02 Jump to #R$EA9C.
+  $EAB9,$03 Print this colour character using #R$E6DC.
+  $EABC,$06 Call #R$EACF if the print column is the right-edge
+. column (#N$02).
+  $EAC2,$01 Move one column right.
+  $EAC3,$03 Decrease the remaining width and loop back to #R$EAB2
+. until this row is done.
+  $EAC6,$01 Restore the print position from the stack.
+  $EAC7,$03 Return if every row is printed.
+  $EACA,$03 Move one row down and loop back to #R$EA9C.
+@ $EACD label=PrintSprite_RestoreSource
   $EACD,$01 Restore #REGhl from the stack.
   $EACE,$01 Return.
-  $EACF,$01 Decrease #REGe by one.
-  $EAD0,$01 Stash #REGaf on the stack.
-  $EAD1,$01 Increment #REGe by one.
-  $EAD2,$07 Increment *#R$F336 by one.
-  $EAD9,$01 Restore #REGaf from the stack.
-  $EADA,$01 Return if *#R$F336 is zero.
-  $EADB,$01 Decrease #REGe by one.
-  $EADC,$02 Jump to #R$EACF.
+N $EACF The print column has reached the right-hand screen edge; skip
+. the rest of this row.
+@ $EACF label=PrintSprite_SkipColumn
+  $EACF,$03 Test whether this is the last remaining tile.
+  $EAD2,$07 Advance the sprite ID past the tile being skipped.
+  $EAD9,$02 Return if that was the last tile in the row.
+  $EADB,$03 Skip one remaining tile and loop back to #R$EACF.
+@ $EADE label=PrintSprite_NextRow
   $EADE,$07 Increment *#R$F336 by one.
   $EAE5,$01 Decrease #REGe by one.
   $EAE6,$03 Jump to #R$EACD if #REGe is zero.
   $EAE9,$01 Decrease #REGc by one.
   $EAEA,$05 Jump to #R$EAAC if #REGc is higher than #N$22.
   $EAEF,$02 Jump to #R$EADE.
+N $EAF1 Clear the play area and the room buffer.
   $EAF1,$05 Clear the bottom #N$18 lines using #SKOOLKID$0E44(CL_LINE).
-  $EAF6,$03 #REGbc=#N$0640.
-  $EAF9,$03 #REGhl=#R$A1C4.
-  $EAFC,$02 Write #N$00 to *#REGhl.
-  $EAFE,$01 Increment #REGhl by one.
-  $EAFF,$01 Decrease #REGbc by one.
-  $EB00,$04 Jump to #R$EAFC until #REGbc is zero.
+  $EAF6,$06 Point #REGhl at #R$A1C4 and set the fill count.
+@ $EAFC label=PrintSprite_ClearBufferLoop
+  $EAFC,$08 Write #N$00 to the next byte and loop back until the
+. room buffer is clear.
   $EB04,$01 Return.
 
 c $EB05 Player: Move Right
@@ -7660,15 +7748,18 @@ R $EB05 IX On entry will be set to #R$F231
   $EB1A,$08 Jump to #R$EB26 if *#R$F232 is at the top of the ladder.
   $EB22,$04 Return if *#R$F232 is not at the bottom of the ladder.
 N $EB26 Face and walk right.
+@ $EB26 label=PlayerMoveRight_FaceAndWalk
   $EB26,$07 Jump to #R$EB35 if *#R$F242 is already facing right.
   $EB2D,$04 Set *#R$F242 to facing right.
   $EB31,$04 Write the frame before the first right-facing walk
 . sprite to *#R$F237.
+@ $EB35 label=PlayerMoveRight_AdvanceFrame
   $EB35,$03 #REGa=*#R$F237.
   $EB38,$02 Advance to the next right-facing walk frame.
   $EB3A,$03 Write it back to *#R$F237.
   $EB3D,$04 Jump to #R$EB45 if the walk cycle has not wrapped.
   $EB41,$04 Reset *#R$F237 to the first right-facing frame.
+@ $EB45 label=PlayerMoveRight_SetDirection
   $EB45,$03 Set *#R$F235 to move right.
   $EB48,$01 Return.
 
@@ -7682,15 +7773,18 @@ R $EB49 IX On entry will be set to #R$F231
   $EB5E,$08 Jump to #R$EB6A if *#R$F232 is at the top of the ladder.
   $EB66,$04 Return if *#R$F232 is not at the bottom of the ladder.
 N $EB6A Face and walk left.
+@ $EB6A label=PlayerMoveLeft_FaceAndWalk
   $EB6A,$07 Jump to #R$EB79 if *#R$F242 is already facing left.
   $EB71,$04 Set *#R$F242 to facing left.
   $EB75,$04 Write the frame before the first left-facing walk
 . sprite to *#R$F237.
+@ $EB79 label=PlayerMoveLeft_AdvanceFrame
   $EB79,$03 #REGa=*#R$F237.
   $EB7C,$02 Advance to the next left-facing walk frame.
   $EB7E,$03 Write it back to *#R$F237.
   $EB81,$04 Jump to #R$EB89 if the walk cycle has not wrapped.
   $EB85,$04 Reset *#R$F237 to the first left-facing frame.
+@ $EB89 label=PlayerMoveLeft_SetDirection
   $EB89,$03 Set *#R$F235 to move left.
   $EB8C,$01 Return.
 
@@ -7714,7 +7808,8 @@ N $EBAD #HTML(#AUDIO0(unlocked-door-beep.wav)(#INCLUDE(UnlockedDoorBeep)))
   $EBAD,$03 Call #SKOOLKID$03B5(BEEPER).
   $EBB0,$02 Restore the door entry from the stack.
   $EBB2,$01 Restore the door co-ordinates from the stack.
-  $EBB3,$04 Stash *#SKOOLKID$5C36(CHARS) on the stack.
+  $EBB3,$03 #REGhl=*#SKOOLKID$5C36(CHARS).
+  $EBB6,$01 Stash the current character set pointer on the stack.
 N $EBB7 Blank the locked-door graphic with empty mask tiles.
   $EBB7,$06 Write #R$A06C(#N$9F6C) to *#SKOOLKID$5C36(CHARS).
   $EBBD,$04 Set the blank width/ height to #N$01/ #N$04.
@@ -7722,8 +7817,9 @@ N $EBB7 Blank the locked-door graphic with empty mask tiles.
   $EBC3,$03 Erase the door from the room buffer.
   $EBC6,$02 #REGa=#N$20 (space).
   $EBC8,$03 Print the blank door space.
-  $EBCB,$04 Restore the previous value of *#SKOOLKID$5C36(CHARS) from the
+  $EBCB,$01 Restore the previous character set pointer from the
 . stack.
+  $EBCC,$03 Write it back to *#SKOOLKID$5C36(CHARS).
   $EBCF,$04 Restore #REGde, #REGbc and the player slot from the stack.
   $EBD3,$04 Clear the key the player was holding.
   $EBD7,$01 Return.
@@ -7750,6 +7846,7 @@ N $EC03 Only test for a floor on the five walkable row bands.
   $EC16,$04 Jump to #R$EC3D if *#R$F232 is not #N$06.
 N $EC1A AND the walk masks with the three screen bytes under the
 . player's feet.
+@ $EC1A label=Handler_Player_TestWalkMasks
   $EC1A,$03 #REGc=*#R$F231.
   $EC1D,$03 #REGb=*#R$F232.
   $EC20,$03 Move up three rows to the feet.
@@ -7767,14 +7864,17 @@ N $EC1A AND the walk masks with the three screen bytes under the
   $EC3A,$01 AND it with the right foot pixels.
   $EC3B,$02 Jump to #R$EC49 if those pixels are solid.
 N $EC3D Nothing solid underfoot, so start counting a fall.
+@ $EC3D label=Handler_Player_StartFall
   $EC3D,$03 Decrease *#R$F236 by one.
   $EC40,$07 Increment *#R$F33A while there is no floor.
   $EC47,$02 Jump to #R$EC59.
 N $EC49 Floor (or lift/ ladder) is present.
+@ $EC49 label=Handler_Player_OnFloor
   $EC49,$03 Fetch *#R$F33F to see if the player has already fallen.
   $EC4C,$03 Copy it to *#R$FFFC.
   $EC4F,$05 Jump to #R$E3A4 if the player has already fallen.
   $EC54,$05 Reset *#R$F33A; the player is on solid ground.
+@ $EC59 label=Handler_Player_ApplyDeltas
   $EC59,$03 Apply the player's movement deltas.
   $EC5C,$06 Jump to #R$ED10 if the player walked off the right.
   $EC62,$05 Jump to #R$ED10 if the player walked off the left.
@@ -7783,10 +7883,12 @@ N $EC49 Floor (or lift/ ladder) is present.
   $EC72,$06 Jump to #R$EC84 if *#R$F231 changed.
   $EC78,$06 Jump to #R$EC84 if *#R$F232 changed.
   $EC7E,$06 Jump to #R$ECA5 if *#R$F234 did not change.
+@ $EC84 label=Handler_Player_MarkReprint
   $EC84,$05 Set *#R$F32F so this walk step will reprint.
   $EC89,$02 Stash the new position and offsets on the stack.
   $EC8B,$07 Jump to #R$EC94 if the player is not facing right.
   $EC92,$02 Adjust the test column when facing right.
+@ $EC94 label=Handler_Player_SeekDoorLeft
   $EC94,$03 Look for a key or locked door at this position.
   $EC97,$02 Restore the new position and offsets from the stack.
   $EC99,$04 Jump to #R$ECA5 if there is no door here.
@@ -7794,6 +7896,7 @@ N $EC9D See #POKE(walkthroughDoors,Walkthrough All Doors).
   $EC9D,$05 Jump to #R$ED10 if the player is not holding this door's
 . key.
   $ECA2,$03 Unlock the door.
+@ $ECA5 label=Handler_Player_StorePosition
   $ECA5,$03 Write the new horizontal co-ordinate to *#R$F231.
   $ECA8,$03 Write the new vertical co-ordinate to *#R$F232.
   $ECAB,$03 Write the new horizontal offset to *#R$F233.
@@ -7823,8 +7926,10 @@ N $ECC4 Reprint the player and refresh the walk masks.
   $ED01,$03 #REGb=the player's vertical co-ordinate.
   $ED04,$07 Jump to #R$ED0D if the player is not facing right.
   $ED0B,$02 Adjust the test column when facing right.
+@ $ED0D label=Handler_Player_HandleDoor
   $ED0D,$03 Handle any key or locked door at the player's feet.
 N $ED10 Clear this frame's movement.
+@ $ED10 label=Handler_Player_ClearMovement
   $ED10,$04 Clear horizontal movement.
   $ED14,$04 Clear vertical movement.
   $ED18,$01 Return.
@@ -7942,9 +8047,11 @@ N $EDE1 Reset the climbing-down player sprite to the first frame.
   $EDE8,$04 Centre *#R$F233 on the ladder.
   $EDEC,$01 Return.
 N $EDED Already climbing down; stop at the bottom bound.
+@ $EDED label=Handler_LaddersDescending_AlreadyOnLadder
   $EDED,$08 Jump to #R$EDD5 if *#R$F232 has not reached *#R$F244.
   $EDF5,$01 Return.
 N $EDF6 Already climbing up; stop at the top bound.
+@ $EDF6 label=Handler_LaddersAscending_AlreadyOnLadder
   $EDF6,$0A Jump to #R$EE42 if *#R$F232 has not reached *#R$F243.
   $EE00,$07 Jump to #R$EE42 if *#R$F234 is not #N$03.
   $EE07,$01 Return.
@@ -8046,8 +8153,10 @@ N $EEA6 Fetch the current position and apply horizontal movement.
   $EEB6,$04 Jump to #R$EEC0 if the offset overflowed (moving right).
   $EEBA,$04 Jump to #R$EEC3 if the offset is still in-range.
   $EEBE,$02 Step the horizontal co-ordinate two left, then...
+@ $EEC0 label=ApplyMovementDeltas_StepColumnRight
   $EEC0,$01 ...one right, so a crossed boundary updates the column.
   $EEC1,$02,b$01 Keep the horizontal offset in the range #N$00-#N$03.
+@ $EEC3 label=ApplyMovementDeltas_StoreHorizontalOffset
   $EEC3,$01 #REGe=the updated horizontal offset.
 N $EEC4 Apply vertical movement the same way.
   $EEC4,$03 #REGa=vertical movement.
@@ -8055,146 +8164,152 @@ N $EEC4 Apply vertical movement the same way.
   $EEC8,$04 Jump to #R$EED2 if the offset overflowed (moving down).
   $EECC,$04 Jump to #R$EED5 if the offset is still in-range.
   $EED0,$02 Step the vertical co-ordinate two up, then...
+@ $EED2 label=ApplyMovementDeltas_StepRowDown
   $EED2,$01 ...one down, so a crossed boundary updates the row.
   $EED3,$02,b$01 Keep the vertical offset in the range #N$00-#N$03.
+@ $EED5 label=ApplyMovementDeltas_StoreVerticalOffset
   $EED5,$01 #REGd=the updated vertical offset.
   $EED6,$01 Return.
 
 c $EED7 Print Shifted Sprite
 @ $EED7 label=PrintShiftedSprite
-D $EED7 Pixel-shifts a sprite into a working buffer and prints it. Clone of
-. #R$D647.
+D $EED7 Copies the blank tiles from #R$A06C into #R$A0EC, bit-rotates
+. the sprite into that buffer by its sub-cell offsets, then prints
+. the result. Clone of #R$D647.
 R $EED7 IX Sprite data
-  $EED7,$03 #REGde=#R$A0EC (working shift buffer).
-  $EEDA,$03 #REGhl=#R$A06C (blank source tiles).
-  $EEDD,$03 #REGbc=#N($0080,$04,$04).
-  $EEE0,$02 Copy the blank tiles into the working shift buffer.
+N $EED7 Clear the working shift buffer to blank tiles.
+  $EED7,$0B Copy #N$80 blank tiles from #R$A06C to #R$A0EC.
+N $EEE2 Set the print colour and keep the current character set.
   $EEE2,$07 Set INK from the sprite attribute.
   $EEE9,$03 #REGhl=*#SKOOLKID$5C36(CHARS).
-  $EEEC,$01 Stash #REGhl on the stack.
-  $EEED,$02 Stash #REGiy on the stack.
-  $EEEF,$02 Stash the sprite slot on the stack.
-  $EEF1,$03 #REGe=the sprite frame ID.
-  $EEF4,$02 #REGd=#N$00.
-  $EEF6,$02 Shift #REGe left (with carry).
-  $EEF8,$02 Rotate #REGd left.
-  $EEFA,$02 Shift #REGe left (with carry).
-  $EEFC,$02 Rotate #REGd left.
-  $EEFE,$02 Shift #REGe left (with carry).
-  $EF00,$02 Rotate #REGd left.
+  $EEEC,$05 Stash the character set, #REGiy and the sprite slot on
+. the stack.
+N $EEF1 Point #REGhl at this frame's source UDGs.
+  $EEF1,$11 #REGde=the sprite frame ID*#N$08.
   $EF02,$01 Add that offset to the current character set.
-  $EF03,$03 #REGb=the horizontal offset.
-  $EF06,$01 Increment #REGb by one.
-  $EF07,$02 #REGc=#N$00.
-  $EF09,$04 Write the pixel-shift count to *#R$F332.
+N $EF03 Count how many bit-pairs to rotate (horizontal offset+#N$01).
+  $EF03,$0A Write the pixel-shift count to *#R$F332.
+N $EF0D Fetch the sprite size.
   $EF0D,$03 #REGe=the sprite width.
   $EF10,$03 #REGd=the sprite height.
-  $EF13,$01 #REGa=#REGd.
-  $EF14,$01 Increment #REGa by one.
-  $EF15,$06 Shift #REGa left three positions (with carry).
-  $EF1B,$01 #REGc=#REGa.
-  $EF1C,$02 #REGb=#N$00.
-  $EF1E,$04 #REGiy=#R$A0F4.
-  $EF22,$02 #REGiy+=#REGbc.
-  $EF24,$01 #REGc=#REGe.
-  $EF25,$02 Shift #REGc left (with carry).
-  $EF27,$02 Shift #REGc left (with carry).
-  $EF29,$02 Shift #REGc left (with carry).
-  $EF2B,$02 #REGb=#N$00.
-  $EF2D,$04 Write #REGbc to *#R$F33C.
+N $EF13 Point #REGiy one character column beyond the sprite so the
+. bits rotated out of the current column land in the next one.
+  $EF13,$11 Point #REGiy at the overflow column in the shift buffer.
+N $EF24 Byte width of one source pixel-row, for stepping #REGhl.
+  $EF24,$0D Write the source row stride to *#R$F33C.
   $EF31,$04 #REGix=#R$A0F4.
-  $EF35,$03 Stash #REGhl, #REGde and #REGhl on the stack.
-  $EF38,$02 #REGb=#N$08.
-  $EF3A,$01 Stash #REGbc on the stack.
-  $EF3B,$01 #REGa=*#REGhl.
-  $EF3C,$04 #REGbc=*#R$F332.
-  $EF40,$02 Shift #REGa left (with carry).
-  $EF42,$02 Rotate #REGc left.
-  $EF44,$02 Shift #REGa left (with carry).
-  $EF46,$02 Rotate #REGc left.
-  $EF48,$02 Decrease counter by one and loop back to #R$EF40 until counter is zero.
-  $EF4A,$03 Write #REGa to *#REGiy+#N$00.
-  $EF4D,$01 #REGa=#REGc.
-  $EF4E,$03 Set the bits of #REGa with *#REGix+#N$00.
-  $EF51,$03 Write #REGa to *#REGix+#N$00.
-  $EF54,$01 Increment #REGhl by one.
-  $EF55,$02 Increment #REGix by one.
-  $EF57,$02 Increment #REGiy by one.
-  $EF59,$01 Restore #REGbc from the stack.
-  $EF5A,$02 Decrease counter by one and loop back to #R$EF3A until counter is zero.
-  $EF5C,$01 Restore #REGhl from the stack.
-  $EF5D,$05 #REGhl+=*#R$F33C.
-  $EF62,$01 Decrease #REGd by one.
-  $EF63,$02 Jump to #R$EF37 until #REGd is zero.
-  $EF65,$01 Restore #REGde from the stack.
-  $EF66,$03 #REGbc=#N($0008,$04,$04).
-  $EF69,$02 #REGix+=#REGbc.
-  $EF6B,$02 #REGiy+=#REGbc.
-  $EF6D,$01 Restore #REGhl from the stack.
-  $EF6E,$01 #REGhl+=#REGbc.
-  $EF6F,$01 Decrease #REGe by one.
-  $EF70,$02 Jump to #R$EF35 until #REGe is zero.
+N $EF35 For each source column, rotate #N$08 pixel rows into the
+. current and next buffer columns.
+@ $EF35 label=PrintShiftedSprite_ColumnLoop
+  $EF35,$02 Stash the source-column pointer and the remaining size
+. on the stack.
+@ $EF37 label=PrintShiftedSprite_RowLoop
+  $EF37,$01 Stash the source pointer on the stack.
+  $EF38,$02 #REGb=#N$08 (pixel rows).
+@ $EF3A label=PrintShiftedSprite_CopyLoop
+  $EF3A,$01 Stash the pixel-row counter on the stack.
+  $EF3B,$05 Fetch the source byte and the pixel-shift count.
+N $EF40 Rotate two pixels per pass into the overflow byte.
+@ $EF40 label=PrintShiftedSprite_ShiftLoop
+  $EF40,$08 Shift two pixels from the source byte into the overflow
+. byte.
+  $EF48,$02 Decrease the shift count and loop back to #R$EF40 until
+. the rotation is complete.
+  $EF4A,$03 Write the overflow pixels to the next column.
+  $EF4D,$07 Merge the shifted pixels into the current column.
+  $EF54,$05 Advance the source and both column pointers.
+  $EF59,$01 Restore the pixel-row counter from the stack.
+  $EF5A,$02 Decrease the pixel-row counter and loop back to #R$EF3A
+. until all #N$08 rows are copied.
+  $EF5C,$01 Restore the source pointer from the stack.
+  $EF5D,$08 Advance it by one sprite row and loop back to #R$EF37
+. until every character row is done.
+  $EF65,$01 Restore the remaining size from the stack.
+  $EF66,$07 Step both buffer pointers on to the next character
+. column.
+  $EF6D,$01 Restore the source-column pointer from the stack.
+  $EF6E,$04 Step it on and loop back to #R$EF35 until every column
+. is done.
+N $EF72 Character #N$20 is #N$0100 bytes after #R$9FEC, which lands on
+. #R$A0EC. Add twice the vertical offset plus #N$02 so printing
+. starts on the correct scanline.
   $EF72,$03 #REGhl=#R$9FEC.
-  $EF75,$02 Restore #REGix from the stack.
-  $EF77,$03 #REGa=the vertical offset.
-  $EF7A,$01 Increment #REGa by one.
-  $EF7B,$02 Shift #REGa left (with carry).
-  $EF7D,$01 #REGe=#REGa.
-  $EF7E,$02 #REGd=#N$00.
-  $EF80,$01 #REGhl+=#REGde.
-  $EF81,$03 Write #REGhl to *#SKOOLKID$5C36(CHARS).
-  $EF84,$03 #REGd=the sprite height.
-  $EF87,$03 #REGe=the sprite width.
-  $EF8A,$07 Jump to #R$EF92 if the horizontal offset is #N$03.
-  $EF91,$01 Increment #REGe by one.
-  $EF92,$01 Increment #REGd by one.
-  $EF93,$01 #REGa=#REGd.
-  $EF94,$03 Write #REGa to *#R$F33E.
-  $EF97,$07 Jump to #R$EF9F if #N$03 is not equal to *#REGix+#N$03.
-  $EF9E,$01 Decrease #REGd by one.
-  $EF9F,$03 #REGb=*#REGix+#N$01.
-  $EFA2,$03 #REGc=*#REGix+#N$00.
-  $EFA5,$01 #REGa=#REGd.
-  $EFA6,$02 #REGa=#N$20.
+  $EF75,$02 Restore the sprite slot from the stack.
+  $EF77,$0D Point the character set at the working buffer, offset by
+. the vertical sub-cell position.
+N $EF84 Print one extra column or row unless the sprite is already on
+. the last sub-cell (#N$03).
+  $EF84,$06 #REGde=the sprite height and width.
+  $EF8A,$07 Jump to #R$EF92 if the horizontal offset is already
+. #N$03.
+  $EF91,$01 Add one extra printed column.
+@ $EF92 label=PrintShiftedSprite_AdjustRow
+  $EF92,$01 Add one extra printed row.
+  $EF93,$04 Store the tile-to-tile character step in *#R$F33E.
+  $EF97,$07 Jump to #R$EF9F if the vertical offset is not #N$03.
+  $EF9E,$01 Keep the original printed height (no extra row).
+@ $EF9F label=PrintShiftedSprite_LoadHeight
+  $EF9F,$06 #REGbc=the sprite row and column.
+  $EFA5,$01 This load is unused; the next instruction overwrites
+. #REGa.
+  $EFA6,$02 #REGa=#N$20 (first shifted-buffer character).
   $EFA8,$02 Restore #REGiy from the stack.
-  $EFAA,$02 #REGa=#N$20.
-  $EFAC,$03 Stash #REGaf, #REGde and #REGbc on the stack.
-  $EFAF,$01 #REGd=#REGa.
-  $EFB0,$05 Jump to #R$EFE9 if #REGc is higher than #N$22.
-  $EFB5,$01 Stash #REGde on the stack.
+  $EFAA,$02 #REGa=#N$20 (first shifted-buffer character).
+N $EFAC Print the shifted buffer row by row.
+@ $EFAC label=PrintShiftedSprite_PrintRow
+  $EFAC,$03 Stash the character code, remaining size and print
+. position on the stack.
+  $EFAF,$01 #REGd=the starting character code.
+  $EFB0,$05 Jump to #R$EFE9 if the print column is off the left of
+. the screen.
+@ $EFB5 label=PrintShiftedSprite_PrintTile
+  $EFB5,$01 Stash the character code and remaining width on the
+. stack.
+N $EFB6 Set the co-ordinates of where we're going to PRINT AT.
   $EFB6,$03 Call #SKOOLKID$0DD9(CL_SET).
-  $EFB9,$02 Restore #REGde and #REGbc from the stack.
-  $EFBB,$01 Stash #REGbc on the stack.
-  $EFBC,$01 #REGa=#REGd.
-  $EFBD,$03 Call #R$E6DC.
-  $EFC0,$06 Call #R$EFDC if #REGc is equal to #N$02.
-  $EFC6,$01 Decrease #REGc by one.
-  $EFC7,$05 #REGd+=*#R$F33E.
-  $EFCC,$01 Decrease #REGe by one.
-  $EFCD,$02 Jump to #R$EFBD until #REGe is zero.
-  $EFCF,$03 Restore #REGbc, #REGde and #REGaf from the stack.
-  $EFD2,$01 Decrease #REGb by one.
-  $EFD3,$01 Increment #REGa by one.
-  $EFD4,$01 Decrease #REGd by one.
-  $EFD5,$02 Jump to #R$EFAC until #REGd is zero.
-  $EFD7,$01 Restore #REGhl from the stack.
-  $EFD8,$03 Write #REGhl to *#SKOOLKID$5C36(CHARS).
+  $EFB9,$02 Restore the character code, remaining width and print
+. position from the stack.
+  $EFBB,$01 Stash the print position on the stack.
+  $EFBC,$01 #REGa=the character code.
+@ $EFBD label=PrintShiftedSprite_PrintTileLoop
+  $EFBD,$03 Print this colour character using #R$E6DC.
+  $EFC0,$06 Call #R$EFDC if the print column is the right-edge
+. column (#N$02).
+  $EFC6,$01 Move one column right.
+  $EFC7,$05 Advance the character code by one printed column.
+  $EFCC,$03 Decrease the remaining width and loop back to #R$EFBD
+. until this row is done.
+  $EFCF,$03 Restore the print position, remaining size and character
+. code from the stack.
+  $EFD2,$01 Move one row down.
+  $EFD3,$01 Advance the starting character code.
+  $EFD4,$03 Decrease the remaining printed height and loop back to
+. #R$EFAC until every row is printed.
+N $EFD7 Restore the original character set and return.
+@ $EFD7 label=PrintShiftedSprite_RestoreSource
+  $EFD7,$01 Restore the original character set pointer from the
+. stack.
+  $EFD8,$03 Write it back to *#SKOOLKID$5C36(CHARS).
   $EFDB,$01 Return.
-  $EFDC,$01 Decrease #REGe by one.
-  $EFDD,$01 Stash #REGaf on the stack.
-  $EFDE,$01 Increment #REGe by one.
-  $EFDF,$01 Restore #REGaf from the stack.
-  $EFE0,$01 Return if #REGe is zero.
-  $EFE1,$01 Decrease #REGe by one.
-  $EFE2,$05 #REGd+=*#R$F33E.
-  $EFE7,$02 Jump to #R$EFDC.
-  $EFE9,$05 #REGd+=*#R$F33E.
-  $EFEE,$01 Decrease #REGe by one.
-  $EFEF,$03 Jump to #R$EFFB if #REGe is zero.
-  $EFF2,$01 Decrease #REGc by one.
-  $EFF3,$05 Jump to #R$EFE9 if #REGc is higher than #N$22.
+N $EFDC The print column has reached the right-hand screen edge; skip
+. the rest of this row.
+@ $EFDC label=PrintShiftedSprite_SkipColumn
+  $EFDC,$05 Return if this was the last tile in the row.
+  $EFE1,$08 Skip one remaining tile and loop back to #R$EFDC.
+N $EFE9 The print column is off the left of the screen; skip tiles
+. until it is back on-screen.
+@ $EFE9 label=PrintShiftedSprite_NextRow
+  $EFE9,$06 Advance the character code and consume one tile.
+  $EFEF,$03 Jump to #R$EFFB if no tiles remain.
+  $EFF2,$01 Move one column right.
+  $EFF3,$05 Jump to #R$EFE9 if the print column is still off the
+. left.
   $EFF8,$03 Jump to #R$EFB5.
-  $EFFB,$03 Restore #REGbc, #REGbc and #REGbc from the stack.
+N $EFFB Discard the stacked print state and restore the character
+. set.
+@ $EFFB label=PrintShiftedSprite_RestoreRegisters
+  $EFFB,$03 Discard the stacked character code, size and print
+. position.
   $EFFE,$03 Jump to #R$EFD7.
 
 c $F001 Handler: Pirates
@@ -8225,6 +8340,7 @@ N $F026 Wrap the walk cycle at each facing's last frame.
   $F044,$02 Stash the new position and offsets on the stack.
   $F046,$07 Jump to #R$F04F if the pirate is not moving right.
   $F04D,$02 Adjust the test column when moving right.
+@ $F04F label=Handler_Pirates_SeekDoorLeft
   $F04F,$03 Look for a key or locked door in this column.
   $F052,$02 Restore the new position and offsets from the stack.
   $F054,$05 Jump to #R$F0F9 if a key or locked door blocks this
@@ -8233,6 +8349,7 @@ N $F026 Wrap the walk cycle at each facing's last frame.
   $F05B,$03 Move three rows up to the pirate's feet.
   $F05E,$07 Jump to #R$F067 if the pirate is not moving right.
   $F065,$02 Adjust the test column when moving right.
+@ $F067 label=Handler_Pirates_ConvertFootLeft
   $F067,$03 Convert that foot position into a room-buffer offset.
   $F06A,$03 #REGhl=#R$A1C4.
   $F06D,$04 Add the offset from *#R$F330.
@@ -8244,6 +8361,7 @@ N $F026 Wrap the walk cycle at each facing's last frame.
   $F080,$03 Write the new horizontal offset back to the pirate.
   $F083,$03 Write the new vertical offset back to the pirate.
   $F086,$03 Erase the pirate's previous sprite.
+@ $F089 label=Handler_Pirates_Print
   $F089,$03 Print the pirate.
   $F08C,$06 Copy the horizontal co-ordinate to the previous-horizontal
 . slot.
@@ -8321,6 +8439,7 @@ D $F107 Picks up the key at #REGbc, blanks it, and reprints any
   $F127,$05 Move #REGix on to the next six-byte key entry.
   $F12C,$02 Jump to #R$F10D.
 N $F12E Collect this key and blank its graphic.
+@ $F12E label=Handler_KeysAndLockedDoors_CollectKey
   $F12E,$05 Queue the collected-key sound at #R$FFFE.
   $F133,$04 Mark this key as taken.
   $F137,$03 #REGc=the key's horizontal co-ordinate.
@@ -8328,12 +8447,14 @@ N $F12E Collect this key and blank its graphic.
   $F13D,$04 Set the blank sprite width/ height (#N$01/ #N$02).
   $F141,$02 #REGa=#N$00.
   $F143,$03 Blank the key in the game sprite buffer.
-  $F146,$04 Stash *#SKOOLKID$5C36(CHARS) on the stack.
+  $F146,$03 #REGhl=*#SKOOLKID$5C36(CHARS).
+  $F149,$01 Stash the current character set pointer on the stack.
   $F14A,$06 Write #R$A06C(#N$9F6C) to *#SKOOLKID$5C36(CHARS).
   $F150,$02 #REGa=a blank character.
   $F152,$03 Print the blank over the key.
-  $F155,$04 Restore the original value of *#SKOOLKID$5C36(CHARS) from
-. the stack.
+  $F155,$01 Restore the original character set pointer from the
+. stack.
+  $F156,$03 Write it back to *#SKOOLKID$5C36(CHARS).
   $F159,$03 #REGa=this key's ID.
   $F15C,$02 Restore the player slot from the stack.
   $F15E,$01 Stash the new key ID on the stack.
@@ -8341,7 +8462,8 @@ N $F12E Collect this key and blank its graphic.
 N $F166 Drop the previously held key back into the room.
   $F166,$02 Stash the player slot on the stack.
   $F168,$03 Find the table entry for the held key.
-  $F16B,$04 Stash *#SKOOLKID$5C36(CHARS) on the stack.
+  $F16B,$03 #REGhl=*#SKOOLKID$5C36(CHARS).
+  $F16E,$01 Stash the current character set pointer on the stack.
   $F16F,$06 Write #R$8478(#N$8378) to *#SKOOLKID$5C36(CHARS).
   $F175,$07 Set INK: *#R$5BCC.
   $F17C,$04 Mark that key as back in the room.
@@ -8361,9 +8483,11 @@ N $F166 Drop the previously held key back into the room.
   $F19E,$02 #REGa=#R$85D0 (#N$4B).
   $F1A0,$03 Call #R$E804.
   $F1A3,$01 Print the key stem using RST #SKOOLKID$0010(PRINT_A_1).
-  $F1A4,$04 Restore the original value of *#SKOOLKID$5C36(CHARS) from
-. the stack.
+  $F1A4,$01 Restore the original character set pointer from the
+. stack.
+  $F1A5,$03 Write it back to *#SKOOLKID$5C36(CHARS).
   $F1A8,$02 Restore the player slot from the stack.
+@ $F1AA label=Handler_KeysAndLockedDoors_RestoreKey
   $F1AA,$01 Restore the new key ID from the stack.
   $F1AB,$03 Write it to *#R$F241.
   $F1AE,$01 Return.
@@ -8377,6 +8501,7 @@ R $F1AF O:A Key ID, or #N$FF if the slot is empty
   $F1AF,$02 Stash #REGix on the stack.
   $F1B1,$04 Point #REGix at *#R$5BDA.
   $F1B5,$03 #REGde=#N($0006,$04,$04) (key entry length).
+@ $F1B8 label=FindKeyAtPosition_ScanLoop
   $F1B8,$08 Jump to #R$F104 if this key entry is the terminator
 . (#N$FF).
   $F1C0,$06 Jump to #R$F1E1 if this is not the tested column.
@@ -8390,6 +8515,7 @@ R $F1AF O:A Key ID, or #N$FF if the slot is empty
   $F1DB,$03 #REGhl=#REGix (using the stack).
   $F1DE,$02 Restore #REGix from the stack.
   $F1E0,$01 Return.
+@ $F1E1 label=FindKeyAtPosition_NextKey
   $F1E1,$02 Move #REGix on to the next key entry.
   $F1E3,$02 Jump to #R$F1B8.
 
@@ -8401,6 +8527,7 @@ R $F1E5 O:IX Matching key table entry
   $F1E5,$03 #REGde=#N($0006,$04,$04) (key entry length).
   $F1E8,$01 #REGc=the key ID to match.
   $F1E9,$04 Point #REGix at *#R$5BDA.
+@ $F1ED label=FindMatchingKey_ScanLoop
   $F1ED,$06 Return if this key entry is the terminator (#N$FF).
   $F1F3,$05 Return if this entry's key ID matches.
   $F1F8,$02 Move #REGix on to the next key entry.
@@ -8450,9 +8577,13 @@ N $F22F Keeping looping around, this only finishes when a terminator is received
 g $F231 Table: Player Attributes
 @ $F231 label=TablePlayerAttributes
 B $F231,$01 Horizontal co-ordinate (#N$21-#N$04).
+@ $F232 label=PlayerVerticalCoordinate
 B $F232,$01 Vertical co-ordinate (#N$15-#N$06).
+@ $F233 label=PlayerHorizontalPosition
 B $F233,$01 Horizontal position in character block (#N$00-#N$03).
+@ $F234 label=PlayerVerticalPosition
 B $F234,$01 Vertical position in character block (#N$00-#N$03).
+@ $F235 label=PlayerHorizontalMovement
 B $F235,$01 Horizontal movement indicator:
 . #TABLE(default,centre,centre)
 . { =h Byte | =h Meaning }
@@ -8460,6 +8591,7 @@ B $F235,$01 Horizontal movement indicator:
 . { #N$01 | Moving Left }
 . { #N$FF | Moving Right }
 . TABLE#
+@ $F236 label=PlayerVerticalMovement
 B $F236,$01 Vertical movement indicator:
 . #TABLE(default,centre,centre)
 . { =h Byte | =h Meaning }
@@ -8495,6 +8627,7 @@ B $F23B,$01 Working byte (initialised with the player table)
 B $F23C,$01 Previous horizontal offset
 B $F23D,$01 Working byte (initialised with the player table)
 B $F23E,$01 Previous horizontal co-ordinate
+@ $F23F label=PlayerPreviousVerticalCoordinate
 B $F23F,$01 Previous vertical co-ordinate
 B $F240,$01 Previous vertical offset
 @ $F241 label=PlayerKeyHeld
@@ -8630,7 +8763,9 @@ D $F32C Three screen-byte masks copied from #R$A10B / #R$A12B / #R$A14B
 . while the player is walking. #R$EBD8 ANDs these with the pixels under the
 . player's feet.
 B $F32C,$01 Left mask
+@ $F32D label=PlayerCollisionMask_Middle
 B $F32D,$01 Middle mask
+@ $F32E label=PlayerCollisionMask_Right
 B $F32E,$01 Right mask
 
 g $F32F Player Walk Ready
@@ -8950,6 +9085,7 @@ c $F7A4 Sound Handler: Touched Animal
 @ $F7A4 label=SoundHandler_TouchedAnimal
   $F7A4,$02 Stash #REGbc and #REGde on the stack.
   $F7A6,$02 #REGb=#N$0A (repeat the beep ten times).
+@ $F7A8 label=SoundHandler_TouchedAnimal_RepeatLoop
   $F7A8,$01 Stash the repeat count on the stack.
   $F7A9,$03 #REGbc=#N($0064,$04,$04) (delay).
   $F7AC,$03 #REGde=#N($0032,$04,$04) (duration).
@@ -9099,8 +9235,8 @@ R $F8AF O:A A random byte value taken from the ZX Spectrum ROM
 c $F8C0 Delay Loop
 @ $F8C0 label=Delay_Loop
 R $F8C0 BC Length of loop
-  $F8C0,$01 Decrease #REGbc by one.
-  $F8C1,$04 Jump to #R$F8C0 until #REGbc is zero.
+  $F8C0,$05 Decrease #REGbc and loop back to #R$F8C0 until it is
+. zero.
   $F8C5,$01 Return.
 
 u $F8C6
@@ -9150,11 +9286,10 @@ b $FF01
 u $FFDC
 C $FFDC,$03 #REGbc=#N$02FF.
 C $FFDF,$03 #REGhl=#N$5800 (attribute buffer location).
-C $FFE2,$02 Write #COLOUR$38 (#N$38) to *#REGhl.
-C $FFE4,$01 Increment #REGhl by one.
-C $FFE5,$01 Decrease #REGbc by one.
-C $FFE6,$03 Return if #REGbc is zero.
-C $FFE9,$02 Jump to #R$FFE2.
+@ $FFE2 label=Unused_FillAttributeBuffer_Loop
+C $FFE2,$04 Write #COLOUR$38 (#N$38) to the next attribute cell.
+C $FFE6,$05 Return if the fill is complete, otherwise loop back to
+. #R$FFE2.
 
 b $FFEB
 
