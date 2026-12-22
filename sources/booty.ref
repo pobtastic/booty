@@ -5,7 +5,7 @@
 ;
 ; To build the HTML disassembly, run these commands:
 ;   tap2sna.py @booty.t2s
-;   sna2skool.py -H -c sources/booty.ctl Booty.z80 > sources/booty.skool
+;   sna2skool.py -H --ini ListRefs=2 -c sources/booty.ctl Booty.z80 > sources/booty.skool
 ;   skool2html.py -H sources/booty.skool -T dark -T wide -toOa
 
 [Config]
@@ -15,8 +15,9 @@ GameDir=booty
 
 [Game]
 Game=Booty
-Logo=#SCR$02,$09,$02,$0C,$06,$4000,$5800(/images/logo)
-Copyright=&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.
+Logo=#LOGO0,0(logo)
+Release=The complete Booty RAM disassembly 20261022
+Copyright=&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.
 Repository=https://github.com/pobtastic/booty/
 Canonical=https://skoolkit.arcadegeek.co.uk/booty/
 GameIndexUrl=https://skoolkit.arcadegeek.co.uk/booty/
@@ -82,6 +83,15 @@ The Cutting Room Floor</a>. They're not different, just much less of them, and i
 memory location(s).
 
 [Expand]
+; Header logo. publish.ref calls #LOGO1,1(logo-hex) and #LOGO0,1(logo-dec).
+#DEF(#LOGO(dark,trans)(fname)
+  #SCR$02,$09,$02,$0C,$06,$4000,$5800({ImagePath}/$fname)
+)
+
+; An image which has already been created elsewhere. In the release archives,
+; the hexadecimal pages are one directory further away from the images.
+#DEF(#IMG()(path,alt) #HTML(<img alt="$alt" src="../#IF({vars[pub]}>2)(../)images/$path.png"/>))
+
 #DEF(#COLOUR(id)
   #LET(ink=$id&$07)#IF({ink}>=$00)(INK:
     #MAP({ink})(
