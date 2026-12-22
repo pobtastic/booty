@@ -24,7 +24,7 @@ else:
 sys.stderr.write("Found SkoolKit in {}\n".format(skool2html.PACKAGE_DIR))
 
 def run_skool2asm():
-    skool2asm.main(sys.argv[1:] + [BOOTY_SKOOL])
+    skool2asm.main(['-H'] + sys.argv[1:] + [BOOTY_SKOOL])
 
 def run_skool2html():
     options = "-c Config/InitModule={}:publish -d {}/build/html".format(SKOOLKIT_TOOLS, BOOTY_HOME)
