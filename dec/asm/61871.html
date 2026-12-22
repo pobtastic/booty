@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -102,7 +102,7 @@ Next: <a href="61925.html">61925</a>
 Used by the routines at <a href="60376.html">Handler_Player</a> and <a href="61441.html">Handler_Pirates</a>.
 </div>
 <div class="paragraph">
-Walks <a href="23514.html">ReferenceKeysAndLockedDoors</a> looking for a key or locked door at <span class="register">BC</span>.
+Walks <a href="23514.html">Reference_KeysAndLockedDoors</a> looking for a key or locked door at <span class="register">BC</span>.
 </div>
 </div>
 <table class="input">
@@ -130,7 +130,7 @@ Walks <a href="23514.html">ReferenceKeysAndLockedDoors</a> looking for a key or 
 </td>
 </tr>
 <tr>
-<td class="asm-label">FindKeyAtPosition</td>
+<td class="asm-label">Find_KeyAtPosition</td>
 <td class="address-2"><span id="61871"></span>61871</td>
 <td class="instruction">PUSH IX</td>
 <td class="comment-1" rowspan="1">Stash <span class="register">IX</span> on the stack.</td>
@@ -139,7 +139,7 @@ Walks <a href="23514.html">ReferenceKeysAndLockedDoors</a> looking for a key or 
 <td class="asm-label"></td>
 <td class="address-1"><span id="61873"></span>61873</td>
 <td class="instruction">LD IX,(23514)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at *<a href="23514.html">ReferenceKeysAndLockedDoors</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at *<a href="23514.html">Reference_KeysAndLockedDoors</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -148,7 +148,17 @@ Walks <a href="23514.html">ReferenceKeysAndLockedDoors</a> looking for a key or 
 <td class="comment-1" rowspan="1"><span class="register">DE</span>=0006 (key entry length).</td>
 </tr>
 <tr>
-<td class="asm-label">FindKeyAtPosition_ScanLoop</td>
+<td class="routine-comment" colspan="5">
+<span id="61880"></span>
+<div class="comments">
+<div class="paragraph">
+For each locked door in the room.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_KeyAtPosition_ScanLoop</td>
 <td class="address-2"><span id="61880"></span>61880</td>
 <td class="instruction">LD A,255</td>
 <td class="comment-1" rowspan="3">Jump to <a href="61700.html">Handler_Housekeeping</a> if this key entry is the terminator (255).</td>
@@ -167,7 +177,7 @@ Walks <a href="23514.html">ReferenceKeysAndLockedDoors</a> looking for a key or 
 <td class="asm-label"></td>
 <td class="address-1"><span id="61888"></span>61888</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="3">Jump to <a href="61871.html#61921">FindKeyAtPosition_NextKey</a> if this is not the tested column.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="61871.html#61921">Find_KeyAtPosition_NextKey</a> if this is not the tested column.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -177,7 +187,7 @@ Walks <a href="23514.html">ReferenceKeysAndLockedDoors</a> looking for a key or 
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="61892"></span>61892</td>
-<td class="instruction">JR NZ,<a href="61871.html#61921">FindKeyAtPosition_NextKey</a></td>
+<td class="instruction">JR NZ,<a href="61871.html#61921">Find_KeyAtPosition_NextKey</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -189,7 +199,7 @@ Walks <a href="23514.html">ReferenceKeysAndLockedDoors</a> looking for a key or 
 <td class="asm-label"></td>
 <td class="address-1"><span id="61897"></span>61897</td>
 <td class="instruction">DEC A</td>
-<td class="comment-1" rowspan="2">Move two rows up to the door's foot.</td>
+<td class="comment-1" rowspan="2">Move two rows down to the row of a sprite standing at this door.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -200,18 +210,18 @@ Walks <a href="23514.html">ReferenceKeysAndLockedDoors</a> looking for a key or 
 <td class="asm-label"></td>
 <td class="address-1"><span id="61899"></span>61899</td>
 <td class="instruction">CP B</td>
-<td class="comment-1" rowspan="2">Jump to <a href="61871.html#61921">FindKeyAtPosition_NextKey</a> if this is not the tested row.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="61871.html#61921">Find_KeyAtPosition_NextKey</a> if this is not the tested row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="61900"></span>61900</td>
-<td class="instruction">JR NZ,<a href="61871.html#61921">FindKeyAtPosition_NextKey</a></td>
+<td class="instruction">JR NZ,<a href="61871.html#61921">Find_KeyAtPosition_NextKey</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="61902"></span>61902</td>
 <td class="instruction">LD A,(IX+5)</td>
-<td class="comment-1" rowspan="2">Test whether this key is still in the room.</td>
+<td class="comment-1" rowspan="2">Test whether this door is still locked.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -222,13 +232,13 @@ Walks <a href="23514.html">ReferenceKeysAndLockedDoors</a> looking for a key or 
 <td class="asm-label"></td>
 <td class="address-1"><span id="61907"></span>61907</td>
 <td class="instruction">LD A,255</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=255 (no key here).</td>
+<td class="comment-1" rowspan="1"><span class="register">A</span>=255 (no locked door here).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="61909"></span>61909</td>
 <td class="instruction">JP Z,<a href="61700.html">Handler_Housekeeping</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="61700.html">Handler_Housekeeping</a> if this key has already been taken.</td>
+<td class="comment-1" rowspan="1">Jump to <a href="61700.html">Handler_Housekeeping</a> if this door has already been unlocked.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -260,7 +270,17 @@ Walks <a href="23514.html">ReferenceKeysAndLockedDoors</a> looking for a key or 
 <td class="comment-1" rowspan="1">Return.</td>
 </tr>
 <tr>
-<td class="asm-label">FindKeyAtPosition_NextKey</td>
+<td class="routine-comment" colspan="5">
+<span id="61921"></span>
+<div class="comments">
+<div class="paragraph">
+This door does not match, so try the next one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_KeyAtPosition_NextKey</td>
 <td class="address-2"><span id="61921"></span>61921</td>
 <td class="instruction">ADD IX,DE</td>
 <td class="comment-1" rowspan="1">Move <span class="register">IX</span> on to the next key entry.</td>
@@ -268,8 +288,8 @@ Walks <a href="23514.html">ReferenceKeysAndLockedDoors</a> looking for a key or 
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="61923"></span>61923</td>
-<td class="instruction">JR <a href="61871.html#61880">FindKeyAtPosition_ScanLoop</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="61871.html#61880">FindKeyAtPosition_ScanLoop</a>.</td>
+<td class="instruction">JR <a href="61871.html#61880">Find_KeyAtPosition_ScanLoop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="61871.html#61880">Find_KeyAtPosition_ScanLoop</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -284,8 +304,8 @@ Next: <a href="61925.html">61925</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/F1AF.html">Switch to hexadecimal</a>.</div>

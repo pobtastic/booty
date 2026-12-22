@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -108,16 +108,16 @@ Copy the current room's colours and data-table pointers from the packed room int
 </td>
 </tr>
 <tr>
-<td class="asm-label">PopulateRoomData</td>
+<td class="asm-label">Populate_RoomData</td>
 <td class="address-2"><span id="ab44"></span>AB44</td>
 <td class="instruction">LD A,($5BD3)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="5BD3.html">CurrentRoom</a>.</td>
+<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="5BD3.html">Current_Room</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ab47"></span>AB47</td>
 <td class="instruction">LD ($5BD4),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="5BD4.html">TempCurrentRoomID</a>.</td>
+<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="5BD4.html">Temporary_CurrentRoomID</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -133,7 +133,7 @@ Fetch the room data pointer from the room reference table.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ab4a"></span>AB4A</td>
 <td class="instruction">LD E,A</td>
-<td class="comment-1" rowspan="8"><span class="register">HL</span>=<a href="BAA9.html">TableRoomData</a>+((16-<span class="register">A</span>)*02).</td>
+<td class="comment-1" rowspan="8"><span class="register">HL</span>=<a href="BAA9.html">Table_RoomData</a>+((16-<span class="register">A</span>)*02).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -237,7 +237,7 @@ Handle populating the scaffolding data.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ab64"></span>AB64</td>
 <td class="instruction">LD DE,$BAD7</td>
-<td class="comment-1" rowspan="2">Write <a href="BAD7.html">BufferCurrentRoomData</a> to *<a href="5BE8.html">PointerCurrentRoomBuffer</a>.</td>
+<td class="comment-1" rowspan="2">Write <a href="BAD7.html">Buffer_CurrentRoomData</a> to *<a href="5BE8.html">Pointer_CurrentRoomBuffer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -253,8 +253,8 @@ Handle populating the scaffolding data.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ab6d"></span>AB6D</td>
-<td class="instruction">CALL <a href="ABC2.html">CopyRoomData</a></td>
-<td class="comment-1" rowspan="1">Call <a href="ABC2.html">CopyRoomData</a>.</td>
+<td class="instruction">CALL <a href="ABC2.html">Copy_RoomData</a></td>
+<td class="comment-1" rowspan="1">Call <a href="ABC2.html">Copy_RoomData</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -276,13 +276,13 @@ Handle populating the doors data.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ab72"></span>AB72</td>
 <td class="instruction">LD ($5BD6),DE</td>
-<td class="comment-1" rowspan="1">Write <span class="register">DE</span> to *<a href="5BD6.html">ReferenceDoors</a>.</td>
+<td class="comment-1" rowspan="1">Write <span class="register">DE</span> to *<a href="5BD6.html">Reference_Doors</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ab76"></span>AB76</td>
-<td class="instruction">CALL <a href="ABC2.html">CopyRoomData</a></td>
-<td class="comment-1" rowspan="1">Call <a href="ABC2.html">CopyRoomData</a>.</td>
+<td class="instruction">CALL <a href="ABC2.html">Copy_RoomData</a></td>
+<td class="comment-1" rowspan="1">Call <a href="ABC2.html">Copy_RoomData</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -304,13 +304,13 @@ Handle populating the ladders data.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ab7b"></span>AB7B</td>
 <td class="instruction">LD ($5BD8),DE</td>
-<td class="comment-1" rowspan="1">Write <span class="register">DE</span> to *<a href="5BD8.html">ReferenceLadders</a>.</td>
+<td class="comment-1" rowspan="1">Write <span class="register">DE</span> to *<a href="5BD8.html">Reference_Ladders</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ab7f"></span>AB7F</td>
-<td class="instruction">CALL <a href="ABC2.html">CopyRoomData</a></td>
-<td class="comment-1" rowspan="1">Call <a href="ABC2.html">CopyRoomData</a>.</td>
+<td class="instruction">CALL <a href="ABC2.html">Copy_RoomData</a></td>
+<td class="comment-1" rowspan="1">Call <a href="ABC2.html">Copy_RoomData</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -332,13 +332,13 @@ Handle populating the keys and locked doors data.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ab84"></span>AB84</td>
 <td class="instruction">LD ($5BDA),DE</td>
-<td class="comment-1" rowspan="1">Write <span class="register">DE</span> to *<a href="5BDA.html">ReferenceKeysAndLockedDoors</a>.</td>
+<td class="comment-1" rowspan="1">Write <span class="register">DE</span> to *<a href="5BDA.html">Reference_KeysAndLockedDoors</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ab88"></span>AB88</td>
-<td class="instruction">CALL <a href="ABC2.html">CopyRoomData</a></td>
-<td class="comment-1" rowspan="1">Call <a href="ABC2.html">CopyRoomData</a>.</td>
+<td class="instruction">CALL <a href="ABC2.html">Copy_RoomData</a></td>
+<td class="comment-1" rowspan="1">Call <a href="ABC2.html">Copy_RoomData</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -360,13 +360,13 @@ Handle populating the porthole data.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ab8d"></span>AB8D</td>
 <td class="instruction">LD ($5BDC),DE</td>
-<td class="comment-1" rowspan="1">Write <span class="register">DE</span> to *<a href="5BDC.html">ReferencePortHole</a>.</td>
+<td class="comment-1" rowspan="1">Write <span class="register">DE</span> to *<a href="5BDC.html">Reference_PortHole</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ab91"></span>AB91</td>
-<td class="instruction">CALL <a href="ABC2.html">CopyRoomData</a></td>
-<td class="comment-1" rowspan="1">Call <a href="ABC2.html">CopyRoomData</a>.</td>
+<td class="instruction">CALL <a href="ABC2.html">Copy_RoomData</a></td>
+<td class="comment-1" rowspan="1">Call <a href="ABC2.html">Copy_RoomData</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -388,13 +388,13 @@ Handle populating the pirate data.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ab96"></span>AB96</td>
 <td class="instruction">LD ($5BDE),DE</td>
-<td class="comment-1" rowspan="1">Write <span class="register">DE</span> to *<a href="5BDE.html">ReferencePirate</a>.</td>
+<td class="comment-1" rowspan="1">Write <span class="register">DE</span> to *<a href="5BDE.html">Reference_Pirate</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ab9a"></span>AB9A</td>
-<td class="instruction">CALL <a href="ABC2.html">CopyRoomData</a></td>
-<td class="comment-1" rowspan="1">Call <a href="ABC2.html">CopyRoomData</a>.</td>
+<td class="instruction">CALL <a href="ABC2.html">Copy_RoomData</a></td>
+<td class="comment-1" rowspan="1">Call <a href="ABC2.html">Copy_RoomData</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -416,13 +416,13 @@ Handle populating the items data.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ab9f"></span>AB9F</td>
 <td class="instruction">LD ($5BE0),DE</td>
-<td class="comment-1" rowspan="1">Write <span class="register">DE</span> to *<a href="5BE0.html">ReferenceItems</a>.</td>
+<td class="comment-1" rowspan="1">Write <span class="register">DE</span> to *<a href="5BE0.html">Reference_Items</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="aba3"></span>ABA3</td>
-<td class="instruction">CALL <a href="ABC2.html">CopyRoomData</a></td>
-<td class="comment-1" rowspan="1">Call <a href="ABC2.html">CopyRoomData</a>.</td>
+<td class="instruction">CALL <a href="ABC2.html">Copy_RoomData</a></td>
+<td class="comment-1" rowspan="1">Call <a href="ABC2.html">Copy_RoomData</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -444,13 +444,13 @@ Handle populating the furniture data.
 <td class="asm-label"></td>
 <td class="address-1"><span id="aba8"></span>ABA8</td>
 <td class="instruction">LD ($5BE2),DE</td>
-<td class="comment-1" rowspan="1">Write <span class="register">DE</span> to *<a href="5BE2.html">ReferenceFurniture</a>.</td>
+<td class="comment-1" rowspan="1">Write <span class="register">DE</span> to *<a href="5BE2.html">Reference_Furniture</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="abac"></span>ABAC</td>
-<td class="instruction">CALL <a href="ABC2.html">CopyRoomData</a></td>
-<td class="comment-1" rowspan="1">Call <a href="ABC2.html">CopyRoomData</a>.</td>
+<td class="instruction">CALL <a href="ABC2.html">Copy_RoomData</a></td>
+<td class="comment-1" rowspan="1">Call <a href="ABC2.html">Copy_RoomData</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -472,13 +472,13 @@ Handle populating the lifts data.
 <td class="asm-label"></td>
 <td class="address-1"><span id="abb1"></span>ABB1</td>
 <td class="instruction">LD ($5BE4),DE</td>
-<td class="comment-1" rowspan="1">Write <span class="register">DE</span> to *<a href="5BE4.html">ReferenceLifts</a>.</td>
+<td class="comment-1" rowspan="1">Write <span class="register">DE</span> to *<a href="5BE4.html">Reference_Lifts</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="abb5"></span>ABB5</td>
-<td class="instruction">CALL <a href="ABC2.html">CopyRoomData</a></td>
-<td class="comment-1" rowspan="1">Call <a href="ABC2.html">CopyRoomData</a>.</td>
+<td class="instruction">CALL <a href="ABC2.html">Copy_RoomData</a></td>
+<td class="comment-1" rowspan="1">Call <a href="ABC2.html">Copy_RoomData</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -500,13 +500,13 @@ Handle populating the disappearing floors data.
 <td class="asm-label"></td>
 <td class="address-1"><span id="abba"></span>ABBA</td>
 <td class="instruction">LD ($5BE6),DE</td>
-<td class="comment-1" rowspan="1">Write <span class="register">DE</span> to *<a href="5BE6.html">ReferenceDisappearingFloors</a>.</td>
+<td class="comment-1" rowspan="1">Write <span class="register">DE</span> to *<a href="5BE6.html">Reference_DisappearingFloors</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="abbe"></span>ABBE</td>
-<td class="instruction">CALL <a href="ABC2.html">CopyRoomData</a></td>
-<td class="comment-1" rowspan="1">Call <a href="ABC2.html">CopyRoomData</a>.</td>
+<td class="instruction">CALL <a href="ABC2.html">Copy_RoomData</a></td>
+<td class="comment-1" rowspan="1">Call <a href="ABC2.html">Copy_RoomData</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -527,8 +527,8 @@ Next: <a href="ABC2.html">ABC2</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/43844.html">Switch to decimal</a>.</div>

@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -117,7 +117,17 @@ Picks up the key at <span class="register">BC</span>, blanks it, and reprints an
 <td class="asm-label"></td>
 <td class="address-1"><span id="61705"></span>61705</td>
 <td class="instruction">LD IX,(23514)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at *<a href="23514.html">ReferenceKeysAndLockedDoors</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at *<a href="23514.html">Reference_KeysAndLockedDoors</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="61709"></span>
+<div class="comments">
+<div class="paragraph">
+For each key in the room.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Handler_KeysAndLockedDoors_Loop</td>
@@ -184,6 +194,16 @@ Picks up the key at <span class="register">BC</span>, blanks it, and reprints an
 <td class="asm-label"></td>
 <td class="address-1"><span id="61733"></span>61733</td>
 <td class="instruction">JR Z,<a href="61703.html#61742">Handler_KeysAndLockedDoors_CollectKey</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="61735"></span>
+<div class="comments">
+<div class="paragraph">
+The player is not touching this key, so try the next one.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Handler_KeysAndLockedDoors_Next</td>
@@ -261,7 +281,7 @@ Collect this key and blank its graphic.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="61763"></span>61763</td>
-<td class="instruction">CALL <a href="59183.html">WriteGameSpriteBuffer</a></td>
+<td class="instruction">CALL <a href="59183.html">Write_GameSpriteBuffer</a></td>
 <td class="comment-1" rowspan="1">Blank the key in the game sprite buffer.</td>
 </tr>
 <tr>
@@ -296,7 +316,7 @@ Collect this key and blank its graphic.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="61778"></span>61778</td>
-<td class="instruction">CALL <a href="60051.html">PrintSprite</a></td>
+<td class="instruction">CALL <a href="60051.html">Print_Sprite</a></td>
 <td class="comment-1" rowspan="1">Print the blank over the key.</td>
 </tr>
 <tr>
@@ -333,7 +353,7 @@ Collect this key and blank its graphic.
 <td class="asm-label"></td>
 <td class="address-1"><span id="61791"></span>61791</td>
 <td class="instruction">LD A,(IX+16)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="61703.html#61866">Handler_KeysAndLockedDoors_RestoreKey</a> if *<a href="62001.html#62017">PlayerKeyHeld</a> is empty.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="61703.html#61866">Handler_KeysAndLockedDoors_RestoreKey</a> if *<a href="62001.html#62017">Player_KeyHeld</a> is empty.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -364,7 +384,7 @@ Drop the previously held key back into the room.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="61800"></span>61800</td>
-<td class="instruction">CALL <a href="61925.html">FindMatchingKey</a></td>
+<td class="instruction">CALL <a href="61925.html">Find_MatchingKey</a></td>
 <td class="comment-1" rowspan="1">Find the table entry for the held key.</td>
 </tr>
 <tr>
@@ -394,7 +414,7 @@ Drop the previously held key back into the room.
 <td class="asm-label"></td>
 <td class="address-1"><span id="61813"></span>61813</td>
 <td class="instruction">LD A,16</td>
-<td class="comment-1" rowspan="4">Set INK: *<a href="23500.html">ActiveRoom_KeyColour</a>.</td>
+<td class="comment-1" rowspan="4">Set INK to *<a href="23500.html">ActiveRoom_KeyColour</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -438,7 +458,7 @@ Drop the previously held key back into the room.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="61831"></span>61831</td>
-<td class="instruction">CALL <a href="59234.html">ConvertCoordinateToBufferOffset</a></td>
+<td class="instruction">CALL <a href="59234.html">Convert_CoordinateToBufferOffset</a></td>
 <td class="comment-1" rowspan="1">Convert it into a room-buffer offset.</td>
 </tr>
 <tr>
@@ -457,13 +477,13 @@ Drop the previously held key back into the room.
 <td class="asm-label"></td>
 <td class="address-1"><span id="61840"></span>61840</td>
 <td class="instruction">ADD A,65</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=65 (key label; see <a href="33912.html#34184">Graphics_KeyLabels</a>).</td>
+<td class="comment-1" rowspan="1"><span class="register">A</span>+=65 (key label, see <a href="33912.html#34184">Graphics_KeyLabels</a>).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="61842"></span>61842</td>
-<td class="instruction">CALL <a href="59396.html">PopulateGameRoomBuffer</a></td>
-<td class="comment-1" rowspan="1">Call <a href="59396.html">PopulateGameRoomBuffer</a>.</td>
+<td class="instruction">CALL <a href="59396.html">Populate_GameRoomBuffer</a></td>
+<td class="comment-1" rowspan="1">Call <a href="59396.html">Populate_GameRoomBuffer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -486,7 +506,7 @@ Drop the previously held key back into the room.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="61848"></span>61848</td>
-<td class="instruction">CALL <a href="59234.html">ConvertCoordinateToBufferOffset</a></td>
+<td class="instruction">CALL <a href="59234.html">Convert_CoordinateToBufferOffset</a></td>
 <td class="comment-1" rowspan="1">Convert it into a room-buffer offset.</td>
 </tr>
 <tr>
@@ -504,8 +524,8 @@ Drop the previously held key back into the room.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="61856"></span>61856</td>
-<td class="instruction">CALL <a href="59396.html">PopulateGameRoomBuffer</a></td>
-<td class="comment-1" rowspan="1">Call <a href="59396.html">PopulateGameRoomBuffer</a>.</td>
+<td class="instruction">CALL <a href="59396.html">Populate_GameRoomBuffer</a></td>
+<td class="comment-1" rowspan="1">Call <a href="59396.html">Populate_GameRoomBuffer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -532,6 +552,16 @@ Drop the previously held key back into the room.
 <td class="comment-1" rowspan="1">Restore the player slot from the stack.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="61866"></span>
+<div class="comments">
+<div class="paragraph">
+The player now holds the new key.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Handler_KeysAndLockedDoors_RestoreKey</td>
 <td class="address-2"><span id="61866"></span>61866</td>
 <td class="instruction">POP AF</td>
@@ -541,7 +571,7 @@ Drop the previously held key back into the room.
 <td class="asm-label"></td>
 <td class="address-1"><span id="61867"></span>61867</td>
 <td class="instruction">LD (IX+16),A</td>
-<td class="comment-1" rowspan="1">Write it to *<a href="62001.html#62017">PlayerKeyHeld</a>.</td>
+<td class="comment-1" rowspan="1">Write it to *<a href="62001.html#62017">Player_KeyHeld</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -562,8 +592,8 @@ Next: <a href="61871.html">61871</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/F107.html">Switch to hexadecimal</a>.</div>

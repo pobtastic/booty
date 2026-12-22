@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -99,7 +99,10 @@ Next: <a href="57275.html">57275</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="53386.html">StartGame</a> and <a href="54786.html">DemoMode</a>.
+Used by the routines at <a href="53386.html">Start_Game</a> and <a href="54786.html">Start_DemoMode</a>.
+</div>
+<div class="paragraph">
+Sets up a new game, or carries on after losing a life, and then runs the main game loop.
 </div>
 </div>
 </td>
@@ -115,10 +118,10 @@ Don't reset player lives or booty count if the game has already been completed a
 </td>
 </tr>
 <tr>
-<td class="asm-label">InitialiseGame</td>
+<td class="asm-label">Initialise_Game</td>
 <td class="address-2"><span id="57000"></span>57000</td>
 <td class="instruction">LD A,(23536)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="57000.html#57020">InitialiseGameStates</a> if *<a href="23536.html">GameState</a> is set to "Game Looped Mode" (2).</td>
+<td class="comment-1" rowspan="3">Jump to <a href="57000.html#57020">Initialise_GameStates</a> if *<a href="23536.html">Game_State</a> is set to "Game Looped Mode" (2).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -128,7 +131,7 @@ Don't reset player lives or booty count if the game has already been completed a
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57005"></span>57005</td>
-<td class="instruction">JP Z,<a href="57000.html#57020">InitialiseGameStates</a></td>
+<td class="instruction">JP Z,<a href="57000.html#57020">Initialise_GameStates</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -144,7 +147,7 @@ Initialise new Game State attributes.
 <td class="asm-label"></td>
 <td class="address-1"><span id="57008"></span>57008</td>
 <td class="instruction">LD A,3</td>
-<td class="comment-1" rowspan="2">Write 3 to *<a href="23537.html">PlayerLives</a>.</td>
+<td class="comment-1" rowspan="2">Write 3 to *<a href="23537.html">Player_Lives</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -155,7 +158,7 @@ Initialise new Game State attributes.
 <td class="asm-label"></td>
 <td class="address-1"><span id="57013"></span>57013</td>
 <td class="instruction">LD BC,0</td>
-<td class="comment-1" rowspan="2">Write 0000 to *<a href="23540.html">PlayerBooty</a>.</td>
+<td class="comment-1" rowspan="2">Write 0000 to *<a href="23540.html">Player_Booty</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -167,16 +170,19 @@ Initialise new Game State attributes.
 <span id="57020"></span>
 <div class="comments">
 <div class="paragraph">
-This entry point is used by the routine at <a href="57299.html">AllTreasureCollected</a>.
+This entry point is used by the routine at <a href="57299.html">Handler_AllTreasureCollected</a>.
+</div>
+<div class="paragraph">
+Both a new game and a looped game carry on from here.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">InitialiseGameStates</td>
+<td class="asm-label">Initialise_GameStates</td>
 <td class="address-2"><span id="57020"></span>57020</td>
 <td class="instruction">XOR A</td>
-<td class="comment-1" rowspan="2">Write 0 to *<a href="23507.html">CurrentRoom</a>.</td>
+<td class="comment-1" rowspan="2">Write 0 to *<a href="23507.html">Current_Room</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -187,7 +193,7 @@ This entry point is used by the routine at <a href="57299.html">AllTreasureColle
 <td class="asm-label"></td>
 <td class="address-1"><span id="57024"></span>57024</td>
 <td class="instruction">LD BC,125</td>
-<td class="comment-1" rowspan="2">Write 0125 to *<a href="23538.html">PlayerTreasure</a>.</td>
+<td class="comment-1" rowspan="2">Write 0125 to *<a href="23538.html">Player_Treasure</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -197,24 +203,27 @@ This entry point is used by the routine at <a href="57299.html">AllTreasureColle
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57031"></span>57031</td>
-<td class="instruction">JR <a href="57000.html#57038">InitialisePlayer</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="57000.html#57038">InitialisePlayer</a>.</td>
+<td class="instruction">JR <a href="57000.html#57038">Initialise_Player</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="57000.html#57038">Initialise_Player</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="57033"></span>
 <div class="comments">
 <div class="paragraph">
-This entry point is used by the routine at <a href="58276.html">LoseLife</a>.
+This entry point is used by the routine at <a href="58276.html">Lose_Life</a>.
+</div>
+<div class="paragraph">
+The player has lost a life, so send them back to the first room.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">SetFirstRoom</td>
+<td class="asm-label">Set_FirstRoom</td>
 <td class="address-2"><span id="57033"></span>57033</td>
 <td class="instruction">LD A,1</td>
-<td class="comment-1" rowspan="2">Write 1 to *<a href="23507.html">CurrentRoom</a>.</td>
+<td class="comment-1" rowspan="2">Write 1 to *<a href="23507.html">Current_Room</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -232,10 +241,10 @@ Initialise Player starting attributes.
 </td>
 </tr>
 <tr>
-<td class="asm-label">InitialisePlayer</td>
+<td class="asm-label">Initialise_Player</td>
 <td class="address-2"><span id="57038"></span>57038</td>
 <td class="instruction">LD DE,62001</td>
-<td class="comment-1" rowspan="4">Copy 0020 bytes of data from <a href="62021.html">TableDefaultPlayerAttributes</a> to <a href="62001.html">TablePlayerAttributes</a>.</td>
+<td class="comment-1" rowspan="4">Copy 0020 bytes of data from <a href="62021.html">Table_DefaultPlayerAttributes</a> to <a href="62001.html">Table_PlayerAttributes</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -257,9 +266,9 @@ Initialise Player starting attributes.
 <td class="address-1"><span id="57049"></span>57049</td>
 <td class="instruction">LD A,0</td>
 <td class="comment-1" rowspan="4">Write 0 to: <ul class="">
-<li>*<a href="62266.html">PlayerStepCounter</a></li>
-<li>*<a href="62271.html">PlayerFallenFlag</a></li>
-<li>*<a href="58479.html#58489">TableBomb_Flag</a></li>
+<li>*<a href="62266.html">Player_FallCounter</a></li>
+<li>*<a href="62271.html">Player_FallenFlag</a></li>
+<li>*<a href="58479.html#58489">Table_Bomb_Flag</a></li>
 </ul></td>
 </tr>
 <tr>
@@ -281,7 +290,7 @@ Initialise Player starting attributes.
 <td class="asm-label"></td>
 <td class="address-1"><span id="57060"></span>57060</td>
 <td class="instruction">LD A,0</td>
-<td class="comment-1" rowspan="2">Write 0 to *<a href="62171.html">TableBombSparks</a>.</td>
+<td class="comment-1" rowspan="2">Write 0 to *<a href="62171.html">Table_BombSparks</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -293,10 +302,10 @@ Initialise Player starting attributes.
 <td class="address-1"><span id="57065"></span>57065</td>
 <td class="instruction">LD A,0</td>
 <td class="comment-1" rowspan="5">Write 0 to: <ul class="">
-<li>*<a href="62236.html">TableAnimalAttributes</a></li>
+<li>*<a href="62236.html">Table_AnimalAttributes</a></li>
 <li>*<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23672.html">FRAMES</a></li>
 <li>*<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23672.html">FRAMES+1</a></li>
-<li>*<a href="62272.html">TimerDemoMode</a></li>
+<li>*<a href="62272.html">Timer_DemoMode</a></li>
 </ul></td>
 </tr>
 <tr>
@@ -332,8 +341,8 @@ This also draws the whole room.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57079"></span>57079</td>
-<td class="instruction">CALL <a href="57513.html">PrintStatusBar</a></td>
-<td class="comment-1" rowspan="1">Call <a href="57513.html">PrintStatusBar</a>.</td>
+<td class="instruction">CALL <a href="57513.html">Print_StatusBar</a></td>
+<td class="comment-1" rowspan="1">Call <a href="57513.html">Print_StatusBar</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -360,7 +369,10 @@ Restore the default ZX Spectrum font.
 <td class="asm-label"></td>
 <td class="address-1"><span id="57088"></span>57088</td>
 <td class="instruction">LD A,16</td>
-<td class="comment-1" rowspan="4">Set INK: YELLOW (6).</td>
+<td class="comment-1" rowspan="4">Set INK to 
+
+
+YELLOW.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -381,7 +393,7 @@ Restore the default ZX Spectrum font.
 <td class="asm-label"></td>
 <td class="address-1"><span id="57094"></span>57094</td>
 <td class="instruction">LD A,17</td>
-<td class="comment-1" rowspan="4">Set PAPER: *<a href="23504.html">Active_BorderColour</a>.</td>
+<td class="comment-1" rowspan="4">Set PAPER to *<a href="23504.html">Active_BorderColour</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -401,14 +413,14 @@ Restore the default ZX Spectrum font.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57101"></span>57101</td>
-<td class="instruction">CALL <a href="57444.html">PrintStatusBarIcons</a></td>
-<td class="comment-1" rowspan="1">Call <a href="57444.html">PrintStatusBarIcons</a>.</td>
+<td class="instruction">CALL <a href="57444.html">Print_StatusBarIcons</a></td>
+<td class="comment-1" rowspan="1">Call <a href="57444.html">Print_StatusBarIcons</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57104"></span>57104</td>
-<td class="instruction">CALL <a href="57432.html">ResetSoundFlags</a></td>
-<td class="comment-1" rowspan="1">Call <a href="57432.html">ResetSoundFlags</a>.</td>
+<td class="instruction">CALL <a href="57432.html">Reset_SoundFlags</a></td>
+<td class="comment-1" rowspan="1">Call <a href="57432.html">Reset_SoundFlags</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -424,7 +436,7 @@ This is the beginning of the game loop.
 <td class="asm-label">Game_Loop</td>
 <td class="address-2"><span id="57107"></span>57107</td>
 <td class="instruction">LD A,17</td>
-<td class="comment-1" rowspan="4">Set PAPER: *<a href="23505.html">ActiveRoom_PaperColour</a>.</td>
+<td class="comment-1" rowspan="4">Set PAPER to *<a href="23505.html">ActiveRoom_PaperColour</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -474,8 +486,8 @@ This is the beginning of the game loop.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57129"></span>57129</td>
-<td class="instruction">CALL <a href="59865.html">InGamePause</a></td>
-<td class="comment-1" rowspan="1">Call <a href="59865.html">InGamePause</a>.</td>
+<td class="instruction">CALL <a href="59865.html">InGame_Pause</a></td>
+<td class="comment-1" rowspan="1">Call <a href="59865.html">InGame_Pause</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -497,7 +509,7 @@ The player doesn't display during the demo mode, he can still "die" though - hen
 <td class="asm-label"></td>
 <td class="address-1"><span id="57135"></span>57135</td>
 <td class="instruction">LD A,(23536)</td>
-<td class="comment-1" rowspan="3">Call <a href="60376.html">Handler_Player</a> if *<a href="23536.html">GameState</a> is not set to "Demo Mode" (3).</td>
+<td class="comment-1" rowspan="3">Call <a href="60376.html">Handler_Player</a> if *<a href="23536.html">Game_State</a> is not set to "Demo Mode" (3).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -519,7 +531,7 @@ The player doesn't display during the demo mode, he can still "die" though - hen
 <td class="asm-label"></td>
 <td class="address-1"><span id="57146"></span>57146</td>
 <td class="instruction">LD A,(59424)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="57000.html#57157">InitialiseGame_ReadControls</a> if *<a href="59424.html">FlagLiftCollision</a> is equal to 0.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="57000.html#57157">Initialise_Game_ReadControls</a> if *<a href="59424.html">Flag_LiftCollision</a> is equal to 0.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -529,7 +541,7 @@ The player doesn't display during the demo mode, he can still "die" though - hen
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57151"></span>57151</td>
-<td class="instruction">JR Z,<a href="57000.html#57157">InitialiseGame_ReadControls</a></td>
+<td class="instruction">JR Z,<a href="57000.html#57157">Initialise_Game_ReadControls</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -541,13 +553,23 @@ The player doesn't display during the demo mode, he can still "die" though - hen
 <td class="asm-label"></td>
 <td class="address-1"><span id="57154"></span>57154</td>
 <td class="instruction">LD (59424),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="59424.html">FlagLiftCollision</a>.</td>
+<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="59424.html">Flag_LiftCollision</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">InitialiseGame_ReadControls</td>
+<td class="routine-comment" colspan="5">
+<span id="57157"></span>
+<div class="comments">
+<div class="paragraph">
+Move the player using the chosen control method.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Initialise_Game_ReadControls</td>
 <td class="address-2"><span id="57157"></span>57157</td>
 <td class="instruction">LD A,(23530)</td>
-<td class="comment-1" rowspan="3">Call <a href="58123.html">PlayerControls_Kempston</a> if *<a href="23530.html">ControlMethod</a> is set to Kempston joystick (12).</td>
+<td class="comment-1" rowspan="3">Call <a href="58123.html">Player_Controls_Kempston</a> if *<a href="23530.html">Control_Method</a> is set to Kempston joystick (12).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -557,13 +579,13 @@ The player doesn't display during the demo mode, he can still "die" though - hen
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57162"></span>57162</td>
-<td class="instruction">CALL Z,<a href="58123.html">PlayerControls_Kempston</a></td>
+<td class="instruction">CALL Z,<a href="58123.html">Player_Controls_Kempston</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57165"></span>57165</td>
 <td class="instruction">LD A,(23530)</td>
-<td class="comment-1" rowspan="3">Call <a href="60725.html">PlayerControls</a> if *<a href="23530.html">ControlMethod</a> is not set to Kempston joystick (12).</td>
+<td class="comment-1" rowspan="3">Call <a href="60725.html">Player_Controls</a> if *<a href="23530.html">Control_Method</a> is not set to Kempston joystick (12).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -573,7 +595,7 @@ The player doesn't display during the demo mode, he can still "die" though - hen
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57170"></span>57170</td>
-<td class="instruction">CALL NZ,<a href="60725.html">PlayerControls</a></td>
+<td class="instruction">CALL NZ,<a href="60725.html">Player_Controls</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -604,7 +626,10 @@ Set attributes.
 <td class="asm-label"></td>
 <td class="address-1"><span id="57179"></span>57179</td>
 <td class="instruction">LD A,16</td>
-<td class="comment-1" rowspan="4">Set INK: YELLOW (6).</td>
+<td class="comment-1" rowspan="4">Set INK to 
+
+
+YELLOW.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -625,7 +650,7 @@ Set attributes.
 <td class="asm-label"></td>
 <td class="address-1"><span id="57185"></span>57185</td>
 <td class="instruction">LD A,17</td>
-<td class="comment-1" rowspan="4">Set PAPER: *<a href="23504.html">Active_BorderColour</a>.</td>
+<td class="comment-1" rowspan="4">Set PAPER to *<a href="23504.html">Active_BorderColour</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -683,7 +708,7 @@ Restore the default ZX Spectrum font.
 <td class="asm-label"></td>
 <td class="address-1"><span id="57205"></span>57205</td>
 <td class="instruction">LD IX,62001</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="62001.html">TablePlayerAttributes</a>.</td>
+<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="62001.html">Table_PlayerAttributes</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -700,20 +725,20 @@ Restore the default ZX Spectrum font.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57214"></span>57214</td>
-<td class="instruction">CALL <a href="59100.html">PrintColourCharacter</a></td>
-<td class="comment-1" rowspan="1">Call <a href="59100.html">PrintColourCharacter</a>.</td>
+<td class="instruction">CALL <a href="59100.html">Print_ColourCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="59100.html">Print_ColourCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57217"></span>57217</td>
 <td class="instruction">LD BC,(23538)</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=*<a href="23538.html">PlayerTreasure</a>.</td>
+<td class="comment-1" rowspan="1"><span class="register">BC</span>=*<a href="23538.html">Player_Treasure</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57221"></span>57221</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="3">Call <a href="57299.html">AllTreasureCollected</a> if <span class="register">BC</span> is zero.</td>
+<td class="comment-1" rowspan="3">Call <a href="57299.html">Handler_AllTreasureCollected</a> if <span class="register">BC</span> is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -723,13 +748,13 @@ Restore the default ZX Spectrum font.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57223"></span>57223</td>
-<td class="instruction">CALL Z,<a href="57299.html">AllTreasureCollected</a></td>
+<td class="instruction">CALL Z,<a href="57299.html">Handler_AllTreasureCollected</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57226"></span>57226</td>
 <td class="instruction">LD A,(23536)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="57000.html#57107">Game_Loop</a> if *<a href="23536.html">GameState</a> is not set to "Demo Mode" (3).</td>
+<td class="comment-1" rowspan="3">Jump to <a href="57000.html#57107">Game_Loop</a> if *<a href="23536.html">Game_State</a> is not set to "Demo Mode" (3).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -771,7 +796,7 @@ Else, this is the demo mode - so check the timer.
 <td class="asm-label"></td>
 <td class="address-1"><span id="57242"></span>57242</td>
 <td class="instruction">LD A,(62272)</td>
-<td class="comment-1" rowspan="3">Increment *<a href="62272.html">TimerDemoMode</a> by one.</td>
+<td class="comment-1" rowspan="3">Increment *<a href="62272.html">Timer_DemoMode</a> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -787,17 +812,17 @@ Else, this is the demo mode - so check the timer.
 <td class="asm-label"></td>
 <td class="address-1"><span id="57249"></span>57249</td>
 <td class="instruction">CP 2</td>
-<td class="comment-1" rowspan="2">Call <a href="60815.html">RestoreFontAndSounds</a> if *<a href="62272.html">TimerDemoMode</a> is equal to 2.</td>
+<td class="comment-1" rowspan="2">Call <a href="60815.html">Restore_FontAndSounds</a> if *<a href="62272.html">Timer_DemoMode</a> is equal to 2.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57251"></span>57251</td>
-<td class="instruction">CALL Z,<a href="60815.html">RestoreFontAndSounds</a></td>
+<td class="instruction">CALL Z,<a href="60815.html">Restore_FontAndSounds</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57254"></span>57254</td>
-<td class="instruction">CALL <a href="58185.html">GetRandomNumber</a></td>
+<td class="instruction">CALL <a href="58185.html">Get_RandomNumber</a></td>
 <td class="comment-1" rowspan="3">Get a random room number between 2 and 17.</td>
 </tr>
 <tr>
@@ -813,8 +838,8 @@ Else, this is the demo mode - so check the timer.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57261"></span>57261</td>
-<td class="instruction">CALL <a href="61019.html#61060">ChangeRoom</a></td>
-<td class="comment-1" rowspan="1">Call <a href="61019.html#61060">ChangeRoom</a>.</td>
+<td class="instruction">CALL <a href="61019.html#61060">Change_Room</a></td>
+<td class="comment-1" rowspan="1">Call <a href="61019.html#61060">Change_Room</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -864,8 +889,8 @@ Next: <a href="57275.html">57275</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/DEA8.html">Switch to hexadecimal</a>.</div>

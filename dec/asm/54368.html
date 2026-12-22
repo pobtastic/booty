@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -100,6 +100,9 @@ Next: <a href="54462.html">54462</a>
 <div class="details">
 <div class="paragraph">
 Used by the routines at <a href="53238.html">GoldfishGame_Collision</a>, <a href="54079.html">GoldfishGame_EraseSprite</a> and <a href="55408.html">GoldfishGame_PrintBoats</a>.
+</div>
+<div class="paragraph">
+Prints a rectangular sprite, clipping it at the screen edges. This is a clone of <a href="60051.html">Print_Sprite</a>.
 </div>
 </div>
 <table class="input">
@@ -129,14 +132,14 @@ Used by the routines at <a href="53238.html">GoldfishGame_Collision</a>, <a href
 <td class="asm-label">GoldfishGame_PrintSprite</td>
 <td class="address-2"><span id="54368"></span>54368</td>
 <td class="instruction">PUSH HL</td>
-<td class="comment-1" rowspan="1">Preserve <span class="register">HL</span> on the stack as it's not actively used.</td>
+<td class="comment-1" rowspan="1">Stash <span class="register">HL</span> on the stack.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="54369"></span>
 <div class="comments">
 <div class="paragraph">
-Store the Sprite ID. Note; it is incremented on each UDG character block being printed (see <a href="54368.html#54399">GoldfishGame_PrintSprite_PrintUDG</a>), hence why it's -1 here.
+The sprite ID is increased just before each tile is printed, so it needs to start one lower.
 </div>
 </div>
 </td>
@@ -145,7 +148,7 @@ Store the Sprite ID. Note; it is incremented on each UDG character block being p
 <td class="asm-label"></td>
 <td class="address-1"><span id="54369"></span>54369</td>
 <td class="instruction">DEC A</td>
-<td class="comment-1" rowspan="2">Decrease the sprite ID by one and store it at *<a href="56124.html">GoldfishGame_TempSpriteID</a>.</td>
+<td class="comment-1" rowspan="2">Write the sprite ID, less one, to *<a href="56124.html">GoldfishGame_TempSpriteID</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -156,7 +159,7 @@ Store the Sprite ID. Note; it is incremented on each UDG character block being p
 <td class="asm-label"></td>
 <td class="address-1"><span id="54373"></span>54373</td>
 <td class="instruction">LD A,E</td>
-<td class="comment-1" rowspan="2">Store the Sprite width at *<a href="56123.html">GoldfishGame_TempSpriteWidth</a>.</td>
+<td class="comment-1" rowspan="2">Keep a copy of the width in *<a href="56123.html">GoldfishGame_TempSpriteWidth</a>, to use for every row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -168,7 +171,7 @@ Store the Sprite ID. Note; it is incremented on each UDG character block being p
 <span id="54377"></span>
 <div class="comments">
 <div class="paragraph">
-Ensure that we're printing within the screen boundaries.
+For each row of tiles.
 </div>
 </div>
 </td>
@@ -177,7 +180,7 @@ Ensure that we're printing within the screen boundaries.
 <td class="asm-label">GoldfishGame_PrintSprite_Loop</td>
 <td class="address-2"><span id="54377"></span>54377</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="3">Jump to <a href="54368.html#54426">GoldfishGame_PrintSprite_Return</a> if <span class="register">C</span> is lower than 2.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="54368.html#54426">GoldfishGame_PrintSprite_Return</a> if the sprite is completely off the right of the screen.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -193,7 +196,7 @@ Ensure that we're printing within the screen boundaries.
 <td class="asm-label"></td>
 <td class="address-1"><span id="54383"></span>54383</td>
 <td class="instruction">LD A,(56123)</td>
-<td class="comment-1" rowspan="2"><span class="register">E</span>=*<a href="56123.html">GoldfishGame_TempSpriteWidth</a>.</td>
+<td class="comment-1" rowspan="2">Reset the tile counter to the full width.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -204,7 +207,7 @@ Ensure that we're printing within the screen boundaries.
 <td class="asm-label"></td>
 <td class="address-1"><span id="54387"></span>54387</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="3">Jump to <a href="54368.html#54443">GoldfishGame_FindViewableSprite</a> if <span class="register">C</span> is higher than 34.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="54368.html#54443">GoldfishGame_FindViewableSprite</a> if this column is off the left of the screen.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -217,10 +220,20 @@ Ensure that we're printing within the screen boundaries.
 <td class="instruction">JP NC,<a href="54368.html#54443">GoldfishGame_FindViewableSprite</a></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="54393"></span>
+<div class="comments">
+<div class="paragraph">
+This part of the sprite is on-screen, so print it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">GoldfishGame_PrintSprite_At</td>
 <td class="address-2"><span id="54393"></span>54393</td>
 <td class="instruction">PUSH BC</td>
-<td class="comment-1" rowspan="2">Stash the print co-ordinates and the sprite height/ width on the stack.</td>
+<td class="comment-1" rowspan="2">Stash the print co-ordinates and the height/ width on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -228,33 +241,23 @@ Ensure that we're printing within the screen boundaries.
 <td class="instruction">PUSH DE</td>
 </tr>
 <tr>
-<td class="routine-comment" colspan="5">
-<span id="54395"></span>
-<div class="comments">
-<div class="paragraph">
-Set the current printing location.
-</div>
-</div>
-</td>
-</tr>
-<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54395"></span>54395</td>
 <td class="instruction">CALL 3545</td>
-<td class="comment-1" rowspan="1">Call <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/3545.html">CL_SET</a>.</td>
+<td class="comment-1" rowspan="1">Set the print position using <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/3545.html">CL_SET</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54398"></span>54398</td>
 <td class="instruction">POP DE</td>
-<td class="comment-1" rowspan="1">Restore the sprite height/ width from the stack, they're used here as loop counters.</td>
+<td class="comment-1" rowspan="1">Restore the height/ width from the stack.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="54399"></span>
 <div class="comments">
 <div class="paragraph">
-Action this sprite ID (+1 and print it to the screen buffer).
+For each tile in the row.
 </div>
 </div>
 </td>
@@ -263,7 +266,7 @@ Action this sprite ID (+1 and print it to the screen buffer).
 <td class="asm-label">GoldfishGame_PrintSprite_PrintUDG</td>
 <td class="address-2"><span id="54399"></span>54399</td>
 <td class="instruction">LD A,(56124)</td>
-<td class="comment-1" rowspan="3">Increment *<a href="56124.html">GoldfishGame_TempSpriteID</a> by one.</td>
+<td class="comment-1" rowspan="3">Move *<a href="56124.html">GoldfishGame_TempSpriteID</a> on to the next tile.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -279,13 +282,13 @@ Action this sprite ID (+1 and print it to the screen buffer).
 <td class="asm-label"></td>
 <td class="address-1"><span id="54406"></span>54406</td>
 <td class="instruction">CALL <a href="54099.html">GoldfishGame_PrintColourUDG</a></td>
-<td class="comment-1" rowspan="1">Print this colour UDG using <a href="54099.html">GoldfishGame_PrintColourUDG</a>.</td>
+<td class="comment-1" rowspan="1">Print the tile using <a href="54099.html">GoldfishGame_PrintColourUDG</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54409"></span>54409</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="3">Call <a href="54368.html#54428">GoldfishGame_PrintSprite_SkipColumn</a> if the print column is the right-edge column (2).</td>
+<td class="comment-1" rowspan="3">Call <a href="54368.html#54428">GoldfishGame_PrintSprite_SkipColumn</a> if this is the right-hand column of the screen (2).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -298,39 +301,28 @@ Action this sprite ID (+1 and print it to the screen buffer).
 <td class="instruction">CALL Z,<a href="54368.html#54428">GoldfishGame_PrintSprite_SkipColumn</a></td>
 </tr>
 <tr>
-<td class="routine-comment" colspan="5">
-<span id="54415"></span>
-<div class="comments">
-<div class="paragraph">
-Keep track of where we're printing to on the screen.
-</div>
-</div>
-</td>
-</tr>
-<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54415"></span>54415</td>
 <td class="instruction">DEC C</td>
-<td class="comment-1" rowspan="1">Move right one character block.</td>
+<td class="comment-1" rowspan="1">Move one column right.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54416"></span>54416</td>
 <td class="instruction">DEC E</td>
-<td class="comment-1" rowspan="1">Decrease the sprite width counter by one.</td>
+<td class="comment-1" rowspan="2">Decrease the tile counter by one and loop back to <a href="54368.html#54399">GoldfishGame_PrintSprite_PrintUDG</a> until the row is finished.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54417"></span>54417</td>
 <td class="instruction">JR NZ,<a href="54368.html#54399">GoldfishGame_PrintSprite_PrintUDG</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="54368.html#54399">GoldfishGame_PrintSprite_PrintUDG</a> until the sprite width counter is zero.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="54419"></span>
 <div class="comments">
 <div class="paragraph">
-A row of the sprite has been printed, so restore the screen position and move onto the next line.
+This row is finished, so move on to the next one.
 </div>
 </div>
 </td>
@@ -339,38 +331,36 @@ A row of the sprite has been printed, so restore the screen position and move on
 <td class="asm-label"></td>
 <td class="address-1"><span id="54419"></span>54419</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="1">Restore the current print co-ordinates from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the print co-ordinates from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54420"></span>54420</td>
 <td class="instruction">DEC D</td>
-<td class="comment-1" rowspan="1">Decrease the sprite height counter by one.</td>
+<td class="comment-1" rowspan="2">Decrease the row counter by one and jump to <a href="54368.html#54426">GoldfishGame_PrintSprite_Return</a> if every row is finished.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54421"></span>54421</td>
 <td class="instruction">JR Z,<a href="54368.html#54426">GoldfishGame_PrintSprite_Return</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="54368.html#54426">GoldfishGame_PrintSprite_Return</a> if the whole sprite has now finished printing.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54423"></span>54423</td>
 <td class="instruction">DEC B</td>
-<td class="comment-1" rowspan="1">Move down one row.</td>
+<td class="comment-1" rowspan="2">Move one row down and loop back to <a href="54368.html#54377">GoldfishGame_PrintSprite_Loop</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54424"></span>54424</td>
 <td class="instruction">JR <a href="54368.html#54377">GoldfishGame_PrintSprite_Loop</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="54368.html#54377">GoldfishGame_PrintSprite_Loop</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="54426"></span>
 <div class="comments">
 <div class="paragraph">
-Housekeeping, and return.
+The sprite is finished, so tidy up and return.
 </div>
 </div>
 </td>
@@ -401,7 +391,7 @@ The print column has reached the right-hand screen edge; skip the rest of this r
 <td class="asm-label">GoldfishGame_PrintSprite_SkipColumn</td>
 <td class="address-2"><span id="54428"></span>54428</td>
 <td class="instruction">DEC E</td>
-<td class="comment-1" rowspan="3">Test whether this is the last remaining tile.</td>
+<td class="comment-1" rowspan="3">Test whether this is the last tile in the row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -417,7 +407,7 @@ The print column has reached the right-hand screen edge; skip the rest of this r
 <td class="asm-label"></td>
 <td class="address-1"><span id="54431"></span>54431</td>
 <td class="instruction">LD A,(56124)</td>
-<td class="comment-1" rowspan="3">Advance the sprite ID past the tile being skipped.</td>
+<td class="comment-1" rowspan="3">Move *<a href="56124.html">GoldfishGame_TempSpriteID</a> past the tile being skipped.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -444,7 +434,7 @@ The print column has reached the right-hand screen edge; skip the rest of this r
 <td class="asm-label"></td>
 <td class="address-1"><span id="54440"></span>54440</td>
 <td class="instruction">DEC E</td>
-<td class="comment-1" rowspan="2">Skip one remaining tile and loop back to <a href="54368.html#54428">GoldfishGame_PrintSprite_SkipColumn</a>.</td>
+<td class="comment-1" rowspan="2">Decrease the tile counter by one and loop back to <a href="54368.html#54428">GoldfishGame_PrintSprite_SkipColumn</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -456,7 +446,13 @@ The print column has reached the right-hand screen edge; skip the rest of this r
 <span id="54443"></span>
 <div class="comments">
 <div class="paragraph">
-Try to discover the printable part of the sprite.
+The sprite starts off the left of the screen, so skip a tile and move one column to the right.
+</div>
+<div class="paragraph">
+The test at the end looks like a mistake, as it's the wrong way round: the tile is printed if it's still off the screen, and skipped if it isn't. The same code in <a href="54855.html">GoldfishGame_PrintShiftedSprite</a> does the opposite.
+</div>
+<div class="paragraph">
+The player never sees this, as the test is never reached. The only thing printed here from off the left of the screen is the trail behind a sea creature. It's one tile wide, so the routine has already finished by then.
 </div>
 </div>
 </td>
@@ -465,7 +461,7 @@ Try to discover the printable part of the sprite.
 <td class="asm-label">GoldfishGame_FindViewableSprite</td>
 <td class="address-2"><span id="54443"></span>54443</td>
 <td class="instruction">LD A,(56124)</td>
-<td class="comment-1" rowspan="3">Increment *<a href="56124.html">GoldfishGame_TempSpriteID</a> by one.</td>
+<td class="comment-1" rowspan="3">Move *<a href="56124.html">GoldfishGame_TempSpriteID</a> past the tile being skipped.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -481,25 +477,24 @@ Try to discover the printable part of the sprite.
 <td class="asm-label"></td>
 <td class="address-1"><span id="54450"></span>54450</td>
 <td class="instruction">DEC E</td>
-<td class="comment-1" rowspan="1">Decrease the sprite width counter by one.</td>
+<td class="comment-1" rowspan="2">Decrease the tile counter by one and jump to <a href="54368.html#54426">GoldfishGame_PrintSprite_Return</a> if there are none left.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54451"></span>54451</td>
 <td class="instruction">JP Z,<a href="54368.html#54426">GoldfishGame_PrintSprite_Return</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="54368.html#54426">GoldfishGame_PrintSprite_Return</a> if the sprite width counter is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54454"></span>54454</td>
 <td class="instruction">DEC C</td>
-<td class="comment-1" rowspan="1">Move right one character block.</td>
+<td class="comment-1" rowspan="1">Move one column right.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54455"></span>54455</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="3">Jump to <a href="54368.html#54393">GoldfishGame_PrintSprite_At</a> if <span class="register">C</span> is higher than 34.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="54368.html#54393">GoldfishGame_PrintSprite_At</a> to print the tile if this column is still off the left of the screen.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -515,7 +510,7 @@ Try to discover the printable part of the sprite.
 <td class="asm-label"></td>
 <td class="address-1"><span id="54460"></span>54460</td>
 <td class="instruction">JR <a href="54368.html#54443">GoldfishGame_FindViewableSprite</a></td>
-<td class="comment-1" rowspan="1">Keep looping back to <a href="54368.html#54443">GoldfishGame_FindViewableSprite</a> until we either return if this is invalid, or find a printable part of the sprite.</td>
+<td class="comment-1" rowspan="1">Otherwise, loop back to <a href="54368.html#54443">GoldfishGame_FindViewableSprite</a> and skip another tile.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -530,8 +525,8 @@ Next: <a href="54462.html">54462</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/D460.html">Switch to hexadecimal</a>.</div>

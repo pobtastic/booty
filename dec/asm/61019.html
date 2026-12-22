@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -99,7 +99,10 @@ Next: <a href="61094.html">61094</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="58123.html">PlayerControls_Kempston</a> and <a href="60725.html">PlayerControls</a>.
+Used by the routines at <a href="58123.html">Player_Controls_Kempston</a> and <a href="60725.html">Player_Controls</a>.
+</div>
+<div class="paragraph">
+Checks if the player is standing at a door, and moves them to the room it leads to.
 </div>
 </div>
 </td>
@@ -108,13 +111,13 @@ Used by the routines at <a href="58123.html">PlayerControls_Kempston</a> and <a 
 <td class="asm-label">Handler_Doors</td>
 <td class="address-2"><span id="61019"></span>61019</td>
 <td class="instruction">LD IX,(23510)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at *<a href="23510.html">ReferenceDoors</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at *<a href="23510.html">Reference_Doors</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="61023"></span>61023</td>
 <td class="instruction">LD BC,(62001)</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=*<a href="62001.html">TablePlayerAttributes</a> (player column and row).</td>
+<td class="comment-1" rowspan="1"><span class="register">BC</span>=*<a href="62001.html">Table_PlayerAttributes</a> (player column and row).</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -172,7 +175,7 @@ Simple collision detection.
 <td class="asm-label"></td>
 <td class="address-1"><span id="61038"></span>61038</td>
 <td class="instruction">LD A,(IX+1)</td>
-<td class="comment-1" rowspan="4">Jump to <a href="61019.html#61052">FoundDoorMatch</a> if the player is on the row below this door.</td>
+<td class="comment-1" rowspan="4">Jump to <a href="61019.html#61052">Handler_Doors_FoundMatch</a> if the player is on the row below this door.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -187,7 +190,7 @@ Simple collision detection.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="61043"></span>61043</td>
-<td class="instruction">JR Z,<a href="61019.html#61052">FoundDoorMatch</a></td>
+<td class="instruction">JR Z,<a href="61019.html#61052">Handler_Doors_FoundMatch</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -221,13 +224,16 @@ No match; try the next four-byte door entry.
 <span id="61052"></span>
 <div class="comments">
 <div class="paragraph">
-We found a matching door. Check if it's the "bad door" (the CYAN door in <a href="50420.html">room #10</a>); else change room.
+We found a matching door. Check if it's the "bad door" (the 
+
+
+CYAN door in <a href="50420.html">room #10</a>); else change room.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">FoundDoorMatch</td>
+<td class="asm-label">Handler_Doors_FoundMatch</td>
 <td class="address-2"><span id="61052"></span>61052</td>
 <td class="instruction">LD A,(IX+3)</td>
 <td class="comment-1" rowspan="3">Call <a href="58209.html">Handler_BadDoor</a> if this door's destination room is 21.</td>
@@ -247,26 +253,29 @@ We found a matching door. Check if it's the "bad door" (the CYAN door in <a href
 <span id="61060"></span>
 <div class="comments">
 <div class="paragraph">
-This entry point is used by the routine at <a href="57000.html">InitialiseGame</a>.
+This entry point is used by the routine at <a href="57000.html">Initialise_Game</a>.
+</div>
+<div class="paragraph">
+Also used by demo mode, to jump to a random room.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">ChangeRoom</td>
+<td class="asm-label">Change_Room</td>
 <td class="address-2"><span id="61060"></span>61060</td>
 <td class="instruction">LD (23507),A</td>
-<td class="comment-1" rowspan="1">Write the destination room to *<a href="23507.html">CurrentRoom</a>.</td>
+<td class="comment-1" rowspan="1">Write the destination room to *<a href="23507.html">Current_Room</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="61063"></span>61063</td>
 <td class="instruction">LD A,0</td>
 <td class="comment-1" rowspan="5">Write 0 to: <ul class="">
-<li>*<a href="62001.html#62017">PlayerKeyHeld</a></li>
-<li>*<a href="62171.html">TableBombSparks</a></li>
-<li>*<a href="58479.html#58489">TableBomb_Flag</a></li>
-<li>*<a href="62236.html">TableAnimalAttributes</a></li>
+<li>*<a href="62001.html#62017">Player_KeyHeld</a></li>
+<li>*<a href="62171.html">Table_BombSparks</a></li>
+<li>*<a href="58479.html#58489">Table_Bomb_Flag</a></li>
+<li>*<a href="62236.html">Table_AnimalAttributes</a></li>
 </ul></td>
 </tr>
 <tr>
@@ -293,7 +302,7 @@ This entry point is used by the routine at <a href="57000.html">InitialiseGame</
 <td class="asm-label"></td>
 <td class="address-1"><span id="61077"></span>61077</td>
 <td class="instruction">LD A,1</td>
-<td class="comment-1" rowspan="2">Set *<a href="62001.html#62018">PlayerActionState</a> to emerging from a door.</td>
+<td class="comment-1" rowspan="2">Set *<a href="62001.html#62018">Player_ActionState</a> to emerging from a door.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -317,7 +326,7 @@ This ensures the player appears to be emerging from the door.
 <td class="asm-label"></td>
 <td class="address-1"><span id="61082"></span>61082</td>
 <td class="instruction">LD A,152</td>
-<td class="comment-1" rowspan="2">Write <a href="35448.html#36408">152</a> to *<a href="62001.html#62007">PlayerSpriteID</a>.</td>
+<td class="comment-1" rowspan="2">Write <a href="35448.html#36408">152</a> to *<a href="62001.html#62007">Player_SpriteID</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -337,14 +346,14 @@ This also draws the new room to the screen.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="61087"></span>61087</td>
-<td class="instruction">CALL <a href="57513.html">PrintStatusBar</a></td>
-<td class="comment-1" rowspan="1">Call <a href="57513.html">PrintStatusBar</a>.</td>
+<td class="instruction">CALL <a href="57513.html">Print_StatusBar</a></td>
+<td class="comment-1" rowspan="1">Call <a href="57513.html">Print_StatusBar</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="61090"></span>61090</td>
-<td class="instruction">CALL <a href="57432.html">ResetSoundFlags</a></td>
-<td class="comment-1" rowspan="1">Call <a href="57432.html">ResetSoundFlags</a>.</td>
+<td class="instruction">CALL <a href="57432.html">Reset_SoundFlags</a></td>
+<td class="comment-1" rowspan="1">Call <a href="57432.html">Reset_SoundFlags</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -365,8 +374,8 @@ Next: <a href="61094.html">61094</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/EE5B.html">Switch to hexadecimal</a>.</div>

@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -99,7 +99,7 @@ Next: <a href="60815.html">60815</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="60725.html">PlayerControls</a>.
+Used by the routine at <a href="60725.html">Player_Controls</a>.
 </div>
 </div>
 </td>
@@ -109,7 +109,7 @@ Used by the routine at <a href="60725.html">PlayerControls</a>.
 <span id="60797"></span>
 <div class="comments">
 <div class="paragraph">
-A clone in functionality of <a href="54704.html">ToggleMusic</a>, just the check is the opposite way round and we return instead of jumping.
+A clone in functionality of <a href="54704.html">Toggle_Music</a>, just the check is the opposite way round and we return instead of jumping.
 </div>
 </div>
 </td>
@@ -118,7 +118,7 @@ A clone in functionality of <a href="54704.html">ToggleMusic</a>, just the check
 <td class="asm-label">InGame_ToggleMusic</td>
 <td class="address-2"><span id="60797"></span>60797</td>
 <td class="instruction">LD A,(65528)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="60797.html#60810">ToggleMusicOff</a> if *<a href="65528.html">MusicOnOff</a> is equal to 1.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="60797.html#60810">InGame_ToggleMusic_Off</a> if *<a href="65528.html">Music_OnOff</a> is equal to 1.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -128,13 +128,13 @@ A clone in functionality of <a href="54704.html">ToggleMusic</a>, just the check
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60802"></span>60802</td>
-<td class="instruction">JR Z,<a href="60797.html#60810">ToggleMusicOff</a></td>
+<td class="instruction">JR Z,<a href="60797.html#60810">InGame_ToggleMusic_Off</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60804"></span>60804</td>
 <td class="instruction">LD A,1</td>
-<td class="comment-1" rowspan="2">Write ON (1) to *<a href="65528.html">MusicOnOff</a>.</td>
+<td class="comment-1" rowspan="2">Write ON (1) to *<a href="65528.html">Music_OnOff</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -148,10 +148,20 @@ A clone in functionality of <a href="54704.html">ToggleMusic</a>, just the check
 <td class="comment-1" rowspan="1">Return.</td>
 </tr>
 <tr>
-<td class="asm-label">ToggleMusicOff</td>
+<td class="routine-comment" colspan="5">
+<span id="60810"></span>
+<div class="comments">
+<div class="paragraph">
+The music is on, so turn it off.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">InGame_ToggleMusic_Off</td>
 <td class="address-2"><span id="60810"></span>60810</td>
 <td class="instruction">XOR A</td>
-<td class="comment-1" rowspan="2">Write OFF (0) to *<a href="65528.html">MusicOnOff</a>.</td>
+<td class="comment-1" rowspan="2">Write OFF (0) to *<a href="65528.html">Music_OnOff</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -177,8 +187,8 @@ Next: <a href="60815.html">60815</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/ED7D.html">Switch to hexadecimal</a>.</div>

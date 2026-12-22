@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -99,7 +99,10 @@ Next: <a href="E6BC.html">E6BC</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="DEA8.html">InitialiseGame</a>.
+Used by the routine at <a href="DEA8.html">Initialise_Game</a>.
+</div>
+<div class="paragraph">
+Checks if the player is touching an item, and collects it if so. This might also set off a bomb, see <a href="E3C2.html">Controller_BombCheck</a>.
 </div>
 </div>
 </td>
@@ -108,7 +111,7 @@ Used by the routine at <a href="DEA8.html">InitialiseGame</a>.
 <td class="asm-label">Handler_Items</td>
 <td class="address-2"><span id="e5f4"></span>E5F4</td>
 <td class="instruction">LD IX,($5BE0)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at *<a href="5BE0.html">ReferenceItems</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at *<a href="5BE0.html">Reference_Items</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -168,13 +171,13 @@ Walk the item table looking for one the player is standing on.
 <td class="asm-label"></td>
 <td class="address-1"><span id="e609"></span>E609</td>
 <td class="instruction">LD A,($F232)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="F231.html#f232">PlayerVerticalCoordinate</a>.</td>
+<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="F231.html#f232">Player_VerticalCoordinate</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e60c"></span>E60C</td>
 <td class="instruction">DEC A</td>
-<td class="comment-1" rowspan="1">Move one row up to the player's feet.</td>
+<td class="comment-1" rowspan="1">Move one row down to line up with the item's top row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -191,7 +194,7 @@ Walk the item table looking for one the player is standing on.
 <td class="asm-label"></td>
 <td class="address-1"><span id="e610"></span>E610</td>
 <td class="instruction">LD A,($F231)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="F231.html">TablePlayerAttributes</a>.</td>
+<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="F231.html">Table_PlayerAttributes</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -216,6 +219,16 @@ Walk the item table looking for one the player is standing on.
 <td class="instruction">JR Z,<a href="E5F4.html#e621">Item_Collected</a></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="e61a"></span>
+<div class="comments">
+<div class="paragraph">
+The player is not touching this item, so try the next one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Handler_Items_Next</td>
 <td class="address-2"><span id="e61a"></span>E61A</td>
 <td class="instruction">LD DE,$0007</td>
@@ -231,6 +244,16 @@ Walk the item table looking for one the player is standing on.
 <td class="address-1"><span id="e61f"></span>E61F</td>
 <td class="instruction">JR <a href="E5F4.html#e5f8">Handler_Items_Loop</a></td>
 <td class="comment-1" rowspan="1">Jump to <a href="E5F4.html#e5f8">Handler_Items_Loop</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e621"></span>
+<div class="comments">
+<div class="paragraph">
+The player is touching this item, so collect it.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Item_Collected</td>
@@ -275,7 +298,7 @@ Walk the item table looking for one the player is standing on.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e630"></span>E630</td>
-<td class="instruction">CALL <a href="E72F.html">WriteGameSpriteBuffer</a></td>
+<td class="instruction">CALL <a href="E72F.html">Write_GameSpriteBuffer</a></td>
 <td class="comment-1" rowspan="1">Blank the item in the game sprite buffer.</td>
 </tr>
 <tr>
@@ -310,7 +333,7 @@ Walk the item table looking for one the player is standing on.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e63f"></span>E63F</td>
-<td class="instruction">CALL <a href="EA93.html">PrintSprite</a></td>
+<td class="instruction">CALL <a href="EA93.html">Print_Sprite</a></td>
 <td class="comment-1" rowspan="1">Print the blank over the item.</td>
 </tr>
 <tr>
@@ -323,7 +346,10 @@ Walk the item table looking for one the player is standing on.
 <td class="asm-label"></td>
 <td class="address-1"><span id="e646"></span>E646</td>
 <td class="instruction">LD A,$10</td>
-<td class="comment-1" rowspan="4">Set INK: YELLOW (06).</td>
+<td class="comment-1" rowspan="4">Set INK to 
+
+
+YELLOW.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -344,7 +370,7 @@ Walk the item table looking for one the player is standing on.
 <td class="asm-label"></td>
 <td class="address-1"><span id="e64c"></span>E64C</td>
 <td class="instruction">LD A,$11</td>
-<td class="comment-1" rowspan="4">Set PAPER: *<a href="5BD0.html">Active_BorderColour</a>.</td>
+<td class="comment-1" rowspan="4">Set PAPER to *<a href="5BD0.html">Active_BorderColour</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -402,7 +428,7 @@ Restore the default ZX Spectrum font.
 <td class="asm-label"></td>
 <td class="address-1"><span id="e660"></span>E660</td>
 <td class="instruction">LD BC,($5BF4)</td>
-<td class="comment-1" rowspan="3">Increment *<a href="5BF4.html">PlayerBooty</a> by one.</td>
+<td class="comment-1" rowspan="3">Increment *<a href="5BF4.html">Player_Booty</a> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -440,7 +466,7 @@ Restore the default ZX Spectrum font.
 <td class="asm-label"></td>
 <td class="address-1"><span id="e673"></span>E673</td>
 <td class="instruction">LD BC,($5BF2)</td>
-<td class="comment-1" rowspan="3">Decrease *<a href="5BF2.html">PlayerTreasure</a> by one.</td>
+<td class="comment-1" rowspan="3">Decrease *<a href="5BF2.html">Player_Treasure</a> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -456,7 +482,7 @@ Restore the default ZX Spectrum font.
 <td class="asm-label"></td>
 <td class="address-1"><span id="e67c"></span>E67C</td>
 <td class="instruction">LD A,B</td>
-<td class="comment-1" rowspan="3">Jump to <a href="E5F4.html#e699">Item_Collected_TestTreasure</a> if the remaining treasure is not 32.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="E5F4.html#e699">Item_Collected_TestTreasure</a> if the remaining treasure is not 0032.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -488,7 +514,7 @@ Restore the default ZX Spectrum font.
 <td class="asm-label"></td>
 <td class="address-1"><span id="e686"></span>E686</td>
 <td class="instruction">LD A,($5BD3)</td>
-<td class="comment-1" rowspan="2">Record the current room in *<a href="5BFC.html">GoldenKeyRoom</a>.</td>
+<td class="comment-1" rowspan="2">Record the current room in *<a href="5BFC.html">GoldenKey_Room</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -499,7 +525,7 @@ Restore the default ZX Spectrum font.
 <td class="asm-label"></td>
 <td class="address-1"><span id="e68c"></span>E68C</td>
 <td class="instruction">LD A,(IX+$00)</td>
-<td class="comment-1" rowspan="2">Record this item's column in *<a href="5BFD.html">PositionGoldenKey</a>.</td>
+<td class="comment-1" rowspan="2">Record this item's column in *<a href="5BFD.html">Position_GoldenKey</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -516,13 +542,23 @@ Restore the default ZX Spectrum font.
 <td class="asm-label"></td>
 <td class="address-1"><span id="e695"></span>E695</td>
 <td class="instruction">INC A</td>
-<td class="comment-1" rowspan="1">Move one row down for the golden-key position.</td>
+<td class="comment-1" rowspan="1">Move one row up for the golden-key position.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e696"></span>E696</td>
 <td class="instruction">LD ($5BFE),A</td>
-<td class="comment-1" rowspan="1">Write it to *<a href="5BFD.html#5bfe">PositionGoldenKey_Vertical</a>.</td>
+<td class="comment-1" rowspan="1">Write it to *<a href="5BFD.html#5bfe">Position_GoldenKey_Vertical</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e699"></span>
+<div class="comments">
+<div class="paragraph">
+The Golden Key only appears once there is no treasure left.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Item_Collected_TestTreasure</td>
@@ -556,8 +592,8 @@ Restore the default ZX Spectrum font.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e6a2"></span>E6A2</td>
-<td class="instruction">CALL <a href="E6DC.html">PrintColourCharacter</a></td>
-<td class="comment-1" rowspan="1">Call <a href="E6DC.html">PrintColourCharacter</a>.</td>
+<td class="instruction">CALL <a href="E6DC.html">Print_ColourCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="E6DC.html">Print_ColourCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -575,7 +611,7 @@ Restore the default ZX Spectrum font.
 <td class="asm-label"></td>
 <td class="address-1"><span id="e6a7"></span>E6A7</td>
 <td class="instruction">LD A,$2D</td>
-<td class="comment-1" rowspan="2">Start *<a href="5BFF.html">TimerGoldenKey</a> at 2D seconds.</td>
+<td class="comment-1" rowspan="2">Start *<a href="5BFF.html">Timer_GoldenKey</a> at 2D seconds.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -586,7 +622,7 @@ Restore the default ZX Spectrum font.
 <td class="asm-label"></td>
 <td class="address-1"><span id="e6ac"></span>E6AC</td>
 <td class="instruction">LD BC,$0014</td>
-<td class="comment-1" rowspan="2">Write the golden-key frame skip to *<a href="5BFA.html">TimerGoldenKey_FrameSkip</a>.</td>
+<td class="comment-1" rowspan="2">Write the golden-key frame skip to *<a href="5BFA.html">Timer_GoldenKey_FrameSkip</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -617,8 +653,8 @@ Restore the default ZX Spectrum font.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e6b9"></span>E6B9</td>
-<td class="instruction">JP <a href="E0A9.html#e0f7">PrintFindTheGoldKey</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="E0A9.html#e0f7">PrintFindTheGoldKey</a>.</td>
+<td class="instruction">JP <a href="E0A9.html#e0f7">Print_FindTheGoldKey</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="E0A9.html#e0f7">Print_FindTheGoldKey</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -633,8 +669,8 @@ Next: <a href="E6BC.html">E6BC</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/58868.html">Switch to decimal</a>.</div>

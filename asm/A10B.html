@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-b">
 <table class="header">
@@ -93,16 +93,16 @@ Next: <a href="A16C.html">A16C</a>
 </td>
 </tr>
 </table>
-<div class="description">A10B: Walk Mask Sources</div>
+<div class="description">A10B: Working Shift Buffer: Walk Masks</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Leftover assembler listing. <a href="EBD8.html">Handler_Player</a> copies *<a href="A10B.html">WalkMaskSources</a>, *<a href="A10B.html#a12b">WalkMaskSources_Middle</a> and *<a href="A10B.html#a14b">WalkMaskSources_Right</a> into <a href="F32C.html">PlayerCollisionMasks</a> as the player's walk collision masks.
+The rest of the workspace at <a href="A0EC.html">Working_Shift_Buffer</a>. The text here is leftover from an assembler listing, and is overwritten as soon as a sprite is printed.
 </div>
 <div class="paragraph">
-Used by the routine at <a href="EBD8.html">Handler_Player</a>.
+After printing the player, <a href="EBD8.html">Handler_Player</a> copies the bottom pixel row of each shifted sprite column into <a href="F32C.html">Player_CollisionMasks</a>, to use as the walk collision masks.
 </div>
 </div>
 </td>
@@ -112,13 +112,13 @@ Used by the routine at <a href="EBD8.html">Handler_Player</a>.
 <span id="a10b"></span>
 <div class="comments">
 <div class="paragraph">
-Left walk mask (35), copied to <a href="F32C.html">PlayerCollisionMasks</a>.
+Bottom pixel row of the left sprite column, copied to <a href="F32C.html">Player_CollisionMasks</a>.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">WalkMaskSources</td>
+<td class="asm-label">Working_Shift_Buffer_WalkMasks</td>
 <td class="address-1"><span id="a10b"></span>A10B</td>
 <td class="instruction">DEFM "5)"</td>
 <td class="comment-1" rowspan="1">5)</td>
@@ -127,7 +127,7 @@ Left walk mask (35), copied to <a href="F32C.html">PlayerCollisionMasks</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="a10d"></span>A10D</td>
 <td class="instruction">DEFB $0D</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Newline.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -139,7 +139,7 @@ Left walk mask (35), copied to <a href="F32C.html">PlayerCollisionMasks</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="a115"></span>A115</td>
 <td class="instruction">DEFB $0D</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Newline.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -151,7 +151,7 @@ Left walk mask (35), copied to <a href="F32C.html">PlayerCollisionMasks</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="a11a"></span>A11A</td>
 <td class="instruction">DEFB $0D</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Newline.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -163,7 +163,7 @@ Left walk mask (35), copied to <a href="F32C.html">PlayerCollisionMasks</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="a125"></span>A125</td>
 <td class="instruction">DEFB $0D</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Newline.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -175,35 +175,35 @@ Left walk mask (35), copied to <a href="F32C.html">PlayerCollisionMasks</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="a129"></span>A129</td>
 <td class="instruction">DEFB $0D</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Newline.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a12a"></span>A12A</td>
 <td class="instruction">DEFM "R"</td>
-<td class="comment-1" rowspan="1">RET</td>
+<td class="comment-1" rowspan="1">R</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="a12b"></span>
 <div class="comments">
 <div class="paragraph">
-Middle walk mask (45), copied to <a href="F32C.html#f32d">PlayerCollisionMask_Middle</a>.
+Bottom pixel row of the middle sprite column, copied to <a href="F32C.html#f32d">Player_CollisionMask_Middle</a>.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">WalkMaskSources_Middle</td>
+<td class="asm-label">Working_Shift_Buffer_WalkMasks_Middle</td>
 <td class="address-1"><span id="a12b"></span>A12B</td>
-<td class="instruction">DEFB $45,$54</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFM "ET"</td>
+<td class="comment-1" rowspan="1">ET</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a12d"></span>A12D</td>
 <td class="instruction">DEFB $0D</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Newline.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -215,7 +215,7 @@ Middle walk mask (45), copied to <a href="F32C.html#f32d">PlayerCollisionMask_Mi
 <td class="asm-label"></td>
 <td class="address-1"><span id="a132"></span>A132</td>
 <td class="instruction">DEFB $0D</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Newline.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -227,7 +227,7 @@ Middle walk mask (45), copied to <a href="F32C.html#f32d">PlayerCollisionMask_Mi
 <td class="asm-label"></td>
 <td class="address-1"><span id="a13a"></span>A13A</td>
 <td class="instruction">DEFB $0D</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Newline.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -239,35 +239,35 @@ Middle walk mask (45), copied to <a href="F32C.html#f32d">PlayerCollisionMask_Mi
 <td class="asm-label"></td>
 <td class="address-1"><span id="a142"></span>A142</td>
 <td class="instruction">DEFB $0D</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Newline.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a143"></span>A143</td>
 <td class="instruction">DEFM "LD C,(IX"</td>
-<td class="comment-1" rowspan="1">LD C,(IX+13)</td>
+<td class="comment-1" rowspan="1">LD C,(IX</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="a14b"></span>
 <div class="comments">
 <div class="paragraph">
-Right walk mask (2B), copied to <a href="F32C.html#f32e">PlayerCollisionMask_Right</a>.
+Bottom pixel row of the right sprite column, copied to <a href="F32C.html#f32e">Player_CollisionMask_Right</a>.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">WalkMaskSources_Right</td>
+<td class="asm-label">Working_Shift_Buffer_WalkMasks_Right</td>
 <td class="address-1"><span id="a14b"></span>A14B</td>
-<td class="instruction">DEFB $2B,$31,$33,$29</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFM "+13)"</td>
+<td class="comment-1" rowspan="1">+13)</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a14f"></span>A14F</td>
 <td class="instruction">DEFB $0D</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Newline.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -279,7 +279,7 @@ Right walk mask (2B), copied to <a href="F32C.html#f32e">PlayerCollisionMask_Rig
 <td class="asm-label"></td>
 <td class="address-1"><span id="a15c"></span>A15C</td>
 <td class="instruction">DEFB $0D</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Newline.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -291,7 +291,7 @@ Right walk mask (2B), copied to <a href="F32C.html#f32e">PlayerCollisionMask_Rig
 <td class="asm-label"></td>
 <td class="address-1"><span id="a168"></span>A168</td>
 <td class="instruction">DEFB $0D</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Newline.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -312,8 +312,8 @@ Next: <a href="A16C.html">A16C</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/41227.html">Switch to decimal</a>.</div>

@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -99,7 +99,10 @@ Next: <a href="EE08.html">EE08</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="E30B.html">PlayerControls_Kempston</a> and <a href="ED35.html">PlayerControls</a>.
+Used by the routines at <a href="E30B.html">Player_Controls_Kempston</a> and <a href="ED35.html">Player_Controls</a>.
+</div>
+<div class="paragraph">
+Moves the player down a ladder, if they're standing on one.
 </div>
 </div>
 <table class="input">
@@ -108,7 +111,7 @@ Used by the routines at <a href="E30B.html">PlayerControls_Kempston</a> and <a h
 </tr>
 <tr>
 <td class="register">IX</td>
-<td class="register-desc">On entry will be set to <a href="F231.html">TablePlayerAttributes</a></td>
+<td class="register-desc">On entry will be set to <a href="F231.html">Table_PlayerAttributes</a></td>
 </tr>
 </table>
 </td>
@@ -117,7 +120,7 @@ Used by the routines at <a href="E30B.html">PlayerControls_Kempston</a> and <a h
 <td class="asm-label">Handler_LaddersDescending</td>
 <td class="address-2"><span id="ed9a"></span>ED9A</td>
 <td class="instruction">LD A,(IX+$11)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="ED9A.html#eded">Handler_LaddersDescending_AlreadyOnLadder</a> if *<a href="F231.html#f242">PlayerActionState</a> is already on a ladder.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="ED9A.html#eded">Handler_LaddersDescending_AlreadyOnLadder</a> if *<a href="F231.html#f242">Player_ActionState</a> is already on a ladder.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -133,19 +136,29 @@ Used by the routines at <a href="E30B.html">PlayerControls_Kempston</a> and <a h
 <td class="asm-label"></td>
 <td class="address-1"><span id="eda1"></span>EDA1</td>
 <td class="instruction">LD C,(IX+$00)</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=*<a href="F231.html">TablePlayerAttributes</a>.</td>
+<td class="comment-1" rowspan="1"><span class="register">C</span>=*<a href="F231.html">Table_PlayerAttributes</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eda4"></span>EDA4</td>
 <td class="instruction">LD B,(IX+$01)</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=*<a href="F231.html#f232">PlayerVerticalCoordinate</a>.</td>
+<td class="comment-1" rowspan="1"><span class="register">B</span>=*<a href="F231.html#f232">Player_VerticalCoordinate</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eda7"></span>EDA7</td>
 <td class="instruction">LD HL,($5BD8)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="5BD8.html">ReferenceLadders</a>.</td>
+<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="5BD8.html">Reference_Ladders</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="edaa"></span>
+<div class="comments">
+<div class="paragraph">
+For each ladder in the room.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Handler_LaddersDescending_Loop</td>
@@ -193,6 +206,16 @@ Used by the routines at <a href="E30B.html">PlayerControls_Kempston</a> and <a h
 <td class="comment-1" rowspan="1">Jump to <a href="ED9A.html#edaa">Handler_LaddersDescending_Loop</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="edb5"></span>
+<div class="comments">
+<div class="paragraph">
+This ladder is in the player's column, so check that they are level with it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Action_LadderDescend</td>
 <td class="address-2"><span id="edb5"></span>EDB5</td>
 <td class="instruction">LD A,(HL)</td>
@@ -202,7 +225,7 @@ Used by the routines at <a href="E30B.html">PlayerControls_Kempston</a> and <a h
 <td class="asm-label"></td>
 <td class="address-1"><span id="edb6"></span>EDB6</td>
 <td class="instruction">DEC A</td>
-<td class="comment-1" rowspan="2">Move two rows up for the bottom bound.</td>
+<td class="comment-1" rowspan="2">Move two rows down for the bottom bound.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -213,7 +236,7 @@ Used by the routines at <a href="E30B.html">PlayerControls_Kempston</a> and <a h
 <td class="asm-label"></td>
 <td class="address-1"><span id="edb8"></span>EDB8</td>
 <td class="instruction">LD (IX+$13),A</td>
-<td class="comment-1" rowspan="1">Write the lower ladder bound to *<a href="F231.html#f244">PlayerLadderBoundLower</a>.</td>
+<td class="comment-1" rowspan="1">Write the lower ladder bound to *<a href="F231.html#f244">Player_LadderBoundLower</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -225,7 +248,7 @@ Used by the routines at <a href="E30B.html">PlayerControls_Kempston</a> and <a h
 <td class="asm-label"></td>
 <td class="address-1"><span id="edbd"></span>EDBD</td>
 <td class="instruction">LD (IX+$12),A</td>
-<td class="comment-1" rowspan="1">Write the upper ladder bound to *<a href="F231.html#f243">PlayerLadderBoundUpper</a>.</td>
+<td class="comment-1" rowspan="1">Write the upper ladder bound to *<a href="F231.html#f243">Player_LadderBoundUpper</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -254,7 +277,7 @@ Used by the routines at <a href="E30B.html">PlayerControls_Kempston</a> and <a h
 <td class="asm-label"></td>
 <td class="address-1"><span id="edc6"></span>EDC6</td>
 <td class="instruction">LD A,(IX+$11)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="ED9A.html#edd5">AnimateDescending</a> if *<a href="F231.html#f242">PlayerActionState</a> is already on a ladder.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="ED9A.html#edd5">Animate_Descending</a> if *<a href="F231.html#f242">Player_ActionState</a> is already on a ladder.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -264,14 +287,14 @@ Used by the routines at <a href="E30B.html">PlayerControls_Kempston</a> and <a h
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="edcb"></span>EDCB</td>
-<td class="instruction">JR Z,<a href="ED9A.html#edd5">AnimateDescending</a></td>
+<td class="instruction">JR Z,<a href="ED9A.html#edd5">Animate_Descending</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="edcd"></span>
 <div class="comments">
 <div class="paragraph">
-Write the frame before the climb-down sprite we actually want (<a href="8A78.html#8d78">80</a>) to *<a href="F231.html#f237">PlayerSpriteID</a>. The next step adds 06 so the first drawn frame is correct.
+Write the frame before the climb-down sprite we actually want (<a href="8A78.html#8d78">80</a>) to *<a href="F231.html#f237">Player_SpriteID</a>. The next step adds 06, so the first drawn frame is correct.
 </div>
 </div>
 </td>
@@ -280,19 +303,29 @@ Write the frame before the climb-down sprite we actually want (<a href="8A78.htm
 <td class="asm-label"></td>
 <td class="address-1"><span id="edcd"></span>EDCD</td>
 <td class="instruction">LD (IX+$06),$7A</td>
-<td class="comment-1" rowspan="1">Write <a href="8A78.html#8d48">7A</a> to *<a href="F231.html#f237">PlayerSpriteID</a>.</td>
+<td class="comment-1" rowspan="1">Write <a href="8A78.html#8d48">7A</a> to *<a href="F231.html#f237">Player_SpriteID</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="edd1"></span>EDD1</td>
 <td class="instruction">LD (IX+$11),$03</td>
-<td class="comment-1" rowspan="1">Set *<a href="F231.html#f242">PlayerActionState</a> to on a ladder.</td>
+<td class="comment-1" rowspan="1">Set *<a href="F231.html#f242">Player_ActionState</a> to on a ladder.</td>
 </tr>
 <tr>
-<td class="asm-label">AnimateDescending</td>
+<td class="routine-comment" colspan="5">
+<span id="edd5"></span>
+<div class="comments">
+<div class="paragraph">
+Climb down the ladder.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Animate_Descending</td>
 <td class="address-2"><span id="edd5"></span>EDD5</td>
 <td class="instruction">LD A,(IX+$06)</td>
-<td class="comment-1" rowspan="3">Advance *<a href="F231.html#f237">PlayerSpriteID</a> by one climb-down frame.</td>
+<td class="comment-1" rowspan="3">Advance *<a href="F231.html#f237">Player_SpriteID</a> by one climb-down frame.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -308,12 +341,12 @@ Write the frame before the climb-down sprite we actually want (<a href="8A78.htm
 <td class="asm-label"></td>
 <td class="address-1"><span id="eddd"></span>EDDD</td>
 <td class="instruction">CP $98</td>
-<td class="comment-1" rowspan="2">Jump to <a href="ED9A.html#ede5">SkipResetDescendingFrame</a> if the climb-down frames have not wrapped (frame <a href="8A78.html#8e38">98</a> begins the next animation).</td>
+<td class="comment-1" rowspan="2">Jump to <a href="ED9A.html#ede5">Animate_Descending_SkipReset</a> if the climb-down frames have not wrapped (frame <a href="8A78.html#8e38">98</a> begins the next animation).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eddf"></span>EDDF</td>
-<td class="instruction">JR NZ,<a href="ED9A.html#ede5">SkipResetDescendingFrame</a></td>
+<td class="instruction">JR NZ,<a href="ED9A.html#ede5">Animate_Descending_SkipReset</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -329,19 +362,19 @@ Reset the climbing-down player sprite to the first frame.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ede1"></span>EDE1</td>
 <td class="instruction">LD (IX+$06),$80</td>
-<td class="comment-1" rowspan="1">Write <a href="8A78.html#8d78">80</a> to *<a href="F231.html#f237">PlayerSpriteID</a>.</td>
+<td class="comment-1" rowspan="1">Write <a href="8A78.html#8d78">80</a> to *<a href="F231.html#f237">Player_SpriteID</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">SkipResetDescendingFrame</td>
+<td class="asm-label">Animate_Descending_SkipReset</td>
 <td class="address-2"><span id="ede5"></span>EDE5</td>
 <td class="instruction">DEC (IX+$05)</td>
-<td class="comment-1" rowspan="1">Set *<a href="F231.html#f236">PlayerVerticalMovement</a> to move down.</td>
+<td class="comment-1" rowspan="1">Set *<a href="F231.html#f236">Player_VerticalMovement</a> to move down.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ede8"></span>EDE8</td>
 <td class="instruction">LD (IX+$02),$03</td>
-<td class="comment-1" rowspan="1">Centre *<a href="F231.html#f233">PlayerHorizontalPosition</a> on the ladder.</td>
+<td class="comment-1" rowspan="1">Centre *<a href="F231.html#f233">Player_HorizontalPosition</a> on the ladder.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -363,7 +396,7 @@ Already climbing down; stop at the bottom bound.
 <td class="asm-label">Handler_LaddersDescending_AlreadyOnLadder</td>
 <td class="address-2"><span id="eded"></span>EDED</td>
 <td class="instruction">LD A,(IX+$01)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="ED9A.html#edd5">AnimateDescending</a> if *<a href="F231.html#f232">PlayerVerticalCoordinate</a> has not reached *<a href="F231.html#f244">PlayerLadderBoundLower</a>.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="ED9A.html#edd5">Animate_Descending</a> if *<a href="F231.html#f232">Player_VerticalCoordinate</a> has not reached *<a href="F231.html#f244">Player_LadderBoundLower</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -373,7 +406,7 @@ Already climbing down; stop at the bottom bound.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="edf3"></span>EDF3</td>
-<td class="instruction">JR NZ,<a href="ED9A.html#edd5">AnimateDescending</a></td>
+<td class="instruction">JR NZ,<a href="ED9A.html#edd5">Animate_Descending</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -398,7 +431,7 @@ Already climbing up; stop at the top bound.
 <td class="asm-label">Handler_LaddersAscending_AlreadyOnLadder</td>
 <td class="address-2"><span id="edf6"></span>EDF6</td>
 <td class="instruction">LD A,(IX+$12)</td>
-<td class="comment-1" rowspan="5">Jump to <a href="EE08.html#ee42">AnimateAscending</a> if *<a href="F231.html#f232">PlayerVerticalCoordinate</a> has not reached *<a href="F231.html#f243">PlayerLadderBoundUpper</a>.</td>
+<td class="comment-1" rowspan="5">Jump to <a href="EE08.html#ee42">Animate_Ascending</a> if *<a href="F231.html#f232">Player_VerticalCoordinate</a> has not reached *<a href="F231.html#f243">Player_LadderBoundUpper</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -418,13 +451,13 @@ Already climbing up; stop at the top bound.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="edfe"></span>EDFE</td>
-<td class="instruction">JR NZ,<a href="EE08.html#ee42">AnimateAscending</a></td>
+<td class="instruction">JR NZ,<a href="EE08.html#ee42">Animate_Ascending</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ee00"></span>EE00</td>
 <td class="instruction">LD A,(IX+$03)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="EE08.html#ee42">AnimateAscending</a> if *<a href="F231.html#f234">PlayerVerticalPosition</a> is not 03.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="EE08.html#ee42">Animate_Ascending</a> if *<a href="F231.html#f234">Player_VerticalPosition</a> is not 03.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -434,7 +467,7 @@ Already climbing up; stop at the top bound.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ee05"></span>EE05</td>
-<td class="instruction">JR NZ,<a href="EE08.html#ee42">AnimateAscending</a></td>
+<td class="instruction">JR NZ,<a href="EE08.html#ee42">Animate_Ascending</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -455,8 +488,8 @@ Next: <a href="EE08.html">EE08</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/60826.html">Switch to decimal</a>.</div>

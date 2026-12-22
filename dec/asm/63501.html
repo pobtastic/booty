@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -100,6 +100,9 @@ Next: <a href="63543.html">63543</a>
 <div class="details">
 <div class="paragraph">
 Used by the routine at <a href="65129.html">Handler_Interrupts</a>.
+</div>
+<div class="paragraph">
+Plays the sound for the animal currently on the screen, which is either a rat or a bird.
 </div>
 </div>
 </td>
@@ -145,7 +148,7 @@ Else, generate the "rat" sound.
 <td class="asm-label"></td>
 <td class="address-1"><span id="63512"></span>63512</td>
 <td class="instruction">LD A,(65160)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="65160.html">InterruptCounter</a>.</td>
+<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="65160.html">Interrupt_Counter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -156,8 +159,8 @@ Else, generate the "rat" sound.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="63517"></span>63517</td>
-<td class="instruction">JR NZ,<a href="63501.html#63534">AnimalSounds_HouseKeeping</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="63501.html#63534">AnimalSounds_HouseKeeping</a> if the result is not zero.</td>
+<td class="instruction">JR NZ,<a href="63501.html#63534">Controller_AnimalSounds_Housekeeping</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="63501.html#63534">Controller_AnimalSounds_Housekeeping</a> if the result is not zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -202,8 +205,8 @@ Else, generate the "rat" sound.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="63528"></span>63528</td>
-<td class="instruction">CALL <a href="63048.html">PlayWave1</a></td>
-<td class="comment-1" rowspan="1">Call <a href="63048.html">PlayWave1</a>.</td>
+<td class="instruction">CALL <a href="63048.html">Play_WaveOne</a></td>
+<td class="comment-1" rowspan="1">Call <a href="63048.html">Play_WaveOne</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -228,11 +231,14 @@ Else, generate the "rat" sound.
 <div class="paragraph">
 This entry point is used by the routine at <a href="63543.html">SoundHandler_BirdSound</a>.
 </div>
+<div class="paragraph">
+Leave the interrupt, calling the ROM routine on the way out.
+</div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">AnimalSounds_HouseKeeping</td>
+<td class="asm-label">Controller_AnimalSounds_Housekeeping</td>
 <td class="address-2"><span id="63534"></span>63534</td>
 <td class="instruction">POP AF</td>
 <td class="comment-1" rowspan="2">Restore <span class="register">AF</span> and <span class="register">AF</span> from the stack.</td>
@@ -279,8 +285,8 @@ Next: <a href="63543.html">63543</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/F80D.html">Switch to hexadecimal</a>.</div>

@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -148,7 +148,7 @@ Fetch the current position and apply horizontal movement.
 </td>
 </tr>
 <tr>
-<td class="asm-label">ApplyMovementDeltas</td>
+<td class="asm-label">Apply_MovementDeltas</td>
 <td class="address-2"><span id="61094"></span>61094</td>
 <td class="instruction">LD C,(IX+0)</td>
 <td class="comment-1" rowspan="1"><span class="register">C</span>=horizontal co-ordinate.</td>
@@ -187,23 +187,23 @@ Fetch the current position and apply horizontal movement.
 <td class="asm-label"></td>
 <td class="address-1"><span id="61110"></span>61110</td>
 <td class="instruction">CP 128</td>
-<td class="comment-1" rowspan="2">Jump to <a href="61094.html#61120">ApplyMovementDeltas_StepColumnRight</a> if the offset overflowed (moving right).</td>
+<td class="comment-1" rowspan="2">Jump to <a href="61094.html#61120">Apply_MovementDeltas_StepColumnRight</a> if the offset overflowed (moving right).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="61112"></span>61112</td>
-<td class="instruction">JR NC,<a href="61094.html#61120">ApplyMovementDeltas_StepColumnRight</a></td>
+<td class="instruction">JR NC,<a href="61094.html#61120">Apply_MovementDeltas_StepColumnRight</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="61114"></span>61114</td>
 <td class="instruction">CP 4</td>
-<td class="comment-1" rowspan="2">Jump to <a href="61094.html#61123">ApplyMovementDeltas_StoreHorizontalOffset</a> if the offset is still in-range.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="61094.html#61123">Apply_MovementDeltas_StoreHorizontalOffset</a> if the offset is still in-range.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="61116"></span>61116</td>
-<td class="instruction">JR C,<a href="61094.html#61123">ApplyMovementDeltas_StoreHorizontalOffset</a></td>
+<td class="instruction">JR C,<a href="61094.html#61123">Apply_MovementDeltas_StoreHorizontalOffset</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -217,7 +217,7 @@ Fetch the current position and apply horizontal movement.
 <td class="instruction">INC C</td>
 </tr>
 <tr>
-<td class="asm-label">ApplyMovementDeltas_StepColumnRight</td>
+<td class="asm-label">Apply_MovementDeltas_StepColumnRight</td>
 <td class="address-2"><span id="61120"></span>61120</td>
 <td class="instruction">DEC C</td>
 <td class="comment-1" rowspan="1">...one right, so a crossed boundary updates the column.</td>
@@ -229,7 +229,7 @@ Fetch the current position and apply horizontal movement.
 <td class="comment-1" rowspan="1">Keep the horizontal offset in the range 0-3.</td>
 </tr>
 <tr>
-<td class="asm-label">ApplyMovementDeltas_StoreHorizontalOffset</td>
+<td class="asm-label">Apply_MovementDeltas_StoreHorizontalOffset</td>
 <td class="address-2"><span id="61123"></span>61123</td>
 <td class="instruction">LD E,A</td>
 <td class="comment-1" rowspan="1"><span class="register">E</span>=the updated horizontal offset.</td>
@@ -260,23 +260,23 @@ Apply vertical movement the same way.
 <td class="asm-label"></td>
 <td class="address-1"><span id="61128"></span>61128</td>
 <td class="instruction">CP 128</td>
-<td class="comment-1" rowspan="2">Jump to <a href="61094.html#61138">ApplyMovementDeltas_StepRowDown</a> if the offset overflowed (moving down).</td>
+<td class="comment-1" rowspan="2">Jump to <a href="61094.html#61138">Apply_MovementDeltas_StepRowDown</a> if the offset overflowed (moving down).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="61130"></span>61130</td>
-<td class="instruction">JR NC,<a href="61094.html#61138">ApplyMovementDeltas_StepRowDown</a></td>
+<td class="instruction">JR NC,<a href="61094.html#61138">Apply_MovementDeltas_StepRowDown</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="61132"></span>61132</td>
 <td class="instruction">CP 4</td>
-<td class="comment-1" rowspan="2">Jump to <a href="61094.html#61141">ApplyMovementDeltas_StoreVerticalOffset</a> if the offset is still in-range.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="61094.html#61141">Apply_MovementDeltas_StoreVerticalOffset</a> if the offset is still in-range.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="61134"></span>61134</td>
-<td class="instruction">JR C,<a href="61094.html#61141">ApplyMovementDeltas_StoreVerticalOffset</a></td>
+<td class="instruction">JR C,<a href="61094.html#61141">Apply_MovementDeltas_StoreVerticalOffset</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -290,7 +290,7 @@ Apply vertical movement the same way.
 <td class="instruction">INC B</td>
 </tr>
 <tr>
-<td class="asm-label">ApplyMovementDeltas_StepRowDown</td>
+<td class="asm-label">Apply_MovementDeltas_StepRowDown</td>
 <td class="address-2"><span id="61138"></span>61138</td>
 <td class="instruction">DEC B</td>
 <td class="comment-1" rowspan="1">...one down, so a crossed boundary updates the row.</td>
@@ -302,7 +302,7 @@ Apply vertical movement the same way.
 <td class="comment-1" rowspan="1">Keep the vertical offset in the range 0-3.</td>
 </tr>
 <tr>
-<td class="asm-label">ApplyMovementDeltas_StoreVerticalOffset</td>
+<td class="asm-label">Apply_MovementDeltas_StoreVerticalOffset</td>
 <td class="address-2"><span id="61141"></span>61141</td>
 <td class="instruction">LD D,A</td>
 <td class="comment-1" rowspan="1"><span class="register">D</span>=the updated vertical offset.</td>
@@ -326,8 +326,8 @@ Next: <a href="61143.html">61143</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/EEA6.html">Switch to hexadecimal</a>.</div>

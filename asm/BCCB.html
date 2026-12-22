@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-g">
 <table class="header">
@@ -109,16 +109,16 @@ Note; although this room is present in code, it's unreachable and fairly "broken
 <span id="bccb"></span>
 <div class="comments">
 <div class="paragraph">
-<img alt="room-bare-21" src="../images/scr/room-bare-21.png">
+<img alt="room-bare-21" src="../images/scr/room-bare-21.png"/>
 </div>
 <div class="paragraph">
-The first seven bytes relate to the colours the room uses. See <a href="AB44.html">PopulateRoomData</a>.
+The first seven bytes relate to the colours the room uses. See <a href="AB44.html">Populate_RoomData</a>.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">DataRoom21</td>
+<td class="asm-label">Data_RoomTwentyOne</td>
 <td class="address-1"><span id="bccb"></span>BCCB</td>
 <td class="instruction">DEFB $07</td>
 <td class="comment-1" rowspan="1">Key Colour: 
@@ -397,7 +397,7 @@ Pirate #01.
 <td class="asm-label"></td>
 <td class="address-1"><span id="bceb"></span>BCEB</td>
 <td class="instruction">DEFB $03,$03</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Horizontal/ vertical offset: 03/ 03.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -408,8 +408,20 @@ Pirate #01.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="bcee"></span>BCEE</td>
-<td class="instruction">DEFB $00,$20,$02,$02</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Vertical movement: NONE.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bcef"></span>BCEF</td>
+<td class="instruction">DEFB $20</td>
+<td class="comment-1" rowspan="1">UDG: <a href="8F28.html">Graphics_Pirate</a> (20).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bcf0"></span>BCF0</td>
+<td class="instruction">DEFB $02,$02</td>
+<td class="comment-1" rowspan="1">Sprite width/ height: 02/ 02.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -423,8 +435,32 @@ CYAN.</td>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="bcf3"></span>BCF3</td>
-<td class="instruction">DEFB $01,$03,$00,$21,$15,$03</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1">Not used by the game.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bcf4"></span>BCF4</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1">Previous horizontal offset: 03.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bcf5"></span>BCF5</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Not used by the game.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bcf6"></span>BCF6</td>
+<td class="instruction">DEFB $21,$15</td>
+<td class="comment-1" rowspan="1">Previous coordinates: 21/ 15.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bcf8"></span>BCF8</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1">Previous vertical offset: 03.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -509,8 +545,8 @@ Next: <a href="BCFE.html">BCFE</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/48331.html">Switch to decimal</a>.</div>

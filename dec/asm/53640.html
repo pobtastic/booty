@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -99,7 +99,10 @@ Next: <a href="53772.html">53772</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="52689.html">TitleScreen</a> and <a href="53512.html">Restart_SetUserDefinedKeys</a>.
+Used by the routines at <a href="52689.html">Display_TitleScreen</a> and <a href="53512.html">Restart_SetUserDefinedKeys</a>.
+</div>
+<div class="paragraph">
+Asks the player to choose a key for each of the five controls. The same key can't be used twice.
 </div>
 </div>
 </td>
@@ -119,7 +122,7 @@ Used by the routines at <a href="52689.html">TitleScreen</a> and <a href="53512.
 </td>
 </tr>
 <tr>
-<td class="asm-label">SetUserDefinedKeys</td>
+<td class="asm-label">Set_UserDefinedKeys</td>
 <td class="address-2"><span id="53640"></span>53640</td>
 <td class="instruction">LD A,0</td>
 <td class="comment-1" rowspan="2">Reset *<a href="53772.html">Current_UserDefinedKey</a> to 0.</td>
@@ -133,7 +136,7 @@ Used by the routines at <a href="52689.html">TitleScreen</a> and <a href="53512.
 <td class="asm-label"></td>
 <td class="address-1"><span id="53645"></span>53645</td>
 <td class="instruction">LD A,36</td>
-<td class="comment-1" rowspan="2">Write Keyboard Input (36) to *<a href="23530.html">ControlMethod</a>.</td>
+<td class="comment-1" rowspan="2">Write Keyboard Input (36) to *<a href="23530.html">Control_Method</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -162,7 +165,17 @@ Don't clear the whole screen. Leave the header from the title screen.
 <td class="instruction">CALL 3652</td>
 </tr>
 <tr>
-<td class="asm-label">UserDefinedKeys_Loop</td>
+<td class="routine-comment" colspan="5">
+<span id="53655"></span>
+<div class="comments">
+<div class="paragraph">
+For each of the five controls.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_UserDefinedKeys_Loop</td>
 <td class="address-2"><span id="53655"></span>53655</td>
 <td class="instruction">LD DE,56011</td>
 <td class="comment-1" rowspan="1"><span class="register">DE</span>=<a href="56011.html">Messaging_DefineKeys</a>.</td>
@@ -170,8 +183,8 @@ Don't clear the whole screen. Leave the header from the title screen.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="53658"></span>53658</td>
-<td class="instruction">CALL <a href="54798.html">PrintString</a></td>
-<td class="comment-1" rowspan="1">Call <a href="54798.html">PrintString</a>.</td>
+<td class="instruction">CALL <a href="54798.html">Print_String</a></td>
+<td class="comment-1" rowspan="1">Call <a href="54798.html">Print_String</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -190,7 +203,7 @@ Pause to let the message sink in...
 <td class="comment-1" rowspan="1"><span class="register">B</span>=10 (pause loops).</td>
 </tr>
 <tr>
-<td class="asm-label">UserDefinedKeys_PauseLoop</td>
+<td class="asm-label">Set_UserDefinedKeys_PauseLoop</td>
 <td class="address-2"><span id="53663"></span>53663</td>
 <td class="instruction">PUSH BC</td>
 <td class="comment-1" rowspan="1">Stash the pause count on the stack.</td>
@@ -198,8 +211,8 @@ Pause to let the message sink in...
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="53664"></span>53664</td>
-<td class="instruction">CALL <a href="54182.html">SmallPause</a></td>
-<td class="comment-1" rowspan="1">Call <a href="54182.html">SmallPause</a>.</td>
+<td class="instruction">CALL <a href="54182.html">Small_Pause</a></td>
+<td class="comment-1" rowspan="1">Call <a href="54182.html">Small_Pause</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -210,8 +223,8 @@ Pause to let the message sink in...
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="53668"></span>53668</td>
-<td class="instruction">DJNZ <a href="53640.html#53663">UserDefinedKeys_PauseLoop</a></td>
-<td class="comment-1" rowspan="1">Decrease the pause count and loop back to <a href="53640.html#53663">UserDefinedKeys_PauseLoop</a> until all 10 pauses are done.</td>
+<td class="instruction">DJNZ <a href="53640.html#53663">Set_UserDefinedKeys_PauseLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the pause count and loop back to <a href="53640.html#53663">Set_UserDefinedKeys_PauseLoop</a> until all 10 pauses are done.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -227,56 +240,56 @@ Display each (current) user-defined key, and the relevant messaging.
 <td class="asm-label"></td>
 <td class="address-1"><span id="53670"></span>53670</td>
 <td class="instruction">LD A,0</td>
-<td class="comment-1" rowspan="2">Call <a href="53773.html">PrintUserDefinedKey</a> using key position: 0.</td>
+<td class="comment-1" rowspan="2">Call <a href="53773.html">Print_UserDefinedKey</a> using key position: 0.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="53672"></span>53672</td>
-<td class="instruction">CALL <a href="53773.html">PrintUserDefinedKey</a></td>
+<td class="instruction">CALL <a href="53773.html">Print_UserDefinedKey</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="53675"></span>53675</td>
 <td class="instruction">LD A,1</td>
-<td class="comment-1" rowspan="2">Call <a href="53773.html">PrintUserDefinedKey</a> using key position: 1.</td>
+<td class="comment-1" rowspan="2">Call <a href="53773.html">Print_UserDefinedKey</a> using key position: 1.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="53677"></span>53677</td>
-<td class="instruction">CALL <a href="53773.html">PrintUserDefinedKey</a></td>
+<td class="instruction">CALL <a href="53773.html">Print_UserDefinedKey</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="53680"></span>53680</td>
 <td class="instruction">LD A,2</td>
-<td class="comment-1" rowspan="2">Call <a href="53773.html">PrintUserDefinedKey</a> using key position: 2.</td>
+<td class="comment-1" rowspan="2">Call <a href="53773.html">Print_UserDefinedKey</a> using key position: 2.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="53682"></span>53682</td>
-<td class="instruction">CALL <a href="53773.html">PrintUserDefinedKey</a></td>
+<td class="instruction">CALL <a href="53773.html">Print_UserDefinedKey</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="53685"></span>53685</td>
 <td class="instruction">LD A,3</td>
-<td class="comment-1" rowspan="2">Call <a href="53773.html">PrintUserDefinedKey</a> using key position: 3.</td>
+<td class="comment-1" rowspan="2">Call <a href="53773.html">Print_UserDefinedKey</a> using key position: 3.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="53687"></span>53687</td>
-<td class="instruction">CALL <a href="53773.html">PrintUserDefinedKey</a></td>
+<td class="instruction">CALL <a href="53773.html">Print_UserDefinedKey</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="53690"></span>53690</td>
 <td class="instruction">LD A,4</td>
-<td class="comment-1" rowspan="2">Call <a href="53773.html">PrintUserDefinedKey</a> using key position: 4.</td>
+<td class="comment-1" rowspan="2">Call <a href="53773.html">Print_UserDefinedKey</a> using key position: 4.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="53692"></span>53692</td>
-<td class="instruction">CALL <a href="53773.html">PrintUserDefinedKey</a></td>
+<td class="instruction">CALL <a href="53773.html">Print_UserDefinedKey</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -314,12 +327,12 @@ Fetch the user input.
 <td class="asm-label"></td>
 <td class="address-1"><span id="53703"></span>53703</td>
 <td class="instruction">CP 32</td>
-<td class="comment-1" rowspan="2">Jump to <a href="53640.html#53742">CheckForDuplicates</a> if "SPACE" has been pressed (32).</td>
+<td class="comment-1" rowspan="2">Jump to <a href="53640.html#53742">Check_DuplicateKeys</a> if "SPACE" has been pressed (32).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="53705"></span>53705</td>
-<td class="instruction">JP Z,<a href="53640.html#53742">CheckForDuplicates</a></td>
+<td class="instruction">JP Z,<a href="53640.html#53742">Check_DuplicateKeys</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -394,7 +407,7 @@ A small pause loop to give the user a chance to release the key.
 <td class="comment-1" rowspan="1"><span class="register">B</span>=2 (pause loops).</td>
 </tr>
 <tr>
-<td class="asm-label">UserDefinedKeys_Debounce</td>
+<td class="asm-label">Set_UserDefinedKeys_Debounce</td>
 <td class="address-2"><span id="53723"></span>53723</td>
 <td class="instruction">PUSH BC</td>
 <td class="comment-1" rowspan="1">Stash the pause count on the stack.</td>
@@ -402,8 +415,8 @@ A small pause loop to give the user a chance to release the key.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="53724"></span>53724</td>
-<td class="instruction">CALL <a href="54182.html">SmallPause</a></td>
-<td class="comment-1" rowspan="1">Call <a href="54182.html">SmallPause</a>.</td>
+<td class="instruction">CALL <a href="54182.html">Small_Pause</a></td>
+<td class="comment-1" rowspan="1">Call <a href="54182.html">Small_Pause</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -414,8 +427,8 @@ A small pause loop to give the user a chance to release the key.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="53728"></span>53728</td>
-<td class="instruction">DJNZ <a href="53640.html#53723">UserDefinedKeys_Debounce</a></td>
-<td class="comment-1" rowspan="1">Decrease the pause count and loop back to <a href="53640.html#53723">UserDefinedKeys_Debounce</a> until the key can be released.</td>
+<td class="instruction">DJNZ <a href="53640.html#53723">Set_UserDefinedKeys_Debounce</a></td>
+<td class="comment-1" rowspan="1">Decrease the pause count and loop back to <a href="53640.html#53723">Set_UserDefinedKeys_Debounce</a> until the key can be released.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -447,12 +460,12 @@ Move onto the next key position.
 <td class="asm-label"></td>
 <td class="address-1"><span id="53737"></span>53737</td>
 <td class="instruction">CP 5</td>
-<td class="comment-1" rowspan="2">Loop back to <a href="53640.html#53655">UserDefinedKeys_Loop</a> until all 5 keys have been defined.</td>
+<td class="comment-1" rowspan="2">Loop back to <a href="53640.html#53655">Set_UserDefinedKeys_Loop</a> until all 5 keys have been defined.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="53739"></span>53739</td>
-<td class="instruction">JP NZ,<a href="53640.html#53655">UserDefinedKeys_Loop</a></td>
+<td class="instruction">JP NZ,<a href="53640.html#53655">Set_UserDefinedKeys_Loop</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -506,7 +519,7 @@ Each value is checked against other values ahead of it. It doesn't need to check
 </table>
 </div>
 <div class="paragraph">
-On the 1st cycle; 1 is checked against 2 3 4 and 5.
+On the 1st cycle; 1 is checked against 2, 3, 4 and 5.
 </div>
 <div class="paragraph">
 So on the 2nd cycle, there's no need to check 2 against 1 as this already happened in the 1st cycle.
@@ -518,10 +531,10 @@ And so on...
 </td>
 </tr>
 <tr>
-<td class="asm-label">CheckForDuplicates</td>
+<td class="asm-label">Check_DuplicateKeys</td>
 <td class="address-2"><span id="53742"></span>53742</td>
 <td class="instruction">LD B,4</td>
-<td class="comment-1" rowspan="1">Set a counter; there are 4 other keys to check at the beginning of the cycle.</td>
+<td class="comment-1" rowspan="1">Set a counter, as there are 4 other keys to check at the beginning of the cycle.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -530,7 +543,17 @@ And so on...
 <td class="comment-1" rowspan="1">Set a pointer in <span class="register">HL</span> to the beginning of the key storage: <a href="23531.html">UserDefinedKeys_Left</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">CheckForDuplicates_Loop</td>
+<td class="routine-comment" colspan="5">
+<span id="53747"></span>
+<div class="comments">
+<div class="paragraph">
+For each key which still has others after it to compare against.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Check_DuplicateKeys_Loop</td>
 <td class="address-2"><span id="53747"></span>53747</td>
 <td class="instruction">PUSH BC</td>
 <td class="comment-1" rowspan="1">Stash the current key map counter on the stack (this is reduced by one on each cycle).</td>
@@ -573,7 +596,7 @@ Process this cycle. *<span class="register">HL</span> points to the current "che
 </td>
 </tr>
 <tr>
-<td class="asm-label">CheckForDuplicates_CheckLoop</td>
+<td class="asm-label">Check_DuplicateKeys_CheckLoop</td>
 <td class="address-2"><span id="53751"></span>53751</td>
 <td class="instruction">INC DE</td>
 <td class="comment-1" rowspan="1">*<span class="register">DE</span> will contain the comparison key map value, so increment <span class="register">DE</span> by one.</td>
@@ -597,8 +620,8 @@ Process this cycle. *<span class="register">HL</span> points to the current "che
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="53757"></span>53757</td>
-<td class="instruction">DJNZ <a href="53640.html#53751">CheckForDuplicates_CheckLoop</a></td>
-<td class="comment-1" rowspan="1">Decrease the key map counter by one and loop back to <a href="53640.html#53751">CheckForDuplicates_CheckLoop</a> until all key map values have been checked.</td>
+<td class="instruction">DJNZ <a href="53640.html#53751">Check_DuplicateKeys_CheckLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the key map counter by one and loop back to <a href="53640.html#53751">Check_DuplicateKeys_CheckLoop</a> until all key map values have been checked.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -631,8 +654,8 @@ This cycle is finished, so prepare for the next one.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="53762"></span>53762</td>
-<td class="instruction">JR NZ,<a href="53640.html#53747">CheckForDuplicates_Loop</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="53640.html#53747">CheckForDuplicates_Loop</a> until all key map values have been checked.</td>
+<td class="instruction">JR NZ,<a href="53640.html#53747">Check_DuplicateKeys_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="53640.html#53747">Check_DuplicateKeys_Loop</a> until all key map values have been checked.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -674,8 +697,8 @@ Next: <a href="53772.html">53772</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/D188.html">Switch to hexadecimal</a>.</div>

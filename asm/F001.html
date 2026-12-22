@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -99,7 +99,10 @@ Next: <a href="F104.html">F104</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="DEA8.html">InitialiseGame</a>.
+Used by the routine at <a href="DEA8.html">Initialise_Game</a>.
+</div>
+<div class="paragraph">
+Moves and animates every pirate in the room. They turn around when they reach the edge of the screen or something blocks the way, and the player loses a life if they touch one.
 </div>
 </div>
 </td>
@@ -118,7 +121,7 @@ See <a href="../reference/pokes.html#noPirates">No Pirates</a>.
 <td class="asm-label">Handler_Pirates</td>
 <td class="address-2"><span id="f001"></span>F001</td>
 <td class="instruction">LD A,($F334)</td>
-<td class="comment-1" rowspan="3">Return if *<a href="F334.html">LiftsPiratesFrameSkip</a> is a skipped frame.</td>
+<td class="comment-1" rowspan="3">Return if *<a href="F334.html">LiftsPirates_FrameSkip</a> is a skipped frame.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -145,7 +148,17 @@ See <a href="../reference/pokes.html#noPirates">No Pirates</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="f00d"></span>F00D</td>
 <td class="instruction">LD IX,($5BDE)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at *<a href="5BDE.html">ReferencePirate</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at *<a href="5BDE.html">Reference_Pirate</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f011"></span>
+<div class="comments">
+<div class="paragraph">
+For each pirate in the room.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Handler_Pirates_Loop</td>
@@ -259,14 +272,14 @@ Wrap the walk cycle at each facing's last frame.
 <tr>
 <td class="asm-label">Handler_Pirates_SkipSpriteFrames</td>
 <td class="address-2"><span id="f036"></span>F036</td>
-<td class="instruction">CALL <a href="EEA6.html">ApplyMovementDeltas</a></td>
+<td class="instruction">CALL <a href="EEA6.html">Apply_MovementDeltas</a></td>
 <td class="comment-1" rowspan="1">Apply the pirate's movement deltas.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="f039"></span>F039</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="3">Jump to <a href="F001.html#f0ee">Handler_Pirate_TurnRight</a> if the pirate walked off the right.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="F001.html#f0ee">Handler_Pirates_TurnRight</a> if the pirate walked off the left.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -276,18 +289,18 @@ Wrap the walk cycle at each facing's last frame.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="f03c"></span>F03C</td>
-<td class="instruction">JP Z,<a href="F001.html#f0ee">Handler_Pirate_TurnRight</a></td>
+<td class="instruction">JP Z,<a href="F001.html#f0ee">Handler_Pirates_TurnRight</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="f03f"></span>F03F</td>
 <td class="instruction">CP $03</td>
-<td class="comment-1" rowspan="2">Jump to <a href="F001.html#f0e3">Handler_Pirate_TurnLeft</a> if the pirate walked off the left.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="F001.html#f0e3">Handler_Pirates_TurnLeft</a> if the pirate walked off the right.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="f041"></span>F041</td>
-<td class="instruction">JP Z,<a href="F001.html#f0e3">Handler_Pirate_TurnLeft</a></td>
+<td class="instruction">JP Z,<a href="F001.html#f0e3">Handler_Pirates_TurnLeft</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -330,7 +343,7 @@ Wrap the walk cycle at each facing's last frame.
 <tr>
 <td class="asm-label">Handler_Pirates_SeekDoorLeft</td>
 <td class="address-2"><span id="f04f"></span>F04F</td>
-<td class="instruction">CALL <a href="F1AF.html">FindKeyAtPosition</a></td>
+<td class="instruction">CALL <a href="F1AF.html">Find_KeyAtPosition</a></td>
 <td class="comment-1" rowspan="1">Look for a key or locked door in this column.</td>
 </tr>
 <tr>
@@ -348,12 +361,12 @@ Wrap the walk cycle at each facing's last frame.
 <td class="asm-label"></td>
 <td class="address-1"><span id="f054"></span>F054</td>
 <td class="instruction">CP $FF</td>
-<td class="comment-1" rowspan="2">Jump to <a href="F001.html#f0f9">Pirate_TurnController</a> if a key or locked door blocks this column.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="F001.html#f0f9">Handler_Pirates_TurnController</a> if a key or locked door blocks this column.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="f056"></span>F056</td>
-<td class="instruction">JP NZ,<a href="F001.html#f0f9">Pirate_TurnController</a></td>
+<td class="instruction">JP NZ,<a href="F001.html#f0f9">Handler_Pirates_TurnController</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -370,7 +383,7 @@ Wrap the walk cycle at each facing's last frame.
 <td class="asm-label"></td>
 <td class="address-1"><span id="f05b"></span>F05B</td>
 <td class="instruction">DEC B</td>
-<td class="comment-1" rowspan="3">Move three rows up to the pirate's feet.</td>
+<td class="comment-1" rowspan="3">Move three rows down to just below the pirate's feet.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -412,20 +425,20 @@ Wrap the walk cycle at each facing's last frame.
 <tr>
 <td class="asm-label">Handler_Pirates_ConvertFootLeft</td>
 <td class="address-2"><span id="f067"></span>F067</td>
-<td class="instruction">CALL <a href="E762.html">ConvertCoordinateToBufferOffset</a></td>
+<td class="instruction">CALL <a href="E762.html">Convert_CoordinateToBufferOffset</a></td>
 <td class="comment-1" rowspan="1">Convert that foot position into a room-buffer offset.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="f06a"></span>F06A</td>
 <td class="instruction">LD HL,$A1C4</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="A1C4.html">BufferRoom</a>.</td>
+<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="A1C4.html">Buffer_Room</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="f06d"></span>F06D</td>
 <td class="instruction">LD DE,($F330)</td>
-<td class="comment-1" rowspan="1">Add the offset from *<a href="F330.html">BufferRoomPointer</a>.</td>
+<td class="comment-1" rowspan="1">Add the offset from *<a href="F330.html">Buffer_RoomPointer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -448,7 +461,7 @@ Wrap the walk cycle at each facing's last frame.
 <td class="asm-label"></td>
 <td class="address-1"><span id="f074"></span>F074</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="F001.html#f0f9">Pirate_TurnController</a> if that buffer tile is empty space.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="F001.html#f0f9">Handler_Pirates_TurnController</a> if that buffer tile is empty space.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -458,7 +471,7 @@ Wrap the walk cycle at each facing's last frame.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="f077"></span>F077</td>
-<td class="instruction">JP C,<a href="F001.html#f0f9">Pirate_TurnController</a></td>
+<td class="instruction">JP C,<a href="F001.html#f0f9">Handler_Pirates_TurnController</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -487,13 +500,23 @@ Wrap the walk cycle at each facing's last frame.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="f086"></span>F086</td>
-<td class="instruction">CALL <a href="E9E2.html">EraseSpriteTrail</a></td>
-<td class="comment-1" rowspan="1">Erase the pirate's previous sprite.</td>
+<td class="instruction">CALL <a href="E9E2.html">Erase_SpriteTrail</a></td>
+<td class="comment-1" rowspan="1">Restore the background the pirate has left behind.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="f089"></span>
+<div class="comments">
+<div class="paragraph">
+The pirate has either moved or turned around, so print them.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Handler_Pirates_Print</td>
 <td class="address-2"><span id="f089"></span>F089</td>
-<td class="instruction">CALL <a href="EED7.html">PrintShiftedSprite</a></td>
+<td class="instruction">CALL <a href="EED7.html">Print_ShiftedSprite</a></td>
 <td class="comment-1" rowspan="1">Print the pirate.</td>
 </tr>
 <tr>
@@ -595,7 +618,7 @@ Test whether the pirate overlaps the player.
 <td class="asm-label"></td>
 <td class="address-1"><span id="f0b1"></span>F0B1</td>
 <td class="instruction">LD A,($F233)</td>
-<td class="comment-1" rowspan="2"><span class="register">B</span>=*<a href="F231.html#f233">PlayerHorizontalPosition</a>.</td>
+<td class="comment-1" rowspan="2"><span class="register">B</span>=*<a href="F231.html#f233">Player_HorizontalPosition</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -606,7 +629,7 @@ Test whether the pirate overlaps the player.
 <td class="asm-label"></td>
 <td class="address-1"><span id="f0b5"></span>F0B5</td>
 <td class="instruction">LD A,($F231)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="F231.html">TablePlayerAttributes</a>.</td>
+<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="F231.html">Table_PlayerAttributes</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -657,12 +680,12 @@ See <a href="../reference/pokes.html#immunePirates">Immune To Pirates</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="f0c1"></span>F0C1</td>
 <td class="instruction">CP $10</td>
-<td class="comment-1" rowspan="2">Jump to <a href="F001.html#f0db">Handler_Pirate_Next</a> if the player is outside the pirate's horizontal span.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="F001.html#f0db">Handler_Pirates_Next</a> if the player is outside the pirate's horizontal span.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="f0c3"></span>F0C3</td>
-<td class="instruction">JR NC,<a href="F001.html#f0db">Handler_Pirate_Next</a></td>
+<td class="instruction">JR NC,<a href="F001.html#f0db">Handler_Pirates_Next</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -674,7 +697,7 @@ See <a href="../reference/pokes.html#immunePirates">Immune To Pirates</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="f0c8"></span>F0C8</td>
 <td class="instruction">LD A,($F232)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="F231.html#f232">PlayerVerticalCoordinate</a>.</td>
+<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="F231.html#f232">Player_VerticalCoordinate</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -692,12 +715,12 @@ See <a href="../reference/pokes.html#immunePirates">Immune To Pirates</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="f0ce"></span>F0CE</td>
 <td class="instruction">CP $06</td>
-<td class="comment-1" rowspan="2">Jump to <a href="F001.html#f0db">Handler_Pirate_Next</a> if the player is outside the pirate's vertical span.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="F001.html#f0db">Handler_Pirates_Next</a> if the player is outside the pirate's vertical span.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="f0d0"></span>F0D0</td>
-<td class="instruction">JP NC,<a href="F001.html#f0db">Handler_Pirate_Next</a></td>
+<td class="instruction">JP NC,<a href="F001.html#f0db">Handler_Pirates_Next</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -713,8 +736,8 @@ See <a href="../reference/pokes.html#immunePirates">Immune To Pirates</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="f0d8"></span>F0D8</td>
-<td class="instruction">JP <a href="E3A4.html">LoseLife</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="E3A4.html">LoseLife</a> to lose a life.</td>
+<td class="instruction">JP <a href="E3A4.html">Lose_Life</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="E3A4.html">Lose_Life</a> to lose a life.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -727,7 +750,7 @@ Move onto the next pirate.
 </td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Pirate_Next</td>
+<td class="asm-label">Handler_Pirates_Next</td>
 <td class="address-2"><span id="f0db"></span>F0DB</td>
 <td class="instruction">LD DE,$0010</td>
 <td class="comment-1" rowspan="2">Move <span class="register">IX</span> on to the next sixteen-byte pirate entry.</td>
@@ -754,7 +777,7 @@ Face and move left, then reprint.
 </td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Pirate_TurnLeft</td>
+<td class="asm-label">Handler_Pirates_TurnLeft</td>
 <td class="address-2"><span id="f0e3"></span>F0E3</td>
 <td class="instruction">LD (IX+$04),$01</td>
 <td class="comment-1" rowspan="1">Set horizontal movement to the left.</td>
@@ -782,7 +805,7 @@ Face and move right, then reprint.
 </td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Pirate_TurnRight</td>
+<td class="asm-label">Handler_Pirates_TurnRight</td>
 <td class="address-2"><span id="f0ee"></span>F0EE</td>
 <td class="instruction">LD (IX+$04),$FF</td>
 <td class="comment-1" rowspan="1">Set horizontal movement to the right.</td>
@@ -810,10 +833,10 @@ Turn the pirate around after a blocked step.
 </td>
 </tr>
 <tr>
-<td class="asm-label">Pirate_TurnController</td>
+<td class="asm-label">Handler_Pirates_TurnController</td>
 <td class="address-2"><span id="f0f9"></span>F0F9</td>
 <td class="instruction">LD A,(IX+$04)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="F001.html#f0e3">Handler_Pirate_TurnLeft</a> if the pirate is moving right.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="F001.html#f0e3">Handler_Pirates_TurnLeft</a> if the pirate is moving right.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -823,13 +846,13 @@ Turn the pirate around after a blocked step.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="f0fe"></span>F0FE</td>
-<td class="instruction">JP Z,<a href="F001.html#f0e3">Handler_Pirate_TurnLeft</a></td>
+<td class="instruction">JP Z,<a href="F001.html#f0e3">Handler_Pirates_TurnLeft</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="f101"></span>F101</td>
-<td class="instruction">JP <a href="F001.html#f0ee">Handler_Pirate_TurnRight</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="F001.html#f0ee">Handler_Pirate_TurnRight</a>.</td>
+<td class="instruction">JP <a href="F001.html#f0ee">Handler_Pirates_TurnRight</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="F001.html#f0ee">Handler_Pirates_TurnRight</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -844,8 +867,8 @@ Next: <a href="F104.html">F104</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/61441.html">Switch to decimal</a>.</div>

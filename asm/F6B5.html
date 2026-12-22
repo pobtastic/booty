@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -101,6 +101,9 @@ Next: <a href="F6DB.html">F6DB</a>
 <div class="paragraph">
 Used by the routines at <a href="F73B.html">SoundHandler_UnlockedDoor</a>, <a href="F753.html">SoundHandler_CaughtByPirate</a> and <a href="F78C.html">SoundHandler_CollectedItem</a>.
 </div>
+<div class="paragraph">
+Plays a note which rises in pitch, as the delay gets shorter with every cycle. It ends early if the delay reaches zero.
+</div>
 </div>
 <table class="input">
 <tr class="asm-input-header">
@@ -118,7 +121,7 @@ Used by the routines at <a href="F73B.html">SoundHandler_UnlockedDoor</a>, <a hr
 </td>
 </tr>
 <tr>
-<td class="asm-label">PlayWave4</td>
+<td class="asm-label">Play_WaveFour</td>
 <td class="address-2"><span id="f6b5"></span>F6B5</td>
 <td class="instruction">PUSH BC</td>
 <td class="comment-1" rowspan="2">Stash the delay counter on the stack twice.</td>
@@ -224,7 +227,7 @@ Used by the routines at <a href="F73B.html">SoundHandler_UnlockedDoor</a>, <a hr
 <td class="asm-label"></td>
 <td class="address-1"><span id="f6d6"></span>F6D6</td>
 <td class="instruction">LD A,D</td>
-<td class="comment-1" rowspan="3">Keep looping back to <a href="F6B5.html">PlayWave4</a> until the duration counter is zero.</td>
+<td class="comment-1" rowspan="3">Keep looping back to <a href="F6B5.html">Play_WaveFour</a> until the duration counter is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -234,7 +237,7 @@ Used by the routines at <a href="F73B.html">SoundHandler_UnlockedDoor</a>, <a hr
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="f6d8"></span>F6D8</td>
-<td class="instruction">JR NZ,<a href="F6B5.html#f6b5">PlayWave4</a></td>
+<td class="instruction">JR NZ,<a href="F6B5.html#f6b5">Play_WaveFour</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -255,8 +258,8 @@ Next: <a href="F6DB.html">F6DB</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/63157.html">Switch to decimal</a>.</div>

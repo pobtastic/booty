@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -99,7 +99,7 @@ Next: <a href="ABD6.html">ABD6</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="AA97.html">UnpackAllRooms</a>, <a href="AAF4.html">UnpackRoom</a> and <a href="AB44.html">PopulateRoomData</a>.
+Used by the routines at <a href="AA97.html">Unpack_AllRooms</a>, <a href="AAF4.html">Unpack_Room</a> and <a href="AB44.html">Populate_RoomData</a>.
 </div>
 </div>
 <table class="input">
@@ -132,7 +132,7 @@ This routine copies the number of bytes given by <span class="register">B</span>
 </td>
 </tr>
 <tr>
-<td class="asm-label">CopyRoomData</td>
+<td class="asm-label">Copy_RoomData</td>
 <td class="address-2"><span id="abc2"></span>ABC2</td>
 <td class="instruction">PUSH BC</td>
 <td class="comment-1" rowspan="1">Stash the length counter on the stack.</td>
@@ -157,12 +157,12 @@ Have we finished with everything?
 <td class="asm-label"></td>
 <td class="address-1"><span id="abc4"></span>ABC4</td>
 <td class="instruction">CP $FF</td>
-<td class="comment-1" rowspan="2">If the terminator character (FF) has been reached jump to <a href="ABC2.html#abd1">CopyRoomData_Next</a>.</td>
+<td class="comment-1" rowspan="2">If the terminator character (FF) has been reached jump to <a href="ABC2.html#abd1">Copy_RoomData_Next</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="abc6"></span>ABC6</td>
-<td class="instruction">JR Z,<a href="ABC2.html#abd1">CopyRoomData_Next</a></td>
+<td class="instruction">JR Z,<a href="ABC2.html#abd1">Copy_RoomData_Next</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -175,7 +175,7 @@ Handle copying the data from the source room data to the target room buffer.
 </td>
 </tr>
 <tr>
-<td class="asm-label">CopyRoomData_Loop</td>
+<td class="asm-label">Copy_RoomData_Loop</td>
 <td class="address-2"><span id="abc8"></span>ABC8</td>
 <td class="instruction">LD (DE),A</td>
 <td class="comment-1" rowspan="1">Write the room data byte to the room buffer target destination.</td>
@@ -201,8 +201,8 @@ Handle copying the data from the source room data to the target room buffer.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="abcc"></span>ABCC</td>
-<td class="instruction">DJNZ <a href="ABC2.html#abc8">CopyRoomData_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease the length counter by one and loop back to <a href="ABC2.html#abc8">CopyRoomData_Loop</a> until the length counter is zero.</td>
+<td class="instruction">DJNZ <a href="ABC2.html#abc8">Copy_RoomData_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the length counter by one and loop back to <a href="ABC2.html#abc8">Copy_RoomData_Loop</a> until the length counter is zero.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -223,8 +223,8 @@ Refresh the same counter as on entry to the routine and start the process again.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="abcf"></span>ABCF</td>
-<td class="instruction">JR <a href="ABC2.html#abc2">CopyRoomData</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="ABC2.html">CopyRoomData</a>.</td>
+<td class="instruction">JR <a href="ABC2.html#abc2">Copy_RoomData</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="ABC2.html">Copy_RoomData</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -237,7 +237,7 @@ This cycle is now over, so store the terminator in the room buffer, increment bo
 </td>
 </tr>
 <tr>
-<td class="asm-label">CopyRoomData_Next</td>
+<td class="asm-label">Copy_RoomData_Next</td>
 <td class="address-2"><span id="abd1"></span>ABD1</td>
 <td class="instruction">LD (DE),A</td>
 <td class="comment-1" rowspan="1">Write the termination character to the room buffer target destination.</td>
@@ -258,7 +258,7 @@ This cycle is now over, so store the terminator in the room buffer, increment bo
 <td class="asm-label"></td>
 <td class="address-1"><span id="abd4"></span>ABD4</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="1">Housekeeping; discard the length counter from the stack.</td>
+<td class="comment-1" rowspan="1">Discard the length counter from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -279,8 +279,8 @@ Next: <a href="ABD6.html">ABD6</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/43970.html">Switch to decimal</a>.</div>

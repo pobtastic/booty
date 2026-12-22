@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -99,7 +99,10 @@ Next: <a href="54786.html">54786</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="52689.html">TitleScreen</a>.
+Used by the routine at <a href="52689.html">Display_TitleScreen</a>.
+</div>
+<div class="paragraph">
+Waits for the player to press a key on a menu. If nothing is pressed for long enough, demo mode starts instead.
 </div>
 </div>
 </td>
@@ -115,7 +118,7 @@ Use <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/2
 </td>
 </tr>
 <tr>
-<td class="asm-label">MenuKeypress</td>
+<td class="asm-label">Menu_Keypress</td>
 <td class="address-2"><span id="54735"></span>54735</td>
 <td class="instruction">LD BC,0</td>
 <td class="comment-1" rowspan="2">Reset *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23672.html">FRAMES</a> to 0000.</td>
@@ -130,13 +133,16 @@ Use <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/2
 <span id="54742"></span>
 <div class="comments">
 <div class="paragraph">
-This entry point is used by the routine at <a href="54704.html">ToggleMusic</a>.
+This entry point is used by the routine at <a href="54704.html">Toggle_Music</a>.
+</div>
+<div class="paragraph">
+Wait for a keypress, or until the timer starts demo mode.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">MenuKeypress_Loop</td>
+<td class="asm-label">Menu_Keypress_Loop</td>
 <td class="address-2"><span id="54742"></span>54742</td>
 <td class="instruction">LD BC,(23672)</td>
 <td class="comment-1" rowspan="1"><span class="register">BC</span>=*<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23672.html">FRAMES</a>.</td>
@@ -145,7 +151,7 @@ This entry point is used by the routine at <a href="54704.html">ToggleMusic</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="54746"></span>54746</td>
 <td class="instruction">LD A,B</td>
-<td class="comment-1" rowspan="3">Jump to <a href="54786.html">DemoMode</a> if the timer held by <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23672.html">FRAMES</a> is up.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="54786.html">Start_DemoMode</a> if the timer held by <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23672.html">FRAMES</a> is up.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -155,13 +161,13 @@ This entry point is used by the routine at <a href="54704.html">ToggleMusic</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54749"></span>54749</td>
-<td class="instruction">JP Z,<a href="54786.html">DemoMode</a></td>
+<td class="instruction">JP Z,<a href="54786.html">Start_DemoMode</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54752"></span>54752</td>
-<td class="instruction">CALL <a href="54182.html">SmallPause</a></td>
-<td class="comment-1" rowspan="1">Call <a href="54182.html">SmallPause</a> (presumably to debounce).</td>
+<td class="instruction">CALL <a href="54182.html">Small_Pause</a></td>
+<td class="comment-1" rowspan="1">Call <a href="54182.html">Small_Pause</a> (presumably to debounce).</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -186,7 +192,7 @@ No keys being pressed returns a 255 response.
 <td class="asm-label"></td>
 <td class="address-1"><span id="54758"></span>54758</td>
 <td class="instruction">LD A,E</td>
-<td class="comment-1" rowspan="3">Jump to <a href="54704.html">ToggleMusic</a> if the fire button has been pressed.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="54704.html">Toggle_Music</a> if "M" has been pressed (16).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -196,7 +202,7 @@ No keys being pressed returns a 255 response.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54761"></span>54761</td>
-<td class="instruction">JP Z,<a href="54704.html">ToggleMusic</a></td>
+<td class="instruction">JP Z,<a href="54704.html">Toggle_Music</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -213,7 +219,7 @@ No keys being pressed returns a 255 response.
 <td class="asm-label"></td>
 <td class="address-1"><span id="54767"></span>54767</td>
 <td class="instruction">LD A,(23530)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="54735.html#54777">MenuKeypress_Kempston</a> if *<a href="23530.html">ControlMethod</a> is set to Kempston joystick (12).</td>
+<td class="comment-1" rowspan="3">Jump to <a href="54735.html#54777">Menu_Keypress_Kempston</a> if *<a href="23530.html">Control_Method</a> is set to Kempston joystick (12).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -223,13 +229,13 @@ No keys being pressed returns a 255 response.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54772"></span>54772</td>
-<td class="instruction">JP Z,<a href="54735.html#54777">MenuKeypress_Kempston</a></td>
+<td class="instruction">JP Z,<a href="54735.html#54777">Menu_Keypress_Kempston</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54775"></span>54775</td>
-<td class="instruction">JR <a href="54735.html#54742">MenuKeypress_Loop</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="54735.html#54742">MenuKeypress_Loop</a>.</td>
+<td class="instruction">JR <a href="54735.html#54742">Menu_Keypress_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="54735.html#54742">Menu_Keypress_Loop</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -242,7 +248,7 @@ Handle checking if the player has pressed fire on their Kempston joystick.
 </td>
 </tr>
 <tr>
-<td class="asm-label">MenuKeypress_Kempston</td>
+<td class="asm-label">Menu_Keypress_Kempston</td>
 <td class="address-2"><span id="54777"></span>54777</td>
 <td class="instruction">IN A,(31)</td>
 <td class="comment-1" rowspan="1">Read from the Kempston joystick port.</td>
@@ -251,12 +257,12 @@ Handle checking if the player has pressed fire on their Kempston joystick.
 <td class="asm-label"></td>
 <td class="address-1"><span id="54779"></span>54779</td>
 <td class="instruction">AND %00010000</td>
-<td class="comment-1" rowspan="2">Jump to <a href="54735.html#54742">MenuKeypress_Loop</a> if fire has not been pressed.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="54735.html#54742">Menu_Keypress_Loop</a> if fire has not been pressed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54781"></span>54781</td>
-<td class="instruction">JR Z,<a href="54735.html#54742">MenuKeypress_Loop</a></td>
+<td class="instruction">JR Z,<a href="54735.html#54742">Menu_Keypress_Loop</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -283,8 +289,8 @@ Next: <a href="54786.html">54786</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/D5CF.html">Switch to hexadecimal</a>.</div>

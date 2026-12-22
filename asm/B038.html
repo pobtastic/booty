@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Booty: Game status buffer entry at B038</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Booty: Game status buffer entry at B038. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Booty: Game status buffer entry at B038" />
+<meta property="og:description" content="Booty: Game status buffer entry at B038. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/booty/asm/B038.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/booty/asm/B038.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/booty/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Booty: Game status buffer entry at B038",
+"name": "Booty: Game status buffer entry at B038",
+"description": "Booty: Game status buffer entry at B038. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Booty",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/booty/asm/B038.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/booty/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Booty"
+,"item": "https://skoolkit.arcadegeek.co.uk/booty/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Game status buffer entry at B038"
+,"item": "https://skoolkit.arcadegeek.co.uk/booty/asm/B038.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-g">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Game status buffer</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="AF68.html">AF68</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b038">Map</a></td>
+<td class="next">
+Next: <a href="B10F.html">B10F</a>
+</td>
+</tr>
+</table>
+<div class="description">B038: Default Data: Room #15</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The starting state of <a href="../graphics/rooms.html#room_15">Room #15</a>. <a href="AA97.html">Unpack_AllRooms</a> copies this to <a href="C12D.html">Data_RoomFifteen</a> at the start of each game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b038"></span>
+<div class="comments">
+<div class="paragraph">
+The first seven bytes relate to the colours the room uses. See <a href="AB44.html">Populate_RoomData</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Default_RoomFifteen</td>
+<td class="address-1"><span id="b038"></span>B038</td>
+<td class="instruction">DEFB $07</td>
+<td class="comment-1" rowspan="1">Key Colour: 
+
+
+WHITE.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b039"></span>B039</td>
+<td class="instruction">DEFB $07</td>
+<td class="comment-1" rowspan="1">Closed Door Colour: 
+
+
+WHITE.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b03a"></span>B03A</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Unused?: 
+
+
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b03b"></span>B03B</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1">Scaffolding Colour: 
+
+
+CYAN.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b03c"></span>B03C</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1">Border Colour: 
+
+
+MAGENTA.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b03d"></span>B03D</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Paper Colour: 
+
+
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b03e"></span>B03E</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1">Ladder Colour: 
+
+
+YELLOW.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b03f"></span>B03F</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b040"></span>
+<div class="comments">
+<div class="paragraph">
+Room scaffolding:
+</div>
+<div class="paragraph">
+Scaffold #01.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b040"></span>B040</td>
+<td class="instruction">DEFB $21,$17</td>
+<td class="comment-1" rowspan="1">Start Coordinates: 21/ 17.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b042"></span>B042</td>
+<td class="instruction">DEFB $10</td>
+<td class="comment-1" rowspan="1">Length: 10.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b043"></span>
+<div class="comments">
+<div class="paragraph">
+Scaffold #02.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b043"></span>B043</td>
+<td class="instruction">DEFB $21,$12</td>
+<td class="comment-1" rowspan="1">Start Coordinates: 21/ 12.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b045"></span>B045</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1">Length: 04.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b046"></span>
+<div class="comments">
+<div class="paragraph">
+Scaffold #03.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b046"></span>B046</td>
+<td class="instruction">DEFB $21,$0D</td>
+<td class="comment-1" rowspan="1">Start Coordinates: 21/ 0D.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b048"></span>B048</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1">Length: 04.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b049"></span>
+<div class="comments">
+<div class="paragraph">
+Scaffold #04.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b049"></span>B049</td>
+<td class="instruction">DEFB $21,$08</td>
+<td class="comment-1" rowspan="1">Start Coordinates: 21/ 08.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b04b"></span>B04B</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1">Length: 04.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b04c"></span>
+<div class="comments">
+<div class="paragraph">
+Scaffold #05.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b04c"></span>B04C</td>
+<td class="instruction">DEFB $15,$12</td>
+<td class="comment-1" rowspan="1">Start Coordinates: 15/ 12.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b04e"></span>B04E</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1">Length: 04.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b04f"></span>
+<div class="comments">
+<div class="paragraph">
+Scaffold #06.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b04f"></span>B04F</td>
+<td class="instruction">DEFB $15,$0D</td>
+<td class="comment-1" rowspan="1">Start Coordinates: 15/ 0D.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b051"></span>B051</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1">Length: 04.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b052"></span>
+<div class="comments">
+<div class="paragraph">
+Scaffold #07.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b052"></span>B052</td>
+<td class="instruction">DEFB $15,$08</td>
+<td class="comment-1" rowspan="1">Start Coordinates: 15/ 08.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b054"></span>B054</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1">Length: 04.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b055"></span>
+<div class="comments">
+<div class="paragraph">
+Scaffold #08.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b055"></span>B055</td>
+<td class="instruction">DEFB $09,$12</td>
+<td class="comment-1" rowspan="1">Start Coordinates: 09/ 12.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b057"></span>B057</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1">Length: 04.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b058"></span>
+<div class="comments">
+<div class="paragraph">
+Scaffold #09.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b058"></span>B058</td>
+<td class="instruction">DEFB $09,$0D</td>
+<td class="comment-1" rowspan="1">Start Coordinates: 09/ 0D.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b05a"></span>B05A</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1">Length: 04.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b05b"></span>
+<div class="comments">
+<div class="paragraph">
+Scaffold #10.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b05b"></span>B05B</td>
+<td class="instruction">DEFB $09,$08</td>
+<td class="comment-1" rowspan="1">Start Coordinates: 09/ 08.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b05d"></span>B05D</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1">Length: 04.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b05e"></span>
+<div class="comments">
+<div class="paragraph">
+Scaffold #11.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b05e"></span>B05E</td>
+<td class="instruction">DEFB $21,$03</td>
+<td class="comment-1" rowspan="1">Start Coordinates: 21/ 03.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b060"></span>B060</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1">Length: 04.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b061"></span>
+<div class="comments">
+<div class="paragraph">
+Scaffold #12.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b061"></span>B061</td>
+<td class="instruction">DEFB $15,$03</td>
+<td class="comment-1" rowspan="1">Start Coordinates: 15/ 03.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b063"></span>B063</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1">Length: 04.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b064"></span>
+<div class="comments">
+<div class="paragraph">
+Scaffold #13.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b064"></span>B064</td>
+<td class="instruction">DEFB $09,$03</td>
+<td class="comment-1" rowspan="1">Start Coordinates: 09/ 03.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b066"></span>B066</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1">Length: 04.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b067"></span>B067</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b068"></span>
+<div class="comments">
+<div class="paragraph">
+Doors:
+</div>
+<div class="paragraph">
+Door #01.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b068"></span>B068</td>
+<td class="instruction">DEFB $12,$16</td>
+<td class="comment-1" rowspan="1">Coordinates: 12/ 16.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b06a"></span>B06A</td>
+<td class="instruction">DEFB $07</td>
+<td class="comment-1" rowspan="1">Colour: 
+
+
+WHITE.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b06b"></span>B06B</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1">Leads to room: 08.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b06c"></span>
+<div class="comments">
+<div class="paragraph">
+Door #02.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b06c"></span>B06C</td>
+<td class="instruction">DEFB $05,$0C</td>
+<td class="comment-1" rowspan="1">Coordinates: 05/ 0C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b06e"></span>B06E</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1">Colour: 
+
+
+YELLOW.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b06f"></span>B06F</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1">Leads to room: 03.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b070"></span>
+<div class="comments">
+<div class="paragraph">
+Door #03.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b070"></span>B070</td>
+<td class="instruction">DEFB $1D,$07</td>
+<td class="comment-1" rowspan="1">Coordinates: 1D/ 07.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b072"></span>B072</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1">Colour: 
+
+
+RED.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b073"></span>B073</td>
+<td class="instruction">DEFB $0E</td>
+<td class="comment-1" rowspan="1">Leads to room: 0E.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b074"></span>B074</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b075"></span>
+<div class="comments">
+<div class="paragraph">
+Ladders:
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b075"></span>B075</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b076"></span>
+<div class="comments">
+<div class="paragraph">
+Keys and locked doors.
+</div>
+<div class="paragraph">
+Key/ Door #01.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b076"></span>B076</td>
+<td class="instruction">DEFB $1C,$17</td>
+<td class="comment-1" rowspan="1">Locked-door coordinates: 1C/ 17.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b078"></span>B078</td>
+<td class="instruction">DEFB $03,$15</td>
+<td class="comment-1" rowspan="1">Key coordinates: 03/ 15.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b07a"></span>B07A</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1">Key ID: 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b07b"></span>B07B</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1">Collected: NO.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b07c"></span>
+<div class="comments">
+<div class="paragraph">
+Key/ Door #02.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b07c"></span>B07C</td>
+<td class="instruction">DEFB $08,$17</td>
+<td class="comment-1" rowspan="1">Locked-door coordinates: 08/ 17.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b07e"></span>B07E</td>
+<td class="instruction">DEFB $21,$0B</td>
+<td class="comment-1" rowspan="1">Key coordinates: 21/ 0B.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b080"></span>B080</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1">Key ID: 02.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b081"></span>B081</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1">Collected: NO.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b082"></span>
+<div class="comments">
+<div class="paragraph">
+Key/ Door #03.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b082"></span>B082</td>
+<td class="instruction">DEFB $1C,$12</td>
+<td class="comment-1" rowspan="1">Locked-door coordinates: 1C/ 12.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b084"></span>B084</td>
+<td class="instruction">DEFB $02,$10</td>
+<td class="comment-1" rowspan="1">Key coordinates: 02/ 10.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b086"></span>B086</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1">Key ID: 03.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b087"></span>B087</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1">Collected: NO.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b088"></span>
+<div class="comments">
+<div class="paragraph">
+Key/ Door #04.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b088"></span>B088</td>
+<td class="instruction">DEFB $06,$12</td>
+<td class="comment-1" rowspan="1">Locked-door coordinates: 06/ 12.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b08a"></span>B08A</td>
+<td class="instruction">DEFB $21,$15</td>
+<td class="comment-1" rowspan="1">Key coordinates: 21/ 15.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b08c"></span>B08C</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1">Key ID: 04.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b08d"></span>B08D</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1">Collected: NO.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b08e"></span>
+<div class="comments">
+<div class="paragraph">
+Key/ Door #05.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b08e"></span>B08E</td>
+<td class="instruction">DEFB $1C,$0D</td>
+<td class="comment-1" rowspan="1">Locked-door coordinates: 1C/ 0D.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b090"></span>B090</td>
+<td class="instruction">DEFB $03,$06</td>
+<td class="comment-1" rowspan="1">Key coordinates: 03/ 06.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b092"></span>B092</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1">Key ID: 05.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b093"></span>B093</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1">Collected: NO.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b094"></span>
+<div class="comments">
+<div class="paragraph">
+Key/ Door #06.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b094"></span>B094</td>
+<td class="instruction">DEFB $08,$08</td>
+<td class="comment-1" rowspan="1">Locked-door coordinates: 08/ 08.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b096"></span>B096</td>
+<td class="instruction">DEFB $0E,$0B</td>
+<td class="comment-1" rowspan="1">Key coordinates: 0E/ 0B.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b098"></span>B098</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1">Key ID: 06.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b099"></span>B099</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1">Collected: NO.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b09a"></span>B09A</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b09b"></span>
+<div class="comments">
+<div class="paragraph">
+Portholes:
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b09b"></span>B09B</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b09c"></span>
+<div class="comments">
+<div class="paragraph">
+Pirates:
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b09c"></span>B09C</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b09d"></span>
+<div class="comments">
+<div class="paragraph">
+Items:
+</div>
+<div class="paragraph">
+Item #01.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b09d"></span>B09D</td>
+<td class="instruction">DEFB $1F,$14</td>
+<td class="comment-1" rowspan="1">Coordinates: 1F/ 14.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b09f"></span>B09F</td>
+<td class="instruction">DEFB $02,$02</td>
+<td class="comment-1" rowspan="1">Sprite width/ height: 02/ 02.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0a1"></span>B0A1</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1">Colour: 
+
+
+GREEN.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0a2"></span>B0A2</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1">Collected: NO.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0a3"></span>B0A3</td>
+<td class="instruction">DEFB $64</td>
+<td class="comment-1" rowspan="1">UDG: <a href="8478.html#8698">Graphics_Chest</a> (64).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b0a4"></span>
+<div class="comments">
+<div class="paragraph">
+Item #02.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0a4"></span>B0A4</td>
+<td class="instruction">DEFB $15,$14</td>
+<td class="comment-1" rowspan="1">Coordinates: 15/ 14.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0a6"></span>B0A6</td>
+<td class="instruction">DEFB $02,$02</td>
+<td class="comment-1" rowspan="1">Sprite width/ height: 02/ 02.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0a8"></span>B0A8</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1">Colour: 
+
+
+CYAN.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0a9"></span>B0A9</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1">Collected: NO.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0aa"></span>B0AA</td>
+<td class="instruction">DEFB $70</td>
+<td class="comment-1" rowspan="1">UDG: <a href="8478.html#86f8">Graphics_LogBook</a> (70).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b0ab"></span>
+<div class="comments">
+<div class="paragraph">
+Item #03.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0ab"></span>B0AB</td>
+<td class="instruction">DEFB $06,$14</td>
+<td class="comment-1" rowspan="1">Coordinates: 06/ 14.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0ad"></span>B0AD</td>
+<td class="instruction">DEFB $02,$02</td>
+<td class="comment-1" rowspan="1">Sprite width/ height: 02/ 02.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0af"></span>B0AF</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1">Colour: 
+
+
+GREEN.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0b0"></span>B0B0</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1">Collected: NO.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0b1"></span>B0B1</td>
+<td class="instruction">DEFB $60</td>
+<td class="comment-1" rowspan="1">UDG: <a href="8478.html#8678">Graphics_Pistol</a> (60).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b0b2"></span>
+<div class="comments">
+<div class="paragraph">
+Item #04.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0b2"></span>B0B2</td>
+<td class="instruction">DEFB $20,$0F</td>
+<td class="comment-1" rowspan="1">Coordinates: 20/ 0F.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0b4"></span>B0B4</td>
+<td class="instruction">DEFB $02,$02</td>
+<td class="comment-1" rowspan="1">Sprite width/ height: 02/ 02.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0b6"></span>B0B6</td>
+<td class="instruction">DEFB $07</td>
+<td class="comment-1" rowspan="1">Colour: 
+
+
+WHITE.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0b7"></span>B0B7</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1">Collected: NO.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0b8"></span>B0B8</td>
+<td class="instruction">DEFB $68</td>
+<td class="comment-1" rowspan="1">UDG: <a href="8478.html#86b8">Graphics_Map</a> (68).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b0b9"></span>
+<div class="comments">
+<div class="paragraph">
+Item #05.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0b9"></span>B0B9</td>
+<td class="instruction">DEFB $0F,$0F</td>
+<td class="comment-1" rowspan="1">Coordinates: 0F/ 0F.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0bb"></span>B0BB</td>
+<td class="instruction">DEFB $02,$02</td>
+<td class="comment-1" rowspan="1">Sprite width/ height: 02/ 02.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0bd"></span>B0BD</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1">Colour: 
+
+
+MAGENTA.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0be"></span>B0BE</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1">Collected: NO.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0bf"></span>B0BF</td>
+<td class="instruction">DEFB $64</td>
+<td class="comment-1" rowspan="1">UDG: <a href="8478.html#8698">Graphics_Chest</a> (64).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b0c0"></span>
+<div class="comments">
+<div class="paragraph">
+Item #06.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0c0"></span>B0C0</td>
+<td class="instruction">DEFB $04,$0F</td>
+<td class="comment-1" rowspan="1">Coordinates: 04/ 0F.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0c2"></span>B0C2</td>
+<td class="instruction">DEFB $02,$02</td>
+<td class="comment-1" rowspan="1">Sprite width/ height: 02/ 02.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0c4"></span>B0C4</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1">Colour: 
+
+
+CYAN.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0c5"></span>B0C5</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1">Collected: NO.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0c6"></span>B0C6</td>
+<td class="instruction">DEFB $58</td>
+<td class="comment-1" rowspan="1">UDG: <a href="8478.html#8638">Graphics_Swag</a> (58).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b0c7"></span>
+<div class="comments">
+<div class="paragraph">
+Item #07.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0c7"></span>B0C7</td>
+<td class="instruction">DEFB $1F,$0A</td>
+<td class="comment-1" rowspan="1">Coordinates: 1F/ 0A.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0c9"></span>B0C9</td>
+<td class="instruction">DEFB $02,$02</td>
+<td class="comment-1" rowspan="1">Sprite width/ height: 02/ 02.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0cb"></span>B0CB</td>
+<td class="instruction">DEFB $07</td>
+<td class="comment-1" rowspan="1">Colour: 
+
+
+WHITE.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0cc"></span>B0CC</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1">Collected: NO.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0cd"></span>B0CD</td>
+<td class="instruction">DEFB $50</td>
+<td class="comment-1" rowspan="1">UDG: <a href="8478.html#85f8">Graphics_CandleStick</a> (50).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b0ce"></span>
+<div class="comments">
+<div class="paragraph">
+Item #08.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0ce"></span>B0CE</td>
+<td class="instruction">DEFB $15,$0A</td>
+<td class="comment-1" rowspan="1">Coordinates: 15/ 0A.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0d0"></span>B0D0</td>
+<td class="instruction">DEFB $02,$02</td>
+<td class="comment-1" rowspan="1">Sprite width/ height: 02/ 02.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0d2"></span>B0D2</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1">Colour: 
+
+
+CYAN.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0d3"></span>B0D3</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1">Collected: NO.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0d4"></span>B0D4</td>
+<td class="instruction">DEFB $6C</td>
+<td class="comment-1" rowspan="1">UDG: <a href="8478.html#86d8">Graphics_SpyGlass</a> (6C).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b0d5"></span>
+<div class="comments">
+<div class="paragraph">
+Item #09.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0d5"></span>B0D5</td>
+<td class="instruction">DEFB $15,$05</td>
+<td class="comment-1" rowspan="1">Coordinates: 15/ 05.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0d7"></span>B0D7</td>
+<td class="instruction">DEFB $02,$02</td>
+<td class="comment-1" rowspan="1">Sprite width/ height: 02/ 02.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0d9"></span>B0D9</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1">Colour: 
+
+
+GREEN.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0da"></span>B0DA</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1">Collected: NO.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0db"></span>B0DB</td>
+<td class="instruction">DEFB $64</td>
+<td class="comment-1" rowspan="1">UDG: <a href="8478.html#8698">Graphics_Chest</a> (64).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b0dc"></span>
+<div class="comments">
+<div class="paragraph">
+Item #10.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0dc"></span>B0DC</td>
+<td class="instruction">DEFB $06,$05</td>
+<td class="comment-1" rowspan="1">Coordinates: 06/ 05.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0de"></span>B0DE</td>
+<td class="instruction">DEFB $02,$02</td>
+<td class="comment-1" rowspan="1">Sprite width/ height: 02/ 02.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0e0"></span>B0E0</td>
+<td class="instruction">DEFB $07</td>
+<td class="comment-1" rowspan="1">Colour: 
+
+
+WHITE.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0e1"></span>B0E1</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1">Collected: NO.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0e2"></span>B0E2</td>
+<td class="instruction">DEFB $54</td>
+<td class="comment-1" rowspan="1">UDG: <a href="8478.html#8618">Graphics_Sword</a> (54).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0e3"></span>B0E3</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b0e4"></span>
+<div class="comments">
+<div class="paragraph">
+Furniture:
+</div>
+<div class="paragraph">
+Item #01.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0e4"></span>B0E4</td>
+<td class="instruction">DEFB $15,$11</td>
+<td class="comment-1" rowspan="1">Coordinates: 15/ 11.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0e6"></span>B0E6</td>
+<td class="instruction">DEFB $20</td>
+<td class="comment-1" rowspan="1">UDG: <a href="8778.html">Graphics_Barrels</a> (20).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0e7"></span>B0E7</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1">Colour: 
+
+
+GREEN.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b0e8"></span>
+<div class="comments">
+<div class="paragraph">
+Item #02.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0e8"></span>B0E8</td>
+<td class="instruction">DEFB $13,$07</td>
+<td class="comment-1" rowspan="1">Coordinates: 13/ 07.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0ea"></span>B0EA</td>
+<td class="instruction">DEFB $20</td>
+<td class="comment-1" rowspan="1">UDG: <a href="8778.html">Graphics_Barrels</a> (20).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0eb"></span>B0EB</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1">Colour: 
+
+
+CYAN.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0ec"></span>B0EC</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b0ed"></span>
+<div class="comments">
+<div class="paragraph">
+Lifts:
+</div>
+<div class="paragraph">
+Lift #01.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0ed"></span>B0ED</td>
+<td class="instruction">DEFB $19,$13</td>
+<td class="comment-1" rowspan="1">Coordinates: 19/ 13.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0ef"></span>B0EF</td>
+<td class="instruction">DEFB $03,$01</td>
+<td class="comment-1" rowspan="1">Horizontal/ vertical offset: 03/ 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0f1"></span>B0F1</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Horizontal movement: NONE.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0f2"></span>B0F2</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Vertical movement: -1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0f3"></span>B0F3</td>
+<td class="instruction">DEFB $24</td>
+<td class="comment-1" rowspan="1">UDG: <a href="F27B.html#f29b">F29B</a> (24).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0f4"></span>B0F4</td>
+<td class="instruction">DEFB $04,$01</td>
+<td class="comment-1" rowspan="1">Sprite width/ height: 04/ 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0f6"></span>B0F6</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1">Colour: 
+
+
+CYAN.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0f7"></span>B0F7</td>
+<td class="instruction">DEFB $13,$03</td>
+<td class="comment-1" rowspan="1">Top limit (row/ offset): 13/ 03.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0f9"></span>B0F9</td>
+<td class="instruction">DEFB $03,$01</td>
+<td class="comment-1" rowspan="1">Bottom limit (row/ offset): 03/ 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0fb"></span>B0FB</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">Not used by the game.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b0fd"></span>
+<div class="comments">
+<div class="paragraph">
+Lift #02.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0fd"></span>B0FD</td>
+<td class="instruction">DEFB $0D,$04</td>
+<td class="comment-1" rowspan="1">Coordinates: 0D/ 04.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b0ff"></span>B0FF</td>
+<td class="instruction">DEFB $03,$01</td>
+<td class="comment-1" rowspan="1">Horizontal/ vertical offset: 03/ 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b101"></span>B101</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Horizontal movement: NONE.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b102"></span>B102</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1">Vertical movement: +1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b103"></span>B103</td>
+<td class="instruction">DEFB $24</td>
+<td class="comment-1" rowspan="1">UDG: <a href="F27B.html#f29b">F29B</a> (24).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b104"></span>B104</td>
+<td class="instruction">DEFB $04,$01</td>
+<td class="comment-1" rowspan="1">Sprite width/ height: 04/ 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b106"></span>B106</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1">Colour: 
+
+
+CYAN.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b107"></span>B107</td>
+<td class="instruction">DEFB $13,$03</td>
+<td class="comment-1" rowspan="1">Top limit (row/ offset): 13/ 03.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b109"></span>B109</td>
+<td class="instruction">DEFB $03,$01</td>
+<td class="comment-1" rowspan="1">Bottom limit (row/ offset): 03/ 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b10b"></span>B10B</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">Not used by the game.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b10d"></span>B10D</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b10e"></span>
+<div class="comments">
+<div class="paragraph">
+Disappearing floors:
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b10e"></span>B10E</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="AF68.html">AF68</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b038">Map</a></td>
+<td class="next">
+Next: <a href="B10F.html">B10F</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
+<div><a href="../dec/asm/45112.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

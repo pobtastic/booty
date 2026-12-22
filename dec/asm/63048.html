@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -99,7 +99,10 @@ Next: <a href="63084.html">63084</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="63195.html">MusicThemeTune</a>, <a href="63426.html">SoundHandler_FuseQuiet</a>, <a href="63501.html">Controller_AnimalSounds</a> and <a href="63543.html">SoundHandler_BirdSound</a>.
+Used by the routines at <a href="63195.html">Music_ThemeTune</a>, <a href="63426.html">SoundHandler_FuseQuiet</a>, <a href="63501.html">Controller_AnimalSounds</a> and <a href="63543.html">SoundHandler_BirdSound</a>.
+</div>
+<div class="paragraph">
+Plays a steady note, as the delay never changes.
 </div>
 </div>
 <table class="input">
@@ -118,7 +121,7 @@ Used by the routines at <a href="63195.html">MusicThemeTune</a>, <a href="63426.
 </td>
 </tr>
 <tr>
-<td class="asm-label">PlayWave1</td>
+<td class="asm-label">Play_WaveOne</td>
 <td class="address-2"><span id="63048"></span>63048</td>
 <td class="instruction">PUSH BC</td>
 <td class="comment-1" rowspan="1">Stash the delay counter on the stack.</td>
@@ -215,7 +218,7 @@ Used by the routines at <a href="63195.html">MusicThemeTune</a>, <a href="63426.
 <td class="asm-label"></td>
 <td class="address-1"><span id="63079"></span>63079</td>
 <td class="instruction">LD A,E</td>
-<td class="comment-1" rowspan="3">Keep looping back to <a href="63048.html">PlayWave1</a> until the duration counter is zero.</td>
+<td class="comment-1" rowspan="3">Keep looping back to <a href="63048.html">Play_WaveOne</a> until the duration counter is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -225,7 +228,7 @@ Used by the routines at <a href="63195.html">MusicThemeTune</a>, <a href="63426.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="63081"></span>63081</td>
-<td class="instruction">JR NZ,<a href="63048.html#63048">PlayWave1</a></td>
+<td class="instruction">JR NZ,<a href="63048.html#63048">Play_WaveOne</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -246,8 +249,8 @@ Next: <a href="63084.html">63084</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/F648.html">Switch to hexadecimal</a>.</div>

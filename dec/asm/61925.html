@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -102,7 +102,7 @@ Next: <a href="61948.html">61948</a>
 Used by the routine at <a href="61703.html">Handler_KeysAndLockedDoors</a>.
 </div>
 <div class="paragraph">
-Walks <a href="23514.html">ReferenceKeysAndLockedDoors</a> looking for an entry whose key ID matches <span class="register">A</span>.
+Walks <a href="23514.html">Reference_KeysAndLockedDoors</a> looking for an entry whose key ID matches <span class="register">A</span>.
 </div>
 </div>
 <table class="input">
@@ -126,7 +126,7 @@ Walks <a href="23514.html">ReferenceKeysAndLockedDoors</a> looking for an entry 
 </td>
 </tr>
 <tr>
-<td class="asm-label">FindMatchingKey</td>
+<td class="asm-label">Find_MatchingKey</td>
 <td class="address-2"><span id="61925"></span>61925</td>
 <td class="instruction">LD DE,6</td>
 <td class="comment-1" rowspan="1"><span class="register">DE</span>=0006 (key entry length).</td>
@@ -141,10 +141,20 @@ Walks <a href="23514.html">ReferenceKeysAndLockedDoors</a> looking for an entry 
 <td class="asm-label"></td>
 <td class="address-1"><span id="61929"></span>61929</td>
 <td class="instruction">LD IX,(23514)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at *<a href="23514.html">ReferenceKeysAndLockedDoors</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at *<a href="23514.html">Reference_KeysAndLockedDoors</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">FindMatchingKey_ScanLoop</td>
+<td class="routine-comment" colspan="5">
+<span id="61933"></span>
+<div class="comments">
+<div class="paragraph">
+For each key in the room.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_MatchingKey_ScanLoop</td>
 <td class="address-2"><span id="61933"></span>61933</td>
 <td class="instruction">LD A,(IX+0)</td>
 <td class="comment-1" rowspan="3">Return if this key entry is the terminator (255).</td>
@@ -184,8 +194,8 @@ Walks <a href="23514.html">ReferenceKeysAndLockedDoors</a> looking for an entry 
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="61946"></span>61946</td>
-<td class="instruction">JR <a href="61925.html#61933">FindMatchingKey_ScanLoop</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="61925.html#61933">FindMatchingKey_ScanLoop</a>.</td>
+<td class="instruction">JR <a href="61925.html#61933">Find_MatchingKey_ScanLoop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="61925.html#61933">Find_MatchingKey_ScanLoop</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -200,8 +210,8 @@ Next: <a href="61948.html">61948</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/F1E5.html">Switch to hexadecimal</a>.</div>

@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -102,7 +102,7 @@ Next: <a href="43844.html">43844</a>
 Used by the routine at <a href="43012.html">Controller_DrawRoom</a>.
 </div>
 <div class="paragraph">
-This is similar to <a href="43671.html">UnpackAllRooms</a>, however instead of copying ALL the room data from the default room data into the rooms data buffer, this routine copies a single room from the room data buffers into the active room buffer. The reason for this is that the game opens with the default positions for everything held by the defaults but as the player moves around the game and interacts with doors/ keys/ items/ etc, the buffers keep track of what's been collected, and where the pirates were when the player left the room so when they're revisited, they can then retain those changes.
+This is similar to <a href="43671.html">Unpack_AllRooms</a>, however instead of copying ALL the room data from the default room data into the rooms data buffer, this routine copies a single room from the room data buffers into the active room buffer. The reason for this is that the game opens with the default positions for everything held by the defaults but as the player moves around the game and interacts with doors/ keys/ items/ etc, the buffers keep track of what's been collected, and where the pirates were when the player left the room so when they're revisited, they can then retain those changes.
 </div>
 </div>
 </td>
@@ -112,16 +112,16 @@ This is similar to <a href="43671.html">UnpackAllRooms</a>, however instead of c
 <span id="43764"></span>
 <div class="comments">
 <div class="paragraph">
-In <a href="47785.html">TableRoomData</a> the pointers to the room data are stored backwards from 22-1.
+In <a href="47785.html">Table_RoomData</a> the pointers to the room data are stored backwards from 22-1.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">UnpackRoom</td>
+<td class="asm-label">Unpack_Room</td>
 <td class="address-2"><span id="43764"></span>43764</td>
 <td class="instruction">LD A,(23508)</td>
-<td class="comment-1" rowspan="9">Take 22-*<a href="23508.html">TempCurrentRoomID</a> then multiply by 2 (as it's an address we fetch, so is 16 bit) finally add <a href="47785.html">TableRoomData</a> to point to the correct room buffer data address in the room data table for the current room and store the pointer in <span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="9">Take 22-*<a href="23508.html">Temporary_CurrentRoomID</a> then multiply by 2 (as it's an address we fetch, so is 16 bit) finally add <a href="47785.html">Table_RoomData</a> to point to the correct room buffer data address in the room data table for the current room and store the pointer in <span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -230,7 +230,7 @@ Now move onto actually copying the room data.
 <td class="asm-label"></td>
 <td class="address-1"><span id="43790"></span>43790</td>
 <td class="instruction">LD HL,47831</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="47831.html">BufferCurrentRoomData</a>.</td>
+<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="47831.html">Buffer_CurrentRoomData</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -240,7 +240,7 @@ Now move onto actually copying the room data.
 Set up counters for copying data from the default state to the room buffer.
 </div>
 <div class="paragraph">
-The counter length relates to the length of the data for each instance of the "thing" being copied (NOT the length of the data being copied). For an example; portholes are 3 bytes of data each, so <span class="register">B</span> is 3 when calling <a href="43970.html">CopyRoomData</a>. How many portholes being copied just depends on when the loop reads a termination character (255).
+The counter length relates to the length of the data for each instance of the "thing" being copied (NOT the length of the data being copied). For an example; portholes are 3 bytes of data each, so <span class="register">B</span> is 3 when calling <a href="43970.html">Copy_RoomData</a>. How many portholes being copied just depends on when the loop reads a termination character (255).
 </div>
 </div>
 </td>
@@ -254,7 +254,7 @@ The counter length relates to the length of the data for each instance of the "t
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43795"></span>43795</td>
-<td class="instruction">CALL <a href="43970.html">CopyRoomData</a></td>
+<td class="instruction">CALL <a href="43970.html">Copy_RoomData</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -265,7 +265,7 @@ The counter length relates to the length of the data for each instance of the "t
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43800"></span>43800</td>
-<td class="instruction">CALL <a href="43970.html">CopyRoomData</a></td>
+<td class="instruction">CALL <a href="43970.html">Copy_RoomData</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -276,7 +276,7 @@ The counter length relates to the length of the data for each instance of the "t
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43805"></span>43805</td>
-<td class="instruction">CALL <a href="43970.html">CopyRoomData</a></td>
+<td class="instruction">CALL <a href="43970.html">Copy_RoomData</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -287,7 +287,7 @@ The counter length relates to the length of the data for each instance of the "t
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43810"></span>43810</td>
-<td class="instruction">CALL <a href="43970.html">CopyRoomData</a></td>
+<td class="instruction">CALL <a href="43970.html">Copy_RoomData</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -298,7 +298,7 @@ The counter length relates to the length of the data for each instance of the "t
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43815"></span>43815</td>
-<td class="instruction">CALL <a href="43970.html">CopyRoomData</a></td>
+<td class="instruction">CALL <a href="43970.html">Copy_RoomData</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -309,7 +309,7 @@ The counter length relates to the length of the data for each instance of the "t
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43820"></span>43820</td>
-<td class="instruction">CALL <a href="43970.html">CopyRoomData</a></td>
+<td class="instruction">CALL <a href="43970.html">Copy_RoomData</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -320,7 +320,7 @@ The counter length relates to the length of the data for each instance of the "t
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43825"></span>43825</td>
-<td class="instruction">CALL <a href="43970.html">CopyRoomData</a></td>
+<td class="instruction">CALL <a href="43970.html">Copy_RoomData</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -331,7 +331,7 @@ The counter length relates to the length of the data for each instance of the "t
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43830"></span>43830</td>
-<td class="instruction">CALL <a href="43970.html">CopyRoomData</a></td>
+<td class="instruction">CALL <a href="43970.html">Copy_RoomData</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -342,7 +342,7 @@ The counter length relates to the length of the data for each instance of the "t
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43835"></span>43835</td>
-<td class="instruction">CALL <a href="43970.html">CopyRoomData</a></td>
+<td class="instruction">CALL <a href="43970.html">Copy_RoomData</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -353,7 +353,7 @@ The counter length relates to the length of the data for each instance of the "t
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43840"></span>43840</td>
-<td class="instruction">CALL <a href="43970.html">CopyRoomData</a></td>
+<td class="instruction">CALL <a href="43970.html">Copy_RoomData</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -374,8 +374,8 @@ Next: <a href="43844.html">43844</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/AAF4.html">Switch to hexadecimal</a>.</div>

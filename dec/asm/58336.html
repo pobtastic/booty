@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -99,7 +99,10 @@ Next: <a href="58479.html">58479</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="57000.html">InitialiseGame</a>.
+Used by the routine at <a href="57000.html">Initialise_Game</a>.
+</div>
+<div class="paragraph">
+Moves each of the five sparks outwards from the explosion. The player loses a life if one touches them.
 </div>
 </div>
 </td>
@@ -108,7 +111,7 @@ Used by the routine at <a href="57000.html">InitialiseGame</a>.
 <td class="asm-label">Handler_Explosion</td>
 <td class="address-2"><span id="58336"></span>58336</td>
 <td class="instruction">LD A,(62171)</td>
-<td class="comment-1" rowspan="3">Return if *<a href="62171.html">TableBombSparks</a> has no active sparks.</td>
+<td class="comment-1" rowspan="3">Return if *<a href="62171.html">Table_BombSparks</a> has no active sparks.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -124,7 +127,7 @@ Used by the routine at <a href="57000.html">InitialiseGame</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="58342"></span>58342</td>
 <td class="instruction">LD IX,62171</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="62171.html">TableBombSparks</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="62171.html">Table_BombSparks</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -141,7 +144,10 @@ Used by the routine at <a href="57000.html">InitialiseGame</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="58352"></span>58352</td>
 <td class="instruction">LD A,16</td>
-<td class="comment-1" rowspan="4">Set INK: WHITE (7).</td>
+<td class="comment-1" rowspan="4">Set INK to 
+
+
+WHITE.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -163,6 +169,16 @@ Used by the routine at <a href="57000.html">InitialiseGame</a>.
 <td class="address-1"><span id="58358"></span>58358</td>
 <td class="instruction">LD B,5</td>
 <td class="comment-1" rowspan="1"><span class="register">B</span>=5 (five sparks).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="58360"></span>
+<div class="comments">
+<div class="paragraph">
+For each spark.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Handler_Explosion_Loop</td>
@@ -192,7 +208,7 @@ Used by the routine at <a href="57000.html">InitialiseGame</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="58370"></span>58370</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="3">Jump to <a href="58336.html#58386">Handler_Explosion_AddVelocity</a> if the spark is off the right.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="58336.html#58386">Handler_Explosion_AddVelocity</a> if the spark is off the left.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -208,7 +224,7 @@ Used by the routine at <a href="57000.html">InitialiseGame</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="58375"></span>58375</td>
 <td class="instruction">CP 2</td>
-<td class="comment-1" rowspan="2">Jump to <a href="58336.html#58386">Handler_Explosion_AddVelocity</a> if the spark is off the left.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="58336.html#58386">Handler_Explosion_AddVelocity</a> if the spark is off the right.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -229,7 +245,7 @@ Used by the routine at <a href="57000.html">InitialiseGame</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="58381"></span>58381</td>
-<td class="instruction">CALL <a href="59271.html">PrintSpriteUpdateBuffer</a></td>
+<td class="instruction">CALL <a href="59271.html">Restore_Background</a></td>
 <td class="comment-1" rowspan="1">Erase the spark's previous tile.</td>
 </tr>
 <tr>
@@ -242,6 +258,16 @@ Used by the routine at <a href="57000.html">InitialiseGame</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="58385"></span>58385</td>
 <td class="instruction">POP BC</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="58386"></span>
+<div class="comments">
+<div class="paragraph">
+Move the spark away from the centre of the explosion.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Handler_Explosion_AddVelocity</td>
@@ -301,7 +327,7 @@ Used by the routine at <a href="57000.html">InitialiseGame</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="58406"></span>58406</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="3">Jump to <a href="58336.html#58459">Handler_Explosion_Next</a> if the new column is off the right.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="58336.html#58459">Handler_Explosion_Next</a> if the new column is off the left.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -317,7 +343,7 @@ Used by the routine at <a href="57000.html">InitialiseGame</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="58411"></span>58411</td>
 <td class="instruction">CP 2</td>
-<td class="comment-1" rowspan="2">Jump to <a href="58336.html#58459">Handler_Explosion_Next</a> if the new column is off the left.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="58336.html#58459">Handler_Explosion_Next</a> if the new column is off the right.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -351,7 +377,7 @@ Used by the routine at <a href="57000.html">InitialiseGame</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="58426"></span>58426</td>
-<td class="instruction">CALL <a href="60051.html">PrintSprite</a></td>
+<td class="instruction">CALL <a href="60051.html">Print_Sprite</a></td>
 <td class="comment-1" rowspan="1">Print the spark.</td>
 </tr>
 <tr>
@@ -364,7 +390,7 @@ Used by the routine at <a href="57000.html">InitialiseGame</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="58432"></span>58432</td>
 <td class="instruction">LD A,(62002)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="62001.html#62002">PlayerVerticalCoordinate</a>.</td>
+<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="62001.html#62002">Player_VerticalCoordinate</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -393,7 +419,7 @@ Used by the routine at <a href="57000.html">InitialiseGame</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="58443"></span>58443</td>
 <td class="instruction">LD A,(62001)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="62001.html">TablePlayerAttributes</a>.</td>
+<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="62001.html">Table_PlayerAttributes</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -426,8 +452,18 @@ Used by the routine at <a href="57000.html">InitialiseGame</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="58456"></span>58456</td>
-<td class="instruction">JP <a href="58209.html#58275">HousekeepStackThenLoseLife</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="58209.html#58275">HousekeepStackThenLoseLife</a> to lose a life.</td>
+<td class="instruction">JP <a href="58209.html#58275">Lose_Life_HousekeepStack</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="58209.html#58275">Lose_Life_HousekeepStack</a> to lose a life.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="58459"></span>
+<div class="comments">
+<div class="paragraph">
+This spark is finished with, so move on to the next one.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Handler_Explosion_Next</td>
@@ -504,8 +540,8 @@ Next: <a href="58479.html">58479</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/E3E0.html">Switch to hexadecimal</a>.</div>

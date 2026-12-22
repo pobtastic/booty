@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -99,7 +99,10 @@ Next: <a href="60797.html">60797</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="57000.html">InitialiseGame</a>.
+Used by the routine at <a href="57000.html">Initialise_Game</a>.
+</div>
+<div class="paragraph">
+Handles the player's movement using the keyboard, along with pausing the game and turning the music on or off. In demo mode, any key ends the demo.
 </div>
 </div>
 </td>
@@ -115,7 +118,7 @@ See <a href="54649.html">GoldfishGame_PlayerControls</a>.
 </td>
 </tr>
 <tr>
-<td class="asm-label">PlayerControls</td>
+<td class="asm-label">Player_Controls</td>
 <td class="address-2"><span id="60725"></span>60725</td>
 <td class="instruction">CALL 654</td>
 <td class="comment-1" rowspan="1">Call <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/654.html">KEY_SCAN</a>.</td>
@@ -124,7 +127,7 @@ See <a href="54649.html">GoldfishGame_PlayerControls</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60728"></span>60728</td>
 <td class="instruction">LD A,(23536)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="60725.html#60742">Check_PlayerControls</a> if *<a href="23536.html">GameState</a> is not demo mode.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="60725.html#60742">Check_PlayerControls</a> if *<a href="23536.html">Game_State</a> is not demo mode.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -156,8 +159,8 @@ See <a href="54649.html">GoldfishGame_PlayerControls</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60739"></span>60739</td>
-<td class="instruction">JP <a href="60815.html">RestoreFontAndSounds</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="60815.html">RestoreFontAndSounds</a>.</td>
+<td class="instruction">JP <a href="60815.html">Restore_FontAndSounds</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="60815.html">Restore_FontAndSounds</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -173,7 +176,7 @@ All player controls use the user-defined keys except Kempston.
 <td class="asm-label">Check_PlayerControls</td>
 <td class="address-2"><span id="60742"></span>60742</td>
 <td class="instruction">LD IX,62001</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="62001.html">TablePlayerAttributes</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="62001.html">Table_PlayerAttributes</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -201,12 +204,12 @@ Check against <a href="23531.html">UserDefinedKeys_Left</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60750"></span>60750</td>
 <td class="instruction">CP (HL)</td>
-<td class="comment-1" rowspan="2">Jump to <a href="60233.html">PlayerMoveLeft</a> if "left" has been pressed.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="60233.html">Player_MoveLeft</a> if "left" has been pressed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60751"></span>60751</td>
-<td class="instruction">JP Z,<a href="60233.html">PlayerMoveLeft</a></td>
+<td class="instruction">JP Z,<a href="60233.html">Player_MoveLeft</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -228,12 +231,12 @@ Check against <a href="23531.html#23532">UserDefinedKeys_Right</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60755"></span>60755</td>
 <td class="instruction">CP (HL)</td>
-<td class="comment-1" rowspan="2">Jump to <a href="60165.html">PlayerMoveRight</a> if "right" has been pressed.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="60165.html">Player_MoveRight</a> if "right" has been pressed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60756"></span>60756</td>
-<td class="instruction">JP Z,<a href="60165.html">PlayerMoveRight</a></td>
+<td class="instruction">JP Z,<a href="60165.html">Player_MoveRight</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -375,10 +378,20 @@ Handle the game being paused.
 <td class="comment-1" rowspan="1">Disable interrupts.</td>
 </tr>
 <tr>
-<td class="asm-label">InGamePauseLoop</td>
+<td class="routine-comment" colspan="5">
+<span id="60783"></span>
+<div class="comments">
+<div class="paragraph">
+Wait here until any key is pressed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Player_Controls_PauseLoop</td>
 <td class="address-2"><span id="60783"></span>60783</td>
-<td class="instruction">CALL <a href="59865.html">InGamePause</a></td>
-<td class="comment-1" rowspan="1">Call <a href="59865.html">InGamePause</a>.</td>
+<td class="instruction">CALL <a href="59865.html">InGame_Pause</a></td>
+<td class="comment-1" rowspan="1">Call <a href="59865.html">InGame_Pause</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -390,7 +403,7 @@ Handle the game being paused.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60789"></span>60789</td>
 <td class="instruction">LD A,E</td>
-<td class="comment-1" rowspan="3">Jump to <a href="60725.html#60783">InGamePauseLoop</a> if no keys have been pressed.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="60725.html#60783">Player_Controls_PauseLoop</a> if no keys have been pressed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -400,7 +413,7 @@ Handle the game being paused.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60792"></span>60792</td>
-<td class="instruction">JP Z,<a href="60725.html#60783">InGamePauseLoop</a></td>
+<td class="instruction">JP Z,<a href="60725.html#60783">Player_Controls_PauseLoop</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -427,8 +440,8 @@ Next: <a href="60797.html">60797</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/ED35.html">Switch to hexadecimal</a>.</div>

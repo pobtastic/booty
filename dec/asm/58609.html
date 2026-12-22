@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -99,10 +99,10 @@ Next: <a href="58753.html">58753</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="57000.html">InitialiseGame</a>.
+Used by the routine at <a href="57000.html">Initialise_Game</a>.
 </div>
 <div class="paragraph">
-Writes 255 into the display file at each lift that is not on sub-row 0. Called from the game loop after <a href="59425.html">Handler_Lifts</a>.
+Writes 255 into the display file at each lift which moves vertically. Called from the game loop after <a href="59425.html">Handler_Lifts</a>.
 </div>
 </div>
 </td>
@@ -111,7 +111,7 @@ Writes 255 into the display file at each lift that is not on sub-row 0. Called f
 <td class="asm-label">Handler_LiftMasks</td>
 <td class="address-2"><span id="58609"></span>58609</td>
 <td class="instruction">LD IX,(23524)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="23524.html">ReferenceLifts</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at *<a href="23524.html">Reference_Lifts</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -209,7 +209,7 @@ Walk the lift table painting a mask under each moving lift.
 <td class="asm-label"></td>
 <td class="address-1"><span id="58647"></span>58647</td>
 <td class="instruction">DEC B</td>
-<td class="comment-1" rowspan="1">Move one row up for sub-row 0.</td>
+<td class="comment-1" rowspan="1">Move one row down for sub-row 0.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -218,10 +218,30 @@ Walk the lift table painting a mask under each moving lift.
 <td class="comment-1" rowspan="1">Call <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/3545.html">CL_SET</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="58651"></span>
+<div class="comments">
+<div class="paragraph">
+Every sub-row except 1 draws its mask in one go.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Handler_LiftMasks_SetFourRows</td>
 <td class="address-2"><span id="58651"></span>58651</td>
 <td class="instruction">LD D,4</td>
 <td class="comment-1" rowspan="1"><span class="register">D</span>=4 (four pixel rows of mask).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="58653"></span>
+<div class="comments">
+<div class="paragraph">
+For each pixel row of the mask.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Handler_LiftMasks_NextPixelRow</td>
@@ -290,6 +310,16 @@ Walk the lift table painting a mask under each moving lift.
 <td class="comment-1" rowspan="1">Jump to <a href="58609.html#58653">Handler_LiftMasks_NextPixelRow</a> until all four rows are masked.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="58673"></span>
+<div class="comments">
+<div class="paragraph">
+This lift is finished with, so move on to the next one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Handler_LiftMasks_NextLift</td>
 <td class="address-2"><span id="58673"></span>58673</td>
 <td class="instruction">LD DE,16</td>
@@ -311,7 +341,7 @@ Walk the lift table painting a mask under each moving lift.
 <span id="58680"></span>
 <div class="comments">
 <div class="paragraph">
-Mask from two pixel rows further down (sub-row 2).
+Mask from four pixel rows further down (sub-row 2).
 </div>
 </div>
 </td>
@@ -366,7 +396,7 @@ Mask from two pixel rows further down (sub-row 2).
 <span id="58695"></span>
 <div class="comments">
 <div class="paragraph">
-Mask from one pixel row further down (sub-row 3).
+Mask from two pixel rows further down (sub-row 3).
 </div>
 </div>
 </td>
@@ -411,7 +441,7 @@ Mask from one pixel row further down (sub-row 3).
 <span id="58708"></span>
 <div class="comments">
 <div class="paragraph">
-Mask from three pixel rows further down (sub-row 1).
+Mask from six pixel rows further down (sub-row 1).
 </div>
 </div>
 </td>
@@ -461,6 +491,16 @@ Mask from three pixel rows further down (sub-row 1).
 <td class="address-1"><span id="58722"></span>58722</td>
 <td class="instruction">LD D,2</td>
 <td class="comment-1" rowspan="1"><span class="register">D</span>=2 (two pixel rows of mask).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="58724"></span>
+<div class="comments">
+<div class="paragraph">
+The mask crosses a character row, so draw the first half of it here.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Handler_LiftMasks_ShortRow</td>
@@ -538,7 +578,7 @@ Mask from three pixel rows further down (sub-row 1).
 <td class="asm-label"></td>
 <td class="address-1"><span id="58745"></span>58745</td>
 <td class="instruction">DEC B</td>
-<td class="comment-1" rowspan="1">Move one row up.</td>
+<td class="comment-1" rowspan="1">Move one row down.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -571,8 +611,8 @@ Next: <a href="58753.html">58753</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/E4F1.html">Switch to hexadecimal</a>.</div>

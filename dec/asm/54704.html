@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -99,7 +99,7 @@ Next: <a href="54727.html">54727</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="54735.html">MenuKeypress</a>.
+Used by the routine at <a href="54735.html">Menu_Keypress</a>.
 </div>
 </div>
 </td>
@@ -115,10 +115,10 @@ Mostly a clone of <a href="60797.html">InGame_ToggleMusic</a>.
 </td>
 </tr>
 <tr>
-<td class="asm-label">ToggleMusic</td>
+<td class="asm-label">Toggle_Music</td>
 <td class="address-2"><span id="54704"></span>54704</td>
 <td class="instruction">LD A,(65528)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="54704.html#54719">ToggleMusicOn</a> if *<a href="65528.html">MusicOnOff</a> is equal to 0.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="54704.html#54719">Toggle_Music_On</a> if *<a href="65528.html">Music_OnOff</a> is equal to 0.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -128,13 +128,13 @@ Mostly a clone of <a href="60797.html">InGame_ToggleMusic</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54709"></span>54709</td>
-<td class="instruction">JR Z,<a href="54704.html#54719">ToggleMusicOn</a></td>
+<td class="instruction">JR Z,<a href="54704.html#54719">Toggle_Music_On</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54711"></span>54711</td>
 <td class="instruction">LD A,0</td>
-<td class="comment-1" rowspan="2">Write OFF (0) to *<a href="65528.html">MusicOnOff</a>.</td>
+<td class="comment-1" rowspan="2">Write OFF (0) to *<a href="65528.html">Music_OnOff</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -144,14 +144,24 @@ Mostly a clone of <a href="60797.html">InGame_ToggleMusic</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54716"></span>54716</td>
-<td class="instruction">JP <a href="54735.html#54742">MenuKeypress_Loop</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="54735.html#54742">MenuKeypress_Loop</a>.</td>
+<td class="instruction">JP <a href="54735.html#54742">Menu_Keypress_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="54735.html#54742">Menu_Keypress_Loop</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">ToggleMusicOn</td>
+<td class="routine-comment" colspan="5">
+<span id="54719"></span>
+<div class="comments">
+<div class="paragraph">
+The music is off, so turn it on.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Toggle_Music_On</td>
 <td class="address-2"><span id="54719"></span>54719</td>
 <td class="instruction">LD A,1</td>
-<td class="comment-1" rowspan="2">Write ON (1) to *<a href="65528.html">MusicOnOff</a>.</td>
+<td class="comment-1" rowspan="2">Write ON (1) to *<a href="65528.html">Music_OnOff</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -161,8 +171,8 @@ Mostly a clone of <a href="60797.html">InGame_ToggleMusic</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54724"></span>54724</td>
-<td class="instruction">JP <a href="54735.html#54742">MenuKeypress_Loop</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="54735.html#54742">MenuKeypress_Loop</a>.</td>
+<td class="instruction">JP <a href="54735.html#54742">Menu_Keypress_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="54735.html#54742">Menu_Keypress_Loop</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -177,8 +187,8 @@ Next: <a href="54727.html">54727</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/D5B0.html">Switch to hexadecimal</a>.</div>

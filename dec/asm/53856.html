@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -99,7 +99,10 @@ Next: <a href="54002.html">54002</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="52801.html">GoldfishGame</a>.
+Used by the routine at <a href="52801.html">Start_GoldfishGame</a>.
+</div>
+<div class="paragraph">
+Moves each bubble up the screen, getting faster as it rises. Each bubble is a single pixel.
 </div>
 </div>
 </td>
@@ -115,6 +118,16 @@ Used by the routine at <a href="52801.html">GoldfishGame</a>.
 <td class="address-1"><span id="53860"></span>53860</td>
 <td class="instruction">LD B,5</td>
 <td class="comment-1" rowspan="1"><span class="register">B</span>=5 (maximum number of bubbles).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53862"></span>
+<div class="comments">
+<div class="paragraph">
+For each bubble.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Handler_Bubbles_Loop</td>
@@ -152,7 +165,7 @@ Erase the bubble before plotting it in its new position.
 <td class="asm-label"></td>
 <td class="address-1"><span id="53871"></span>53871</td>
 <td class="instruction">LD A,20</td>
-<td class="comment-1" rowspan="4">Set INVERSE: ON</td>
+<td class="comment-1" rowspan="4">Set INVERSE to ON.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -205,7 +218,7 @@ Inverse PLOT erases the single-pixel bubble.
 <td class="asm-label"></td>
 <td class="address-1"><span id="53883"></span>53883</td>
 <td class="instruction">CALL 8933</td>
-<td class="comment-1" rowspan="1">Call <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/8933.html">PLOT_SUB</a>.</td>
+<td class="comment-1" rowspan="1">Call <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/8924.html&#35;8933">PLOT_SUB</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -221,7 +234,7 @@ Prepare to draw the moved bubble.
 <td class="asm-label"></td>
 <td class="address-1"><span id="53886"></span>53886</td>
 <td class="instruction">LD A,20</td>
-<td class="comment-1" rowspan="4">Set INVERSE: OFF</td>
+<td class="comment-1" rowspan="4">Set INVERSE to OFF.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -280,7 +293,7 @@ The bubble always rises and accelerates as it drifts.
 <td class="asm-label"></td>
 <td class="address-1"><span id="53901"></span>53901</td>
 <td class="instruction">LD A,(IX+5)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=this bubble's drift velocity.</td>
+<td class="comment-1" rowspan="1"><span class="register">A</span>=this bubble's upward velocity.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -292,7 +305,7 @@ The bubble always rises and accelerates as it drifts.
 <td class="asm-label"></td>
 <td class="address-1"><span id="53907"></span>53907</td>
 <td class="instruction">ADD A,B</td>
-<td class="comment-1" rowspan="2">Add the velocity to the other axis.</td>
+<td class="comment-1" rowspan="2">Add the velocity to the vertical pixel.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -346,7 +359,7 @@ Draw the bubble.
 <td class="asm-label">Handler_Bubbles_Plot</td>
 <td class="address-2"><span id="53919"></span>53919</td>
 <td class="instruction">CALL 8933</td>
-<td class="comment-1" rowspan="1">Call <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/8933.html">PLOT_SUB</a>.</td>
+<td class="comment-1" rowspan="1">Call <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/8924.html&#35;8933">PLOT_SUB</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -422,8 +435,8 @@ Maybe spawn a new bubble from the player.
 <tr>
 <td class="asm-label">Handler_Bubbles_Generate</td>
 <td class="address-2"><span id="53937"></span>53937</td>
-<td class="instruction">CALL <a href="55508.html">UpdateAnimationCounter</a></td>
-<td class="comment-1" rowspan="1">Call <a href="55508.html">UpdateAnimationCounter</a>.</td>
+<td class="instruction">CALL <a href="55508.html">Update_AnimationCounter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="55508.html">Update_AnimationCounter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -528,7 +541,7 @@ Start the bubble from *<a href="56334.html">GoldfishGame_PlayerAttributes</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="53970"></span>53970</td>
 <td class="instruction">DEC A</td>
-<td class="comment-1" rowspan="2">Move two rows up from the player.</td>
+<td class="comment-1" rowspan="2">Allow for the two lower screen lines, which cannot be plotted to.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -588,7 +601,7 @@ Activate the bubble.
 <td class="asm-label"></td>
 <td class="address-1"><span id="53989"></span>53989</td>
 <td class="instruction">LD (IX+5),1</td>
-<td class="comment-1" rowspan="1">Start the bubble with a small rightward velocity.</td>
+<td class="comment-1" rowspan="1">Start the bubble with a small upward velocity.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -631,8 +644,8 @@ Next: <a href="54002.html">54002</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/D260.html">Switch to hexadecimal</a>.</div>

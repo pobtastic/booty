@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -99,7 +99,10 @@ Next: <a href="58209.html">58209</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="57000.html">InitialiseGame</a>, <a href="57642.html">AnimalsEventTiming</a>, <a href="58209.html">Handler_BadDoor</a> and <a href="58306.html">Controller_BombCheck</a>.
+Used by the routines at <a href="57000.html">Initialise_Game</a>, <a href="57642.html">Animals_EventTiming</a>, <a href="58209.html">Handler_BadDoor</a> and <a href="58306.html">Controller_BombCheck</a>.
+</div>
+<div class="paragraph">
+The same seed always gives the same sequence of numbers.
 </div>
 </div>
 <table class="output">
@@ -118,13 +121,13 @@ Used by the routines at <a href="57000.html">InitialiseGame</a>, <a href="57642.
 <span id="58185"></span>
 <div class="comments">
 <div class="paragraph">
-(((<span class="register">B</span> + <span class="register">C</span>) % 256 + 171) % 256) * 256 + (<span class="register">C</span> + 205) % 256
+The seed's low byte becomes <span class="register">C</span>+205. Its high byte, which is also the number returned, becomes <span class="register">B</span>+<span class="register">C</span>+171 plus the carry from the low byte.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">GetRandomNumber</td>
+<td class="asm-label">Get_RandomNumber</td>
 <td class="address-2"><span id="58185"></span>58185</td>
 <td class="instruction">PUSH BC</td>
 <td class="comment-1" rowspan="1">Stash <span class="register">BC</span> on the stack.</td>
@@ -133,7 +136,7 @@ Used by the routines at <a href="57000.html">InitialiseGame</a>, <a href="57642.
 <td class="asm-label"></td>
 <td class="address-1"><span id="58186"></span>58186</td>
 <td class="instruction">LD BC,(62275)</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=*<a href="62275.html">RandomNumberSeed</a>.</td>
+<td class="comment-1" rowspan="1"><span class="register">BC</span>=*<a href="62275.html">RandomNumber_Seed</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -183,7 +186,7 @@ Used by the routines at <a href="57000.html">InitialiseGame</a>, <a href="57642.
 <td class="asm-label"></td>
 <td class="address-1"><span id="58199"></span>58199</td>
 <td class="instruction">LD A,171</td>
-<td class="comment-1" rowspan="3"><span class="register">B</span>+=171.</td>
+<td class="comment-1" rowspan="3"><span class="register">B</span>+=171 plus the carry from the low byte.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -199,7 +202,7 @@ Used by the routines at <a href="57000.html">InitialiseGame</a>, <a href="57642.
 <td class="asm-label"></td>
 <td class="address-1"><span id="58203"></span>58203</td>
 <td class="instruction">LD (62275),BC</td>
-<td class="comment-1" rowspan="1">Write the updated <span class="register">BC</span> backit  to *<a href="62275.html">RandomNumberSeed</a>.</td>
+<td class="comment-1" rowspan="1">Write the updated <span class="register">BC</span> back to *<a href="62275.html">RandomNumber_Seed</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -226,8 +229,8 @@ Next: <a href="58209.html">58209</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/E349.html">Switch to hexadecimal</a>.</div>

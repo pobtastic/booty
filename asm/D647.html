@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -102,7 +102,7 @@ Next: <a href="D771.html">D771</a>
 Used by the routines at <a href="D4CC.html">GoldfishGame_UpdatePlayer</a> and <a href="D778.html">Handler_SeaCreatures</a>.
 </div>
 <div class="paragraph">
-Copies the blank tiles from <a href="A06C.html">Graphics_MaskSprite</a> into <a href="A0EC.html">Working_Shift_Buffer</a>, bit-rotates the sprite into that buffer by its sub-cell offsets, then prints the result. Clone used in the main game is at <a href="EED7.html">PrintShiftedSprite</a>.
+Copies the blank tiles from <a href="A06C.html">Graphics_MaskSprite</a> into <a href="A0EC.html">Working_Shift_Buffer</a>, bit-rotates the sprite into that buffer by its sub-cell offsets, then prints the result. Clone used in the main game is at <a href="EED7.html">Print_ShiftedSprite</a>.
 </div>
 </div>
 <table class="input">
@@ -130,7 +130,7 @@ Clear the working shift buffer to blank tiles.
 <td class="asm-label">GoldfishGame_PrintShiftedSprite</td>
 <td class="address-2"><span id="d647"></span>D647</td>
 <td class="instruction">LD DE,$A0EC</td>
-<td class="comment-1" rowspan="4">Copy 80 blank tiles from <a href="A06C.html">Graphics_MaskSprite</a> to <a href="A0EC.html">Working_Shift_Buffer</a>.</td>
+<td class="comment-1" rowspan="4">Copy 80 blank bytes (10 tiles) from <a href="A06C.html">Graphics_MaskSprite</a> to <a href="A0EC.html">Working_Shift_Buffer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -435,6 +435,16 @@ For each source column, rotate 08 pixel rows into the current and next buffer co
 <td class="instruction">PUSH DE</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="d6a7"></span>
+<div class="comments">
+<div class="paragraph">
+For each character row in this column.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">GoldfishGame_PrintShiftedSprite_RowLoop</td>
 <td class="address-2"><span id="d6a7"></span>D6A7</td>
 <td class="instruction">PUSH HL</td>
@@ -468,7 +478,7 @@ For each source column, rotate 08 pixel rows into the current and next buffer co
 <span id="d6b0"></span>
 <div class="comments">
 <div class="paragraph">
-Rotate two pixels per pass into the overflow byte.
+Each pass moves two pixels out of the left of <span class="register">A</span> and into <span class="register">C</span>. Once finished, <span class="register">C</span> holds the pixels for this column and <span class="register">A</span> holds the pixels which spill over into the next one.
 </div>
 </div>
 </td>
@@ -477,7 +487,7 @@ Rotate two pixels per pass into the overflow byte.
 <td class="asm-label">GoldfishGame_PrintShiftedSprite_ShiftLoop</td>
 <td class="address-2"><span id="d6b0"></span>D6B0</td>
 <td class="instruction">SLA A</td>
-<td class="comment-1" rowspan="4">Shift two pixels from the source byte into the overflow byte.</td>
+<td class="comment-1" rowspan="4">Move two pixels from <span class="register">A</span> to <span class="register">C</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -504,7 +514,7 @@ Rotate two pixels per pass into the overflow byte.
 <td class="asm-label"></td>
 <td class="address-1"><span id="d6ba"></span>D6BA</td>
 <td class="instruction">LD (IY+$00),A</td>
-<td class="comment-1" rowspan="1">Write the overflow pixels to the next column.</td>
+<td class="comment-1" rowspan="1">Write the remaining pixels to the next column.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -776,7 +786,7 @@ Print one extra column or row unless the sprite is already on the last sub-cell 
 <td class="asm-label"></td>
 <td class="address-1"><span id="d715"></span>D715</td>
 <td class="instruction">LD A,D</td>
-<td class="comment-1" rowspan="1">This load is unused; the next instruction overwrites <span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Does nothing, as the next instruction overwrites <span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -843,6 +853,16 @@ Print the shifted buffer row by row.
 <td class="asm-label"></td>
 <td class="address-1"><span id="d723"></span>D723</td>
 <td class="instruction">JR NC,<a href="D647.html#d759">GoldfishGame_PrintShiftedSprite_NextRow</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d725"></span>
+<div class="comments">
+<div class="paragraph">
+The print position is on-screen, so print the rest of the row.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">GoldfishGame_PrintShiftedSprite_PrintTile</td>
@@ -1183,8 +1203,8 @@ Next: <a href="D771.html">D771</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/54855.html">Switch to decimal</a>.</div>

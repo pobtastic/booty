@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -99,7 +99,10 @@ Next: <a href="52801.html">52801</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="52614.html">DisplayIntroductionScreen</a> and <a href="53474.html">SetKempstonJoystick</a>.
+Used by the routines at <a href="52614.html">Display_IntroductionScreen</a> and <a href="53474.html">Set_KempstonJoystick</a>.
+</div>
+<div class="paragraph">
+Shows the main menu, with the current control method highlighted, then handles the player's choice.
 </div>
 </div>
 </td>
@@ -119,7 +122,7 @@ Used by the routines at <a href="52614.html">DisplayIntroductionScreen</a> and <
 </td>
 </tr>
 <tr>
-<td class="asm-label">TitleScreen</td>
+<td class="asm-label">Display_TitleScreen</td>
 <td class="address-2"><span id="52689"></span>52689</td>
 <td class="instruction">LD A,0</td>
 <td class="comment-1" rowspan="2">Write INK:
@@ -127,7 +130,7 @@ BLACK,
 PAPER:
 BLACK
 
- (0) to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23693.html">ATTR_P</a>.</td>
+ to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23693.html">ATTR_P</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -137,14 +140,17 @@ BLACK
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52694"></span>52694</td>
-<td class="instruction">CALL <a href="54462.html">ClearScreen</a></td>
-<td class="comment-1" rowspan="1">Call <a href="54462.html">ClearScreen</a>.</td>
+<td class="instruction">CALL <a href="54462.html">Clear_Screen</a></td>
+<td class="comment-1" rowspan="1">Call <a href="54462.html">Clear_Screen</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52697"></span>52697</td>
 <td class="instruction">LD A,0</td>
-<td class="comment-1" rowspan="2">Set the border to BLACK using <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/8859.html">BORDER</a>.</td>
+<td class="comment-1" rowspan="2">Set the border to 
+
+
+BLACK using <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/8852.html&#35;8859">BORDER</a> at 8859.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -155,12 +161,10 @@ BLACK
 <td class="asm-label"></td>
 <td class="address-1"><span id="52702"></span>52702</td>
 <td class="instruction">LD A,0</td>
-<td class="comment-1" rowspan="2">Write INK:
-BLACK,
-PAPER:
-BLACK
+<td class="comment-1" rowspan="2">Write 
 
- (0) to *<a href="23504.html">Active_BorderColour</a>.</td>
+
+BLACK to *<a href="23504.html">Active_BorderColour</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -172,7 +176,10 @@ BLACK
 <span id="52707"></span>
 <div class="comments">
 <div class="paragraph">
-This entry point is used by the routines at <a href="53460.html">SetCursorJoystick</a>, <a href="53474.html">SetKempstonJoystick</a>, <a href="53516.html">SetInterface2Joystick</a>, <a href="53640.html">SetUserDefinedKeys</a> and <a href="53843.html">SetDefaultKeys</a>.
+This entry point is used by the routines at <a href="53460.html">Set_CursorJoystick</a>, <a href="53474.html">Set_KempstonJoystick</a>, <a href="53516.html">Set_Interface2Joystick</a>, <a href="53640.html">Set_UserDefinedKeys</a> and <a href="53843.html">Set_DefaultKeys</a>.
+</div>
+<div class="paragraph">
+Print the menu, with the current control method highlighted.
 </div>
 </div>
 </td>
@@ -186,14 +193,14 @@ This entry point is used by the routines at <a href="53460.html">SetCursorJoysti
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52710"></span>52710</td>
-<td class="instruction">CALL <a href="54798.html">PrintString</a></td>
-<td class="comment-1" rowspan="1">Call <a href="54798.html">PrintString</a>.</td>
+<td class="instruction">CALL <a href="54798.html">Print_String</a></td>
+<td class="comment-1" rowspan="1">Call <a href="54798.html">Print_String</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52713"></span>52713</td>
 <td class="instruction">LD A,(23530)</td>
-<td class="comment-1" rowspan="3">Call <a href="53849.html">InverseOn</a> if *<a href="23530.html">ControlMethod</a> is set to Keyboard Input (36).</td>
+<td class="comment-1" rowspan="3">Call <a href="53849.html">Set_InverseOn</a> if *<a href="23530.html">Control_Method</a> is set to Keyboard Input (36).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -203,19 +210,19 @@ This entry point is used by the routines at <a href="53460.html">SetCursorJoysti
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52718"></span>52718</td>
-<td class="instruction">CALL Z,<a href="53849.html">InverseOn</a></td>
+<td class="instruction">CALL Z,<a href="53849.html">Set_InverseOn</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52721"></span>52721</td>
-<td class="instruction">CALL <a href="54798.html">PrintString</a></td>
-<td class="comment-1" rowspan="1">Call <a href="54798.html">PrintString</a> with <a href="55866.html">Messaging_MenuKeyboard</a>.</td>
+<td class="instruction">CALL <a href="54798.html">Print_String</a></td>
+<td class="comment-1" rowspan="1">Call <a href="54798.html">Print_String</a> with <a href="55866.html">Messaging_MenuKeyboard</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52724"></span>52724</td>
 <td class="instruction">LD A,(23530)</td>
-<td class="comment-1" rowspan="3">Call <a href="53849.html">InverseOn</a> if *<a href="23530.html">ControlMethod</a> is set to Interface 2 joystick (28).</td>
+<td class="comment-1" rowspan="3">Call <a href="53849.html">Set_InverseOn</a> if *<a href="23530.html">Control_Method</a> is set to Interface 2 joystick (28).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -225,19 +232,19 @@ This entry point is used by the routines at <a href="53460.html">SetCursorJoysti
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52729"></span>52729</td>
-<td class="instruction">CALL Z,<a href="53849.html">InverseOn</a></td>
+<td class="instruction">CALL Z,<a href="53849.html">Set_InverseOn</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52732"></span>52732</td>
-<td class="instruction">CALL <a href="54798.html">PrintString</a></td>
-<td class="comment-1" rowspan="1">Call <a href="54798.html">PrintString</a> with <a href="55888.html">Messaging_MenuInterface2Joystick</a>.</td>
+<td class="instruction">CALL <a href="54798.html">Print_String</a></td>
+<td class="comment-1" rowspan="1">Call <a href="54798.html">Print_String</a> with <a href="55888.html">Messaging_MenuInterface2Joystick</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52735"></span>52735</td>
 <td class="instruction">LD A,(23530)</td>
-<td class="comment-1" rowspan="3">Call <a href="53849.html">InverseOn</a> if *<a href="23530.html">ControlMethod</a> is set to Cursor joystick (20).</td>
+<td class="comment-1" rowspan="3">Call <a href="53849.html">Set_InverseOn</a> if *<a href="23530.html">Control_Method</a> is set to Cursor joystick (20).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -247,19 +254,19 @@ This entry point is used by the routines at <a href="53460.html">SetCursorJoysti
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52740"></span>52740</td>
-<td class="instruction">CALL Z,<a href="53849.html">InverseOn</a></td>
+<td class="instruction">CALL Z,<a href="53849.html">Set_InverseOn</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52743"></span>52743</td>
-<td class="instruction">CALL <a href="54798.html">PrintString</a></td>
-<td class="comment-1" rowspan="1">Call <a href="54798.html">PrintString</a> with <a href="55918.html">Messaging_MenuCursorJoystick</a>.</td>
+<td class="instruction">CALL <a href="54798.html">Print_String</a></td>
+<td class="comment-1" rowspan="1">Call <a href="54798.html">Print_String</a> with <a href="55918.html">Messaging_MenuCursorJoystick</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52746"></span>52746</td>
 <td class="instruction">LD A,(23530)</td>
-<td class="comment-1" rowspan="3">Call <a href="53849.html">InverseOn</a> if *<a href="23530.html">ControlMethod</a> is set to Kempston joystick (12).</td>
+<td class="comment-1" rowspan="3">Call <a href="53849.html">Set_InverseOn</a> if *<a href="23530.html">Control_Method</a> is set to Kempston joystick (12).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -269,31 +276,31 @@ This entry point is used by the routines at <a href="53460.html">SetCursorJoysti
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52751"></span>52751</td>
-<td class="instruction">CALL Z,<a href="53849.html">InverseOn</a></td>
+<td class="instruction">CALL Z,<a href="53849.html">Set_InverseOn</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52754"></span>52754</td>
-<td class="instruction">CALL <a href="54798.html">PrintString</a></td>
-<td class="comment-1" rowspan="1">Call <a href="54798.html">PrintString</a> with <a href="55943.html">Messaging_MenuKempstonJoystick</a>.</td>
+<td class="instruction">CALL <a href="54798.html">Print_String</a></td>
+<td class="comment-1" rowspan="1">Call <a href="54798.html">Print_String</a> with <a href="55943.html">Messaging_MenuKempstonJoystick</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52757"></span>52757</td>
 <td class="instruction">LD A,(23530)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="23530.html">ControlMethod</a> (unused, <span class="register">A</span> is overwritten immediately by <a href="54798.html">PrintString</a> on the next line).</td>
+<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="23530.html">Control_Method</a> (unused, <span class="register">A</span> is overwritten immediately by <a href="54798.html">Print_String</a> on the next line).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52760"></span>52760</td>
-<td class="instruction">CALL <a href="54798.html">PrintString</a></td>
-<td class="comment-1" rowspan="1">Call <a href="54798.html">PrintString</a> with <a href="55970.html">Messaging_MenuDefineKeys</a>.</td>
+<td class="instruction">CALL <a href="54798.html">Print_String</a></td>
+<td class="comment-1" rowspan="1">Call <a href="54798.html">Print_String</a> with <a href="55970.html">Messaging_MenuDefineKeys</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52763"></span>52763</td>
-<td class="instruction">CALL <a href="54798.html">PrintString</a></td>
-<td class="comment-1" rowspan="1">Call <a href="54798.html">PrintString</a> with <a href="55991.html">Messaging_MenuStartGame</a>.</td>
+<td class="instruction">CALL <a href="54798.html">Print_String</a></td>
+<td class="comment-1" rowspan="1">Call <a href="54798.html">Print_String</a> with <a href="55991.html">Messaging_MenuStartGame</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -306,76 +313,76 @@ Keep looping until we get user input.
 </td>
 </tr>
 <tr>
-<td class="asm-label">TitleScreen_InputLoop</td>
+<td class="asm-label">Display_TitleScreen_InputLoop</td>
 <td class="address-2"><span id="52766"></span>52766</td>
-<td class="instruction">CALL <a href="54735.html">MenuKeypress</a></td>
-<td class="comment-1" rowspan="1">Call <a href="54735.html">MenuKeypress</a>.</td>
+<td class="instruction">CALL <a href="54735.html">Menu_Keypress</a></td>
+<td class="comment-1" rowspan="1">Call <a href="54735.html">Menu_Keypress</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52769"></span>52769</td>
 <td class="instruction">CP 36</td>
-<td class="comment-1" rowspan="2">Jump to <a href="53843.html">SetDefaultKeys</a> if <span class="register">A</span> is set to Keyboard input (36).</td>
+<td class="comment-1" rowspan="2">Jump to <a href="53843.html">Set_DefaultKeys</a> if <span class="register">A</span> is set to Keyboard input (36).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52771"></span>52771</td>
-<td class="instruction">JP Z,<a href="53843.html">SetDefaultKeys</a></td>
+<td class="instruction">JP Z,<a href="53843.html">Set_DefaultKeys</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52774"></span>52774</td>
 <td class="instruction">CP 28</td>
-<td class="comment-1" rowspan="2">Jump to <a href="53516.html">SetInterface2Joystick</a> if <span class="register">A</span> is set to Interface 2 joystick (28).</td>
+<td class="comment-1" rowspan="2">Jump to <a href="53516.html">Set_Interface2Joystick</a> if <span class="register">A</span> is set to Interface 2 joystick (28).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52776"></span>52776</td>
-<td class="instruction">JP Z,<a href="53516.html">SetInterface2Joystick</a></td>
+<td class="instruction">JP Z,<a href="53516.html">Set_Interface2Joystick</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52779"></span>52779</td>
 <td class="instruction">CP 20</td>
-<td class="comment-1" rowspan="2">Jump to <a href="53460.html">SetCursorJoystick</a> if <span class="register">A</span> is set to Cursor joystick (20).</td>
+<td class="comment-1" rowspan="2">Jump to <a href="53460.html">Set_CursorJoystick</a> if <span class="register">A</span> is set to Cursor joystick (20).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52781"></span>52781</td>
-<td class="instruction">JP Z,<a href="53460.html">SetCursorJoystick</a></td>
+<td class="instruction">JP Z,<a href="53460.html">Set_CursorJoystick</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52784"></span>52784</td>
 <td class="instruction">CP 12</td>
-<td class="comment-1" rowspan="2">Jump to <a href="53474.html">SetKempstonJoystick</a> if <span class="register">A</span> is set to Kempston joystick (12).</td>
+<td class="comment-1" rowspan="2">Jump to <a href="53474.html">Set_KempstonJoystick</a> if <span class="register">A</span> is set to Kempston joystick (12).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52786"></span>52786</td>
-<td class="instruction">JP Z,<a href="53474.html">SetKempstonJoystick</a></td>
+<td class="instruction">JP Z,<a href="53474.html">Set_KempstonJoystick</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52789"></span>52789</td>
 <td class="instruction">CP 4</td>
-<td class="comment-1" rowspan="2">Jump to <a href="53640.html">SetUserDefinedKeys</a> if <span class="register">A</span> is set to User-Defined key input (4).</td>
+<td class="comment-1" rowspan="2">Jump to <a href="53640.html">Set_UserDefinedKeys</a> if <span class="register">A</span> is set to User-Defined key input (4).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52791"></span>52791</td>
-<td class="instruction">JP Z,<a href="53640.html">SetUserDefinedKeys</a></td>
+<td class="instruction">JP Z,<a href="53640.html">Set_UserDefinedKeys</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52794"></span>52794</td>
 <td class="instruction">CP 35</td>
-<td class="comment-1" rowspan="2">Jump to <a href="52689.html#52766">TitleScreen_InputLoop</a> if <span class="register">A</span> is NOT set to start the game (35).</td>
+<td class="comment-1" rowspan="2">Jump to <a href="52689.html#52766">Display_TitleScreen_InputLoop</a> if <span class="register">A</span> is NOT set to start the game (35).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52796"></span>52796</td>
-<td class="instruction">JR NZ,<a href="52689.html#52766">TitleScreen_InputLoop</a></td>
+<td class="instruction">JR NZ,<a href="52689.html#52766">Display_TitleScreen_InputLoop</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -390,8 +397,8 @@ Else, the player has selected "0" to start the game.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52798"></span>52798</td>
-<td class="instruction">JP <a href="53386.html">StartGame</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="53386.html">StartGame</a>.</td>
+<td class="instruction">JP <a href="53386.html">Start_Game</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="53386.html">Start_Game</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -406,8 +413,8 @@ Next: <a href="52801.html">52801</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/CDD1.html">Switch to hexadecimal</a>.</div>

@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -99,22 +99,22 @@ Next: <a href="CD6F.html">CD6F</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Manually write "<code>JP <a href="FE69.html">Handler_Interrupts</a></code>" at <a href="FEFE.html">AliasInterruptRedirect</a>.
+Manually write "<code>JP <a href="FE69.html">Handler_Interrupts</a></code>" at <a href="FEFE.html">Alias_InterruptRedirect</a>.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">GameEntryPoint</td>
+<td class="asm-label">Game_EntryPoint</td>
 <td class="address-2"><span id="cd14"></span>CD14</td>
 <td class="instruction">LD HL,$FEFE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="FEFE.html">AliasInterruptRedirect</a>.</td>
+<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="FEFE.html">Alias_InterruptRedirect</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cd17"></span>CD17</td>
 <td class="instruction">LD A,$C3</td>
-<td class="comment-1" rowspan="2">Write C3 which is the opcode for the "<code>JP</code>" instruction to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="2">Write C3, which is the opcode for the "<code>JP</code>" instruction to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -169,7 +169,7 @@ All will become clear soon...
 <td class="asm-label"></td>
 <td class="address-1"><span id="cd22"></span>CD22</td>
 <td class="instruction">LD HL,$F400</td>
-<td class="comment-1" rowspan="9">Write FE to 0104 bytes, starting from <a href="F400.html">InterruptLowOrderByteJumpTable</a>.</td>
+<td class="comment-1" rowspan="9">Write FE to 0104 bytes, starting from <a href="F400.html">Interrupt_LowOrderByteJumpTable</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -177,7 +177,7 @@ All will become clear soon...
 <td class="instruction">LD BC,$0104</td>
 </tr>
 <tr>
-<td class="asm-label">WriteInterruptJumpAddress</td>
+<td class="asm-label">Write_InterruptJumpAddress</td>
 <td class="address-2"><span id="cd28"></span>CD28</td>
 <td class="instruction">LD A,$FE</td>
 </tr>
@@ -209,7 +209,7 @@ All will become clear soon...
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cd2f"></span>CD2F</td>
-<td class="instruction">JR NZ,<a href="CD14.html#cd28">WriteInterruptJumpAddress</a></td>
+<td class="instruction">JR NZ,<a href="CD14.html#cd28">Write_InterruptJumpAddress</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -217,7 +217,7 @@ All will become clear soon...
 <td class="instruction">LD BC,$0000</td>
 <td class="comment-1" rowspan="4">Write 0000 to: <ul class="">
 <li>*<a href="FFFE.html">SoundFlag_General</a></li>
-<li>*<a href="FFFC.html">SoundFlag_PlayerCollision</a></li>
+<li>*<a href="FFFC.html">SoundFlag_PlayerFallen</a></li>
 <li>*<a href="FFFB.html">SoundFlag_LoseLife</a></li>
 </ul></td>
 </tr>
@@ -246,7 +246,7 @@ All will become clear soon...
 <td class="asm-label"></td>
 <td class="address-1"><span id="cd41"></span>CD41</td>
 <td class="instruction">LD HL,$FA00</td>
-<td class="comment-1" rowspan="2">Write <a href="FA00.html">MelodyData_ThemeTune</a> to *<a href="FFF9.html">MusicPointerThemeMusic</a>.</td>
+<td class="comment-1" rowspan="2">Write <a href="FA00.html">MelodyData_ThemeTune</a> to *<a href="FFF9.html">Music_ThemeTunePointer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -261,7 +261,7 @@ All will become clear soon...
 This sets interrupt mode 02; when the system generates an interrupt, it'll use the high-order byte set here, together with a low-order byte generated from the system to form a 16-bit address to jump to.
 </div>
 <div class="paragraph">
-As we've just set FE to every address, this means that every generated interrupt will jump to <a href="FEFE.html">AliasInterruptRedirect</a>, which in turn will jump to <a href="FE69.html">Handler_Interrupts</a>.
+As we've just set FE to every address, this means that every generated interrupt will jump to <a href="FEFE.html">Alias_InterruptRedirect</a>, which in turn will jump to <a href="FE69.html">Handler_Interrupts</a>.
 </div>
 </div>
 </td>
@@ -288,8 +288,8 @@ As we've just set FE to every address, this means that every generated interrupt
 <td class="address-1"><span id="cd4d"></span>CD4D</td>
 <td class="instruction">LD A,$03</td>
 <td class="comment-1" rowspan="3">Write 03 to: <ul class="">
-<li>*<a href="FFF7.html">MusicThemeTuneMask</a></li>
-<li>*<a href="FFF8.html">MusicOnOff</a></li>
+<li>*<a href="FFF7.html">Music_ThemeTuneMask</a></li>
+<li>*<a href="FFF8.html">Music_OnOff</a></li>
 </ul></td>
 </tr>
 <tr>
@@ -338,7 +338,7 @@ Write 00 to the 80 bytes at <a href="A06C.html">Graphics_MaskSprite</a>. Later r
 <td class="asm-label">Clear_Mask_Sprite_Loop</td>
 <td class="address-2"><span id="cd5c"></span>CD5C</td>
 <td class="instruction">LD (HL),A</td>
-<td class="comment-1" rowspan="3">Write 00 to the next byte and loop back until all 80 tiles are clear.</td>
+<td class="comment-1" rowspan="3">Write 00 to the next byte and loop back until all 80 bytes are clear.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -394,8 +394,8 @@ Write 00 to the 80 bytes at <a href="A06C.html">Graphics_MaskSprite</a>. Later r
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cd6c"></span>CD6C</td>
-<td class="instruction">JP <a href="CD86.html">DisplayIntroductionScreen</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="CD86.html">DisplayIntroductionScreen</a>.</td>
+<td class="instruction">JP <a href="CD86.html">Display_IntroductionScreen</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="CD86.html">Display_IntroductionScreen</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -410,8 +410,8 @@ Next: <a href="CD6F.html">CD6F</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/52500.html">Switch to decimal</a>.</div>

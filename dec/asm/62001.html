@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-g">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Game status buffer</td>
 </tr>
 </table>
@@ -98,35 +98,38 @@ Next: <a href="62021.html">62021</a>
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+The position, movement, sprite and action details of the player. Reset from <a href="62021.html">Table_DefaultPlayerAttributes</a> by <a href="57000.html">Initialise_Game</a>.
+</div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">TablePlayerAttributes</td>
+<td class="asm-label">Table_PlayerAttributes</td>
 <td class="address-1"><span id="62001"></span>62001</td>
 <td class="instruction">DEFB 0</td>
 <td class="comment-1" rowspan="1">Horizontal co-ordinate (33-4).</td>
 </tr>
 <tr>
-<td class="asm-label">PlayerVerticalCoordinate</td>
+<td class="asm-label">Player_VerticalCoordinate</td>
 <td class="address-1"><span id="62002"></span>62002</td>
 <td class="instruction">DEFB 0</td>
 <td class="comment-1" rowspan="1">Vertical co-ordinate (21-6).</td>
 </tr>
 <tr>
-<td class="asm-label">PlayerHorizontalPosition</td>
+<td class="asm-label">Player_HorizontalPosition</td>
 <td class="address-1"><span id="62003"></span>62003</td>
 <td class="instruction">DEFB 0</td>
 <td class="comment-1" rowspan="1">Horizontal position in character block (0-3).</td>
 </tr>
 <tr>
-<td class="asm-label">PlayerVerticalPosition</td>
+<td class="asm-label">Player_VerticalPosition</td>
 <td class="address-1"><span id="62004"></span>62004</td>
 <td class="instruction">DEFB 0</td>
 <td class="comment-1" rowspan="1">Vertical position in character block (0-3).</td>
 </tr>
 <tr>
-<td class="asm-label">PlayerHorizontalMovement</td>
+<td class="asm-label">Player_HorizontalMovement</td>
 <td class="address-1"><span id="62005"></span>62005</td>
 <td class="instruction">DEFB 0</td>
 <td class="comment-1" rowspan="1">Horizontal movement indicator: <table class="default">
@@ -149,7 +152,7 @@ Next: <a href="62021.html">62021</a>
 </table></td>
 </tr>
 <tr>
-<td class="asm-label">PlayerVerticalMovement</td>
+<td class="asm-label">Player_VerticalMovement</td>
 <td class="address-1"><span id="62006"></span>62006</td>
 <td class="instruction">DEFB 0</td>
 <td class="comment-1" rowspan="1">Vertical movement indicator: <table class="default">
@@ -172,7 +175,7 @@ Next: <a href="62021.html">62021</a>
 </table></td>
 </tr>
 <tr>
-<td class="asm-label">PlayerSpriteID</td>
+<td class="asm-label">Player_SpriteID</td>
 <td class="address-1"><span id="62007"></span>62007</td>
 <td class="instruction">DEFB 0</td>
 <td class="comment-1" rowspan="1">Sprite frame ID: <table class="default">
@@ -262,7 +265,10 @@ Next: <a href="62021.html">62021</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="62010"></span>62010</td>
 <td class="instruction">DEFB 0</td>
-<td class="comment-1" rowspan="1">Sprite attribute: CYAN (5).</td>
+<td class="comment-1" rowspan="1">Sprite attribute: 
+
+
+CYAN.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -289,7 +295,7 @@ Next: <a href="62021.html">62021</a>
 <td class="comment-1" rowspan="1">Previous horizontal co-ordinate</td>
 </tr>
 <tr>
-<td class="asm-label">PlayerPreviousVerticalCoordinate</td>
+<td class="asm-label">Player_PreviousVerticalCoordinate</td>
 <td class="address-1"><span id="62015"></span>62015</td>
 <td class="instruction">DEFB 0</td>
 <td class="comment-1" rowspan="1">Previous vertical co-ordinate</td>
@@ -301,13 +307,13 @@ Next: <a href="62021.html">62021</a>
 <td class="comment-1" rowspan="1">Previous vertical offset</td>
 </tr>
 <tr>
-<td class="asm-label">PlayerKeyHeld</td>
+<td class="asm-label">Player_KeyHeld</td>
 <td class="address-1"><span id="62017"></span>62017</td>
 <td class="instruction">DEFB 0</td>
 <td class="comment-1" rowspan="1">Key (in possession).</td>
 </tr>
 <tr>
-<td class="asm-label">PlayerActionState</td>
+<td class="asm-label">Player_ActionState</td>
 <td class="address-1"><span id="62018"></span>62018</td>
 <td class="instruction">DEFB 0</td>
 <td class="comment-1" rowspan="1">Action state: <table class="default">
@@ -338,13 +344,13 @@ Next: <a href="62021.html">62021</a>
 </table></td>
 </tr>
 <tr>
-<td class="asm-label">PlayerLadderBoundUpper</td>
+<td class="asm-label">Player_LadderBoundUpper</td>
 <td class="address-1"><span id="62019"></span>62019</td>
 <td class="instruction">DEFB 0</td>
 <td class="comment-1" rowspan="1">Upper ladder bound.</td>
 </tr>
 <tr>
-<td class="asm-label">PlayerLadderBoundLower</td>
+<td class="asm-label">Player_LadderBoundLower</td>
 <td class="address-1"><span id="62020"></span>62020</td>
 <td class="instruction">DEFB 0</td>
 <td class="comment-1" rowspan="1">Lower ladder bound.</td>
@@ -362,8 +368,8 @@ Next: <a href="62021.html">62021</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/F231.html">Switch to hexadecimal</a>.</div>

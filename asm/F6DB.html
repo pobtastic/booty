@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -101,14 +101,17 @@ Next: <a href="F723.html">F723</a>
 <div class="paragraph">
 Used by the routine at <a href="FE69.html">Handler_Interrupts</a>.
 </div>
+<div class="paragraph">
+Plays the next note of the theme tune. This is called by the interrupt handler, so the music carries on during the game.
+</div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">MusicThemeTune</td>
+<td class="asm-label">Music_ThemeTune</td>
 <td class="address-2"><span id="f6db"></span>F6DB</td>
 <td class="instruction">LD A,($FFF8)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="F6DB.html#f712">MusicThemeTune_Housekeeping</a> if *<a href="FFF8.html">MusicOnOff</a> is equal to 00.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="F6DB.html#f712">Music_ThemeTune_Housekeeping</a> if *<a href="FFF8.html">Music_OnOff</a> is equal to 00.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -118,7 +121,7 @@ Used by the routine at <a href="FE69.html">Handler_Interrupts</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="f6e0"></span>F6E0</td>
-<td class="instruction">JR Z,<a href="F6DB.html#f712">MusicThemeTune_Housekeeping</a></td>
+<td class="instruction">JR Z,<a href="F6DB.html#f712">Music_ThemeTune_Housekeeping</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -130,7 +133,7 @@ Used by the routine at <a href="FE69.html">Handler_Interrupts</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="f6e3"></span>F6E3</td>
 <td class="instruction">LD A,($FE88)</td>
-<td class="comment-1" rowspan="2"><span class="register">C</span>=*<a href="FE88.html">InterruptCounter</a>.</td>
+<td class="comment-1" rowspan="2"><span class="register">C</span>=*<a href="FE88.html">Interrupt_Counter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -141,7 +144,7 @@ Used by the routine at <a href="FE69.html">Handler_Interrupts</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="f6e7"></span>F6E7</td>
 <td class="instruction">LD A,($FFF7)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="FFF7.html">MusicThemeTuneMask</a>.</td>
+<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="FFF7.html">Music_ThemeTuneMask</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -158,8 +161,8 @@ Used by the routine at <a href="FE69.html">Handler_Interrupts</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="f6ec"></span>F6EC</td>
-<td class="instruction">JR NZ,<a href="F6DB.html#f712">MusicThemeTune_Housekeeping</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="F6DB.html#f712">MusicThemeTune_Housekeeping</a> if the result is not zero.</td>
+<td class="instruction">JR NZ,<a href="F6DB.html#f712">Music_ThemeTune_Housekeeping</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="F6DB.html#f712">Music_ThemeTune_Housekeeping</a> if the result is not zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -181,7 +184,7 @@ Used by the routine at <a href="FE69.html">Handler_Interrupts</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="f6f1"></span>F6F1</td>
 <td class="instruction">LD HL,($FFF9)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="FFF9.html">MusicPointerThemeMusic</a>.</td>
+<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="FFF9.html">Music_ThemeTunePointer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -203,12 +206,12 @@ Are we at the end?
 <td class="asm-label"></td>
 <td class="address-1"><span id="f6f5"></span>F6F5</td>
 <td class="instruction">CP $FF</td>
-<td class="comment-1" rowspan="2">Jump to <a href="F6DB.html#f71b">MusicResetThemeTune</a> if the termination character (FF) has been reached.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="F6DB.html#f71b">Music_ResetThemeTune</a> if the termination character (FF) has been reached.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="f6f7"></span>F6F7</td>
-<td class="instruction">JP Z,<a href="F6DB.html#f71b">MusicResetThemeTune</a></td>
+<td class="instruction">JP Z,<a href="F6DB.html#f71b">Music_ResetThemeTune</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -271,7 +274,7 @@ Are we at the end?
 <td class="asm-label"></td>
 <td class="address-1"><span id="f704"></span>F704</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="2">Increment the music data pointer by one and write it to *<a href="FFF9.html">MusicPointerThemeMusic</a> ready for the next interrupt generation.</td>
+<td class="comment-1" rowspan="2">Increment the music data pointer by one and write it to *<a href="FFF9.html">Music_ThemeTunePointer</a> ready for the next interrupt generation.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -282,7 +285,7 @@ Are we at the end?
 <td class="asm-label"></td>
 <td class="address-1"><span id="f708"></span>F708</td>
 <td class="instruction">LD A,E</td>
-<td class="comment-1" rowspan="3">Jump to <a href="F6DB.html#f70f">MusicThemeTune_NoNote</a> if <span class="register">DE</span> is zero.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="F6DB.html#f70f">Music_ThemeTune_NoNote</a> if <span class="register">DE</span> is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -292,7 +295,7 @@ Are we at the end?
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="f70a"></span>F70A</td>
-<td class="instruction">JR Z,<a href="F6DB.html#f70f">MusicThemeTune_NoNote</a></td>
+<td class="instruction">JR Z,<a href="F6DB.html#f70f">Music_ThemeTune_NoNote</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -309,11 +312,21 @@ Are we at the end?
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="f70c"></span>F70C</td>
-<td class="instruction">CALL <a href="F648.html">PlayWave1</a></td>
-<td class="comment-1" rowspan="1">Call <a href="F648.html">PlayWave1</a>.</td>
+<td class="instruction">CALL <a href="F648.html">Play_WaveOne</a></td>
+<td class="comment-1" rowspan="1">Call <a href="F648.html">Play_WaveOne</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">MusicThemeTune_NoNote</td>
+<td class="routine-comment" colspan="5">
+<span id="f70f"></span>
+<div class="comments">
+<div class="paragraph">
+Either the note has been played, or it was a rest.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Music_ThemeTune_NoNote</td>
 <td class="address-2"><span id="f70f"></span>F70F</td>
 <td class="instruction">POP HL</td>
 <td class="comment-1" rowspan="3">Restore <span class="register">HL</span>, <span class="register">DE</span> and <span class="register">BC</span> from the stack.</td>
@@ -329,7 +342,17 @@ Are we at the end?
 <td class="instruction">POP BC</td>
 </tr>
 <tr>
-<td class="asm-label">MusicThemeTune_Housekeeping</td>
+<td class="routine-comment" colspan="5">
+<span id="f712"></span>
+<div class="comments">
+<div class="paragraph">
+Leave the interrupt, calling the ROM routine on the way out.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Music_ThemeTune_Housekeeping</td>
 <td class="address-2"><span id="f712"></span>F712</td>
 <td class="instruction">POP AF</td>
 <td class="comment-1" rowspan="2">Restore <span class="register">AF</span> and <span class="register">AF</span> from the stack.</td>
@@ -374,10 +397,10 @@ Resets the theme tune pointer back to the beginning of the data.
 </td>
 </tr>
 <tr>
-<td class="asm-label">MusicResetThemeTune</td>
+<td class="asm-label">Music_ResetThemeTune</td>
 <td class="address-2"><span id="f71b"></span>F71B</td>
 <td class="instruction">LD HL,$FA00</td>
-<td class="comment-1" rowspan="2">Write <a href="FA00.html">MelodyData_ThemeTune</a> to *<a href="FFF9.html">MusicPointerThemeMusic</a>.</td>
+<td class="comment-1" rowspan="2">Write <a href="FA00.html">MelodyData_ThemeTune</a> to *<a href="FFF9.html">Music_ThemeTunePointer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -387,8 +410,8 @@ Resets the theme tune pointer back to the beginning of the data.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="f721"></span>F721</td>
-<td class="instruction">JR <a href="F6DB.html#f70f">MusicThemeTune_NoNote</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="F6DB.html#f70f">MusicThemeTune_NoNote</a>.</td>
+<td class="instruction">JR <a href="F6DB.html#f70f">Music_ThemeTune_NoNote</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="F6DB.html#f70f">Music_ThemeTune_NoNote</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -403,8 +426,8 @@ Next: <a href="F723.html">F723</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/63195.html">Switch to decimal</a>.</div>

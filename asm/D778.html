@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -99,7 +99,10 @@ Next: <a href="D7E7.html">D7E7</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="CE41.html">GoldfishGame</a>.
+Used by the routine at <a href="CE41.html">Start_GoldfishGame</a>.
+</div>
+<div class="paragraph">
+Moves, animates and prints every sea creature. Any empty slot is given a new creature.
 </div>
 </div>
 </td>
@@ -118,7 +121,10 @@ The sea is always the paper colour.
 <td class="asm-label">Handler_SeaCreatures</td>
 <td class="address-2"><span id="d778"></span>D778</td>
 <td class="instruction">LD A,$11</td>
-<td class="comment-1" rowspan="4">Set PAPER: BLUE (01).</td>
+<td class="comment-1" rowspan="4">Set PAPER to 
+
+
+BLUE.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -140,6 +146,16 @@ The sea is always the paper colour.
 <td class="address-1"><span id="d77e"></span>D77E</td>
 <td class="instruction">LD IX,$DB46</td>
 <td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="DB46.html">Data_SeaCreatures</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d782"></span>
+<div class="comments">
+<div class="paragraph">
+For each sea creature slot.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Handler_SeaCreatures_Loop</td>
@@ -297,8 +313,8 @@ The frame step in the slot varies with creature size.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d7ba"></span>D7BA</td>
-<td class="instruction">CALL <a href="D3AF.html">Handler_SeaCreatureAnimation</a></td>
-<td class="comment-1" rowspan="1">Animate the creature's extra frames.</td>
+<td class="instruction">CALL <a href="D3AF.html">GoldfishGame_EraseSpriteTrail</a></td>
+<td class="comment-1" rowspan="1">Erase the trail the creature has left behind.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -371,6 +387,9 @@ The frame step in the slot varies with creature size.
 <div class="paragraph">
 This entry point is used by the routines at <a href="D771.html">SeaCreature_FreeSlot</a> and <a href="D7E7.html">Handler_SeaCreatures_Chooser</a>.
 </div>
+<div class="paragraph">
+This slot is finished with, so move on to the next one.
+</div>
 </div>
 </td>
 </tr>
@@ -416,8 +435,8 @@ Next: <a href="D7E7.html">D7E7</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/55160.html">Switch to decimal</a>.</div>

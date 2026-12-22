@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -102,7 +102,7 @@ Next: <a href="F8AF.html">F8AF</a>
 Used by the routine at <a href="FE69.html">Handler_Interrupts</a>.
 </div>
 <div class="paragraph">
-Plays when both <a href="FFFB.html">SoundFlag_LoseLife</a> and <a href="FFFC.html">SoundFlag_PlayerCollision</a> are set (see <a href="E3A4.html">LoseLife</a> and <a href="EBD8.html">Handler_Player</a>).
+Plays when both <a href="FFFB.html">SoundFlag_LoseLife</a> and <a href="FFFC.html">SoundFlag_PlayerFallen</a> are set (see <a href="E3A4.html">Lose_Life</a> and <a href="EBD8.html">Handler_Player</a>).
 </div>
 </div>
 </td>
@@ -127,7 +127,7 @@ Plays when both <a href="FFFB.html">SoundFlag_LoseLife</a> and <a href="FFFC.htm
 <td class="asm-label"></td>
 <td class="address-1"><span id="f88e"></span>F88E</td>
 <td class="instruction">LD A,($FFFC)</td>
-<td class="comment-1" rowspan="3">Return if *<a href="FFFC.html">SoundFlag_PlayerCollision</a> is equal to 00.</td>
+<td class="comment-1" rowspan="3">Return if *<a href="FFFC.html">SoundFlag_PlayerFallen</a> is equal to 00.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -177,8 +177,8 @@ Plays when both <a href="FFFB.html">SoundFlag_LoseLife</a> and <a href="FFFC.htm
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="f89c"></span>F89C</td>
-<td class="instruction">CALL <a href="F66C.html">PlayWave2</a></td>
-<td class="comment-1" rowspan="1">Call <a href="F66C.html">PlayWave2</a>.</td>
+<td class="instruction">CALL <a href="F66C.html">Play_WaveTwo</a></td>
+<td class="comment-1" rowspan="1">Call <a href="F66C.html">Play_WaveTwo</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -202,7 +202,7 @@ Plays when both <a href="FFFB.html">SoundFlag_LoseLife</a> and <a href="FFFC.htm
 <td class="instruction">LD A,$00</td>
 <td class="comment-1" rowspan="3">Write 00 to: <ul class="">
 <li>*<a href="FFFB.html">SoundFlag_LoseLife</a></li>
-<li>*<a href="FFFC.html">SoundFlag_PlayerCollision</a></li>
+<li>*<a href="FFFC.html">SoundFlag_PlayerFallen</a></li>
 </ul></td>
 </tr>
 <tr>
@@ -252,8 +252,8 @@ Next: <a href="F8AF.html">F8AF</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/63624.html">Switch to decimal</a>.</div>

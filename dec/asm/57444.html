@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -99,13 +99,16 @@ Next: <a href="57513.html">57513</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="57000.html">InitialiseGame</a> and <a href="57513.html">PrintStatusBar</a>.
+Used by the routines at <a href="57000.html">Initialise_Game</a> and <a href="57513.html">Print_StatusBar</a>.
+</div>
+<div class="paragraph">
+Prints an icon for each remaining life, followed by the key icon.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">PrintStatusBarIcons</td>
+<td class="asm-label">Print_StatusBarIcons</td>
 <td class="address-2"><span id="57444"></span>57444</td>
 <td class="instruction">LD HL,61787</td>
 <td class="comment-1" rowspan="2">Write <a href="62043.html">61787</a> to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23606.html">CHARS</a>.</td>
@@ -155,7 +158,7 @@ Skip showing any lives if the player is using their last life.
 <td class="asm-label"></td>
 <td class="address-1"><span id="57457"></span>57457</td>
 <td class="instruction">LD A,(23537)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="57444.html#57472">PrintKeyIcon</a> if *<a href="23537.html">PlayerLives</a> is equal to 0.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="57444.html#57472">Print_KeyIcon</a> if *<a href="23537.html">Player_Lives</a> is equal to 0.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -165,7 +168,7 @@ Skip showing any lives if the player is using their last life.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57462"></span>57462</td>
-<td class="instruction">JR Z,<a href="57444.html#57472">PrintKeyIcon</a></td>
+<td class="instruction">JR Z,<a href="57444.html#57472">Print_KeyIcon</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -175,7 +178,7 @@ Skip showing any lives if the player is using their last life.
 Display a life icon for each life the player has.
 </div>
 <div class="paragraph">
-<img alt="life" src="../images/udgs/life.png">
+<img alt="life" src="../../images/udgs/life.png"/>
 </div>
 </div>
 </td>
@@ -184,10 +187,20 @@ Display a life icon for each life the player has.
 <td class="asm-label"></td>
 <td class="address-1"><span id="57464"></span>57464</td>
 <td class="instruction">LD B,A</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=<a href="23537.html">PlayerLives</a> (number of lives counter).</td>
+<td class="comment-1" rowspan="1"><span class="register">B</span>=<a href="23537.html">Player_Lives</a> (number of lives counter).</td>
 </tr>
 <tr>
-<td class="asm-label">PrintLifeIcon_Loop</td>
+<td class="routine-comment" colspan="5">
+<span id="57465"></span>
+<div class="comments">
+<div class="paragraph">
+For each remaining life.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Print_LifeIcon_Loop</td>
 <td class="address-2"><span id="57465"></span>57465</td>
 <td class="instruction">LD A,33</td>
 <td class="comment-1" rowspan="1"><span class="register">A</span>=Player life icon (33).</td>
@@ -195,14 +208,14 @@ Display a life icon for each life the player has.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57467"></span>57467</td>
-<td class="instruction">CALL <a href="59100.html">PrintColourCharacter</a></td>
-<td class="comment-1" rowspan="1">Call <a href="59100.html">PrintColourCharacter</a>.</td>
+<td class="instruction">CALL <a href="59100.html">Print_ColourCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="59100.html">Print_ColourCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57470"></span>57470</td>
-<td class="instruction">DJNZ <a href="57444.html#57465">PrintLifeIcon_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease lives counter by one and loop back to <a href="57444.html#57465">PrintLifeIcon_Loop</a> until all lives have been printed.</td>
+<td class="instruction">DJNZ <a href="57444.html#57465">Print_LifeIcon_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease lives counter by one and loop back to <a href="57444.html#57465">Print_LifeIcon_Loop</a> until all lives have been printed.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -218,7 +231,7 @@ Restore the default ZX Spectrum font.
 </td>
 </tr>
 <tr>
-<td class="asm-label">PrintKeyIcon</td>
+<td class="asm-label">Print_KeyIcon</td>
 <td class="address-2"><span id="57472"></span>57472</td>
 <td class="instruction">LD HL,15360</td>
 <td class="comment-1" rowspan="2">Write <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/15616.html">CHARSET</a>-256 to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23606.html">CHARS</a>.</td>
@@ -237,8 +250,8 @@ Restore the default ZX Spectrum font.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57480"></span>57480</td>
-<td class="instruction">CALL <a href="59100.html">PrintColourCharacter</a></td>
-<td class="comment-1" rowspan="1">Call <a href="59100.html">PrintColourCharacter</a>.</td>
+<td class="instruction">CALL <a href="59100.html">Print_ColourCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="59100.html">Print_ColourCharacter</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -285,7 +298,7 @@ Set up the screen buffer position.
 Display the key icon.
 </div>
 <div class="paragraph">
-<img alt="key" src="../images/udgs/key.png">
+<img alt="key" src="../../images/udgs/key.png"/>
 </div>
 </div>
 </td>
@@ -299,8 +312,8 @@ Display the key icon.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57498"></span>57498</td>
-<td class="instruction">CALL <a href="59100.html">PrintColourCharacter</a></td>
-<td class="comment-1" rowspan="1">Call <a href="59100.html">PrintColourCharacter</a>.</td>
+<td class="instruction">CALL <a href="59100.html">Print_ColourCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="59100.html">Print_ColourCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -311,8 +324,8 @@ Display the key icon.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57503"></span>57503</td>
-<td class="instruction">CALL <a href="59100.html">PrintColourCharacter</a></td>
-<td class="comment-1" rowspan="1">Call <a href="59100.html">PrintColourCharacter</a>.</td>
+<td class="instruction">CALL <a href="59100.html">Print_ColourCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="59100.html">Print_ColourCharacter</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -354,8 +367,8 @@ Next: <a href="57513.html">57513</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/E064.html">Switch to hexadecimal</a>.</div>

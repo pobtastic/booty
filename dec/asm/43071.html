@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -99,10 +99,10 @@ Next: <a href="43118.html">43118</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="43264.html">DrawRoom</a>.
+Used by the routine at <a href="43264.html">Draw_Room</a>.
 </div>
 <div class="paragraph">
-Writes a sprite into the room buffer, starting from sprite ID <span class="register">A</span> with width <span class="register">E</span> and height <span class="register">D</span>. Clone of <a href="59183.html">WriteGameSpriteBuffer</a>.
+Writes a sprite into the room buffer, starting from sprite ID <span class="register">A</span> with width <span class="register">E</span> and height <span class="register">D</span>. Clone of <a href="59183.html">Write_GameSpriteBuffer</a>.
 </div>
 </div>
 <table class="input">
@@ -133,7 +133,7 @@ Writes a sprite into the room buffer, starting from sprite ID <span class="regis
 </td>
 </tr>
 <tr>
-<td class="asm-label">WriteSpriteBuffer</td>
+<td class="asm-label">Write_SpriteBuffer</td>
 <td class="address-2"><span id="43071"></span>43071</td>
 <td class="instruction">PUSH AF</td>
 <td class="comment-1" rowspan="4">Stash the registers this tile walk uses.</td>
@@ -163,13 +163,13 @@ Writes a sprite into the room buffer, starting from sprite ID <span class="regis
 <td class="asm-label"></td>
 <td class="address-1"><span id="43076"></span>43076</td>
 <td class="instruction">LD (47778),A</td>
-<td class="comment-1" rowspan="1">Write the tile ID to *<a href="47778.html">DrawSpriteID</a>.</td>
+<td class="comment-1" rowspan="1">Write the tile ID to *<a href="47778.html">Draw_SpriteID</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43079"></span>43079</td>
 <td class="instruction">LD A,E</td>
-<td class="comment-1" rowspan="2">Remember the remaining width in *<a href="47779.html">DrawSpriteWidth</a>.</td>
+<td class="comment-1" rowspan="2">Remember the remaining width in *<a href="47779.html">Draw_SpriteWidth</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -177,7 +177,17 @@ Writes a sprite into the room buffer, starting from sprite ID <span class="regis
 <td class="instruction">LD (47779),A</td>
 </tr>
 <tr>
-<td class="asm-label">WriteSpriteBuffer_NextRow</td>
+<td class="routine-comment" colspan="5">
+<span id="43083"></span>
+<div class="comments">
+<div class="paragraph">
+For each row of tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Write_SpriteBuffer_NextRow</td>
 <td class="address-2"><span id="43083"></span>43083</td>
 <td class="instruction">LD A,(47779)</td>
 <td class="comment-1" rowspan="2">Reload the remaining width.</td>
@@ -201,7 +211,7 @@ Writes a sprite into the room buffer, starting from sprite ID <span class="regis
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43089"></span>43089</td>
-<td class="instruction">CALL <a href="43118.html">ConvertDrawCoordinate</a></td>
+<td class="instruction">CALL <a href="43118.html">Convert_DrawCoordinate</a></td>
 <td class="comment-1" rowspan="1">Convert this tile into a room-buffer offset.</td>
 </tr>
 <tr>
@@ -216,10 +226,20 @@ Writes a sprite into the room buffer, starting from sprite ID <span class="regis
 <td class="instruction">POP BC</td>
 </tr>
 <tr>
-<td class="asm-label">WriteSpriteBuffer_NextTile</td>
+<td class="routine-comment" colspan="5">
+<span id="43094"></span>
+<div class="comments">
+<div class="paragraph">
+For each tile in the row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Write_SpriteBuffer_NextTile</td>
 <td class="address-2"><span id="43094"></span>43094</td>
 <td class="instruction">LD A,(47778)</td>
-<td class="comment-1" rowspan="3">Advance *<a href="47778.html">DrawSpriteID</a> to the next tile ID.</td>
+<td class="comment-1" rowspan="3">Advance *<a href="47778.html">Draw_SpriteID</a> to the next tile ID.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -234,7 +254,7 @@ Writes a sprite into the room buffer, starting from sprite ID <span class="regis
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43101"></span>43101</td>
-<td class="instruction">CALL <a href="43155.html">PopulateRoomBuffer</a></td>
+<td class="instruction">CALL <a href="43155.html">Populate_RoomBuffer</a></td>
 <td class="comment-1" rowspan="1">Write that tile into the room buffer.</td>
 </tr>
 <tr>
@@ -246,8 +266,8 @@ Writes a sprite into the room buffer, starting from sprite ID <span class="regis
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43105"></span>43105</td>
-<td class="instruction">JR NZ,<a href="43071.html#43094">WriteSpriteBuffer_NextTile</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="43071.html#43094">WriteSpriteBuffer_NextTile</a> until this row is complete.</td>
+<td class="instruction">JR NZ,<a href="43071.html#43094">Write_SpriteBuffer_NextTile</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="43071.html#43094">Write_SpriteBuffer_NextTile</a> until this row is complete.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -258,23 +278,33 @@ Writes a sprite into the room buffer, starting from sprite ID <span class="regis
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43108"></span>43108</td>
-<td class="instruction">JR Z,<a href="43071.html#43113">WriteSpriteBuffer_Done</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="43071.html#43113">WriteSpriteBuffer_Done</a> if every row is written.</td>
+<td class="instruction">JR Z,<a href="43071.html#43113">Write_SpriteBuffer_Done</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="43071.html#43113">Write_SpriteBuffer_Done</a> if every row is written.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43110"></span>43110</td>
 <td class="instruction">DEC B</td>
-<td class="comment-1" rowspan="1">Move one row up.</td>
+<td class="comment-1" rowspan="1">Move one row down.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43111"></span>43111</td>
-<td class="instruction">JR <a href="43071.html#43083">WriteSpriteBuffer_NextRow</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="43071.html#43083">WriteSpriteBuffer_NextRow</a>.</td>
+<td class="instruction">JR <a href="43071.html#43083">Write_SpriteBuffer_NextRow</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="43071.html#43083">Write_SpriteBuffer_NextRow</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">WriteSpriteBuffer_Done</td>
+<td class="routine-comment" colspan="5">
+<span id="43113"></span>
+<div class="comments">
+<div class="paragraph">
+Every row has been written, so tidy up and finish.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Write_SpriteBuffer_Done</td>
 <td class="address-2"><span id="43113"></span>43113</td>
 <td class="instruction">POP HL</td>
 <td class="comment-1" rowspan="4">Restore <span class="register">HL</span>, <span class="register">DE</span>, <span class="register">BC</span> and <span class="register">AF</span> from the stack.</td>
@@ -313,8 +343,8 @@ Next: <a href="43118.html">43118</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/A83F.html">Switch to hexadecimal</a>.</div>

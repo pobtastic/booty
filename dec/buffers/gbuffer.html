@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="GameStatusBuffer">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Game Status Buffer</td>
 </tr>
 </table>
@@ -95,6 +95,9 @@
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/23359.html">Pointer: Game Entry Point</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The address which <a href="../asm/26944.html">Loading_EntryPoint</a> loads into <span class="register">DE</span>, ready to receive the copy of <a href="../asm/23297.html">Game_EntryCommands</a>.
+</div>
 </div>
 </td>
 </tr>
@@ -105,7 +108,7 @@
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/23500.html">Active Room: Key Colour</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-See <a href="../asm/43264.html">DrawRoom</a>, <a href="../asm/43844.html">PopulateRoomData</a> and <a href="../asm/61703.html">Handler_KeysAndLockedDoors</a>.
+See <a href="../asm/43264.html">Draw_Room</a>, <a href="../asm/43844.html">Populate_RoomData</a> and <a href="../asm/61703.html">Handler_KeysAndLockedDoors</a>.
 </div>
 </div>
 </td>
@@ -117,7 +120,7 @@ See <a href="../asm/43264.html">DrawRoom</a>, <a href="../asm/43844.html">Popula
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/23501.html">Active Room: Closed Door Colour</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-See <a href="../asm/43264.html#43473">DrawRoomKeysAndLockedDoors_SetDoorBodyInk</a>.
+See <a href="../asm/43264.html#43473">Draw_RoomKeysAndLockedDoors_SetDoorBodyInk</a>.
 </div>
 </div>
 </td>
@@ -129,7 +132,7 @@ See <a href="../asm/43264.html#43473">DrawRoomKeysAndLockedDoors_SetDoorBodyInk<
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/23503.html">Active Room: Room Scaffolding Colour</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-See <a href="../asm/43264.html#43297">DrawRoom_SetScaffoldingInk</a>, <a href="../asm/43264.html#43415">DrawRoomKeysAndLockedDoors_SetInk</a> and <a href="../asm/43264.html#43455">DrawRoomKeysAndLockedDoors_SetDoorNumberInk</a>.
+See <a href="../asm/43264.html#43297">Draw_Room_SetScaffoldingInk</a>, <a href="../asm/43264.html#43415">Draw_RoomKeysAndLockedDoors_SetInk</a> and <a href="../asm/43264.html#43455">Draw_RoomKeysAndLockedDoors_SetDoorNumberInk</a>.
 </div>
 </div>
 </td>
@@ -140,6 +143,9 @@ See <a href="../asm/43264.html#43297">DrawRoom_SetScaffoldingInk</a>, <a href=".
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/23504.html">Active Border Colour</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Also used by the sound routines, so that the border keeps its colour while the speaker is clicked.
+</div>
 </div>
 </td>
 </tr>
@@ -150,7 +156,7 @@ See <a href="../asm/43264.html#43297">DrawRoom_SetScaffoldingInk</a>, <a href=".
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/23505.html">Active Room: Paper Colour</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-See <a href="../asm/43264.html">DrawRoom</a>.
+See <a href="../asm/43264.html">Draw_Room</a>.
 </div>
 </div>
 </td>
@@ -162,7 +168,7 @@ See <a href="../asm/43264.html">DrawRoom</a>.
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/23506.html">Active Room: Ladder Colour</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-See <a href="../asm/43264.html#43346">DrawRoomLadders</a>.
+See <a href="../asm/43264.html#43346">Draw_RoomLadders</a>.
 </div>
 </div>
 </td>
@@ -173,6 +179,9 @@ See <a href="../asm/43264.html#43346">DrawRoomLadders</a>.
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/23507.html">Current Room: Room ID</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The room the player is in. This is 0 at the start of a new game, which makes <a href="../asm/43012.html">Controller_DrawRoom</a> unpack every room.
+</div>
 </div>
 </td>
 </tr>
@@ -182,6 +191,9 @@ See <a href="../asm/43264.html#43346">DrawRoomLadders</a>.
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/23508.html">Temporary: Current Room ID</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Copied from <a href="../asm/23507.html">Current_Room</a> by <a href="../asm/43844.html">Populate_RoomData</a>, and used by <a href="../asm/43764.html">Unpack_Room</a> to find the room data.
+</div>
 </div>
 </td>
 </tr>
@@ -192,7 +204,7 @@ See <a href="../asm/43264.html#43346">DrawRoomLadders</a>.
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/23510.html">Reference: Doors</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-Populated by <a href="../asm/43844.html">PopulateRoomData</a>. See <a href="../asm/43264.html">DrawRoom</a> and <a href="../asm/61019.html">Handler_Doors</a> for usage.
+Populated by <a href="../asm/43844.html">Populate_RoomData</a>. See <a href="../asm/43264.html">Draw_Room</a> and <a href="../asm/61019.html">Handler_Doors</a> for usage.
 </div>
 </div>
 </td>
@@ -204,7 +216,7 @@ Populated by <a href="../asm/43844.html">PopulateRoomData</a>. See <a href="../a
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/23512.html">Reference: Ladders</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-Populated by <a href="../asm/43844.html">PopulateRoomData</a>. See <a href="../asm/43264.html">DrawRoom</a>, <a href="../asm/60826.html">Handler_LaddersDescending</a> and <a href="../asm/60936.html">Handler_LaddersAscending</a> for usage.
+Populated by <a href="../asm/43844.html">Populate_RoomData</a>. See <a href="../asm/43264.html">Draw_Room</a>, <a href="../asm/60826.html">Handler_LaddersDescending</a> and <a href="../asm/60936.html">Handler_LaddersAscending</a> for usage.
 </div>
 </div>
 </td>
@@ -216,7 +228,7 @@ Populated by <a href="../asm/43844.html">PopulateRoomData</a>. See <a href="../a
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/23514.html">Reference: Keys And Locked Doors</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-Populated by <a href="../asm/43844.html">PopulateRoomData</a>. See <a href="../asm/43264.html">DrawRoom</a>, <a href="../asm/57642.html">AnimalsEventTiming</a>, <a href="../asm/61703.html">Handler_KeysAndLockedDoors</a>, <a href="../asm/61871.html">FindKeyAtPosition</a> and <a href="../asm/61925.html">FindMatchingKey</a> for usage.
+Populated by <a href="../asm/43844.html">Populate_RoomData</a>. See <a href="../asm/43264.html">Draw_Room</a>, <a href="../asm/57642.html">Animals_EventTiming</a>, <a href="../asm/61703.html">Handler_KeysAndLockedDoors</a>, <a href="../asm/61871.html">Find_KeyAtPosition</a> and <a href="../asm/61925.html">Find_MatchingKey</a> for usage.
 </div>
 </div>
 </td>
@@ -228,7 +240,7 @@ Populated by <a href="../asm/43844.html">PopulateRoomData</a>. See <a href="../a
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/23516.html">Reference: Port Hole Reference</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-Populated by <a href="../asm/43844.html">PopulateRoomData</a>. See <a href="../asm/61948.html">Handler_PortHole</a> for usage.
+Populated by <a href="../asm/43844.html">Populate_RoomData</a>. See <a href="../asm/61948.html">Handler_PortHole</a> for usage.
 </div>
 </div>
 </td>
@@ -240,7 +252,7 @@ Populated by <a href="../asm/43844.html">PopulateRoomData</a>. See <a href="../a
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/23518.html">Reference: Pirate</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-Populated by <a href="../asm/43844.html">PopulateRoomData</a>. See <a href="../asm/61441.html">Handler_Pirates</a> for usage.
+Populated by <a href="../asm/43844.html">Populate_RoomData</a>. See <a href="../asm/61441.html">Handler_Pirates</a> for usage.
 </div>
 </div>
 </td>
@@ -252,7 +264,7 @@ Populated by <a href="../asm/43844.html">PopulateRoomData</a>. See <a href="../a
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/23520.html">Reference: Items</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-Populated by <a href="../asm/43844.html">PopulateRoomData</a>. See <a href="../asm/43264.html">DrawRoom</a> and <a href="../asm/58868.html">Handler_Items</a> for usage.
+Populated by <a href="../asm/43844.html">Populate_RoomData</a>. See <a href="../asm/43264.html">Draw_Room</a> and <a href="../asm/58868.html">Handler_Items</a> for usage.
 </div>
 </div>
 </td>
@@ -264,7 +276,7 @@ Populated by <a href="../asm/43844.html">PopulateRoomData</a>. See <a href="../a
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/23522.html">Reference: Furniture</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-Populated by <a href="../asm/43844.html">PopulateRoomData</a>. See <a href="../asm/43264.html">DrawRoom</a> for usage.
+Populated by <a href="../asm/43844.html">Populate_RoomData</a>. See <a href="../asm/43264.html">Draw_Room</a> for usage.
 </div>
 </div>
 </td>
@@ -276,7 +288,7 @@ Populated by <a href="../asm/43844.html">PopulateRoomData</a>. See <a href="../a
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/23524.html">Reference: Lifts</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-Populated by <a href="../asm/43844.html">PopulateRoomData</a>. See <a href="../asm/58609.html">Handler_LiftMasks</a> and <a href="../asm/59425.html">Handler_Lifts</a> for usage.
+Populated by <a href="../asm/43844.html">Populate_RoomData</a>. See <a href="../asm/58609.html">Handler_LiftMasks</a> and <a href="../asm/59425.html">Handler_Lifts</a> for usage.
 </div>
 </div>
 </td>
@@ -288,7 +300,7 @@ Populated by <a href="../asm/43844.html">PopulateRoomData</a>. See <a href="../a
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/23526.html">Reference: Disappearing Floors</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-Populated by <a href="../asm/43844.html">PopulateRoomData</a>. See <a href="../asm/58753.html">Handler_DisappearingFloors</a> for usage.
+Populated by <a href="../asm/43844.html">Populate_RoomData</a>. See <a href="../asm/58753.html">Handler_DisappearingFloors</a> for usage.
 </div>
 </div>
 </td>
@@ -300,7 +312,7 @@ Populated by <a href="../asm/43844.html">PopulateRoomData</a>. See <a href="../a
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/23528.html">Pointer: Current Room Buffer</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-Initialised at <a href="../asm/43844.html">PopulateRoomData</a>. Always set to <a href="../asm/47831.html">BufferCurrentRoomData</a> once populated by <a href="../asm/43764.html">UnpackRoom</a>. Used by the routine at <a href="../asm/43264.html">DrawRoom</a>.
+Initialised at <a href="../asm/43844.html">Populate_RoomData</a>. Always set to <a href="../asm/47831.html">Buffer_CurrentRoomData</a> once populated by <a href="../asm/43764.html">Unpack_Room</a>.
 </div>
 </div>
 </td>
@@ -344,6 +356,9 @@ Initialised at <a href="../asm/43844.html">PopulateRoomData</a>. Always set to <
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/23531.html">User-Defined Keys</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The key codes for each control, as returned by <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/654.html">KEY_SCAN</a>. The defaults are set by <a href="../asm/52591.html">Set_DefaultKeyboardInputs</a>, and <a href="../asm/53804.html">Table_UserDefinedKeyMap</a> shows which key each code is for.
+</div>
 </div>
 </td>
 </tr>
@@ -382,6 +397,9 @@ Initialised at <a href="../asm/43844.html">PopulateRoomData</a>. Always set to <
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/23537.html">Player Lives</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The number of lives remaining. The game is over when this wraps around to 255.
+</div>
 </div>
 </td>
 </tr>
@@ -391,6 +409,9 @@ Initialised at <a href="../asm/43844.html">PopulateRoomData</a>. Always set to <
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/23538.html">Player Treasure</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Counts down from 0125 as items are collected. The Golden Key appears when this reaches zero.
+</div>
 </div>
 </td>
 </tr>
@@ -404,10 +425,10 @@ Initialised at <a href="../asm/43844.html">PopulateRoomData</a>. Always set to <
 The count of how much booty the player has collected in the current game.
 </div>
 <div class="paragraph">
-Initialised to 0000 in <a href="../asm/57000.html">InitialiseGame</a> at the start of a new game, unless <a href="../asm/23536.html">GameState</a> is set to "Game Looped Mode" (2) in which case the game begins with the previous games value continued (but all the booty is respawned).
+Initialised to 0000 in <a href="../asm/57000.html">Initialise_Game</a> at the start of a new game, unless <a href="../asm/23536.html">Game_State</a> is set to "Game Looped Mode" (2) in which case the game begins with the previous games value continued (but all the booty is respawned).
 </div>
 <div class="paragraph">
-Used by the routines at <a href="../asm/57000.html">InitialiseGame</a>, <a href="../asm/57513.html">PrintStatusBar</a>, <a href="../asm/57642.html">AnimalsEventTiming</a> and <a href="../asm/58868.html">Handler_Items</a>.
+Animals appear more often once this is over 100, see <a href="../asm/57642.html">Animals_EventTiming</a>.
 </div>
 </div>
 </td>
@@ -419,7 +440,7 @@ Used by the routines at <a href="../asm/57000.html">InitialiseGame</a>, <a href=
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/23546.html">Golden Key Timer Frame Skip</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-Frames to skip before decreasing the golden key timer at <a href="../asm/23551.html">TimerGoldenKey</a>.
+Frames to skip before decreasing the golden key timer at <a href="../asm/23551.html">Timer_GoldenKey</a>.
 </div>
 </div>
 </td>
@@ -430,6 +451,9 @@ Frames to skip before decreasing the golden key timer at <a href="../asm/23551.h
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/23548.html">Golden Key Room ID</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The room where the Golden Key will appear, set by <a href="../asm/58868.html">Handler_Items</a>.
+</div>
 </div>
 </td>
 </tr>
@@ -439,6 +463,9 @@ Frames to skip before decreasing the golden key timer at <a href="../asm/23551.h
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/23549.html">Golden Key Position</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Where the Golden Key will appear in the room, set by <a href="../asm/58868.html">Handler_Items</a>.
+</div>
 </div>
 </td>
 </tr>
@@ -448,6 +475,9 @@ Frames to skip before decreasing the golden key timer at <a href="../asm/23551.h
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/23551.html">Golden Key Timer</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Starts at 45. The game is over if this reaches zero before the player finds the Golden Key.
+</div>
 </div>
 </td>
 </tr>
@@ -458,7 +488,7 @@ Frames to skip before decreasing the golden key timer at <a href="../asm/23551.h
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/41196.html">Working Shift Buffer</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-Pixel-shift workspace. <a href="../asm/54855.html">GoldfishGame_PrintShiftedSprite</a> and <a href="../asm/61143.html">PrintShiftedSprite</a> copy the blank tiles from <a href="../asm/41068.html">Graphics_MaskSprite</a> here before shifting a sprite.
+Pixel-shift workspace, 128 bytes long, so it also covers <a href="../asm/41227.html">Working_Shift_Buffer_WalkMasks</a>. <a href="../asm/54855.html">GoldfishGame_PrintShiftedSprite</a> and <a href="../asm/61143.html">Print_ShiftedSprite</a> copy the blank tiles from <a href="../asm/41068.html">Graphics_MaskSprite</a> here before shifting a sprite.
 </div>
 </div>
 </td>
@@ -469,6 +499,9 @@ Pixel-shift workspace. <a href="../asm/54855.html">GoldfishGame_PrintShiftedSpri
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/41412.html">Buffer: Room</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Holds the tile ID for every character block of the current room, so that <a href="../asm/59271.html">Restore_Background</a> can redraw the background behind a sprite.
+</div>
 </div>
 </td>
 </tr>
@@ -478,15 +511,261 @@ Pixel-shift workspace. <a href="../asm/54855.html">GoldfishGame_PrintShiftedSpri
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/42212.html">Buffer: Room Attributes</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Holds the attribute byte for every character block of the current room.
+</div>
 </div>
 </td>
 </tr>
 <tr>
 <td class="map-g"><span id="43990"></span><a href="../asm/43990.html">43990</a></td>
-<td class="map-length">3788</td>
+<td class="map-length">51</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/43990.html">Default Room Data</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/43990.html">Default Data: Room #21</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The starting state of <a href="../graphics/rooms.html#room_21">Room #21</a>. <a href="../asm/43671.html">Unpack_AllRooms</a> copies this to <a href="../asm/48331.html">Data_RoomTwentyOne</a> at the start of each game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="44041"></span><a href="../asm/44041.html">44041</a></td>
+<td class="map-length">192</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/44041.html">Default Data: Room #20</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The starting state of <a href="../graphics/rooms.html#room_20">Room #20</a>. <a href="../asm/43671.html">Unpack_AllRooms</a> copies this to <a href="../asm/48382.html">Data_RoomTwenty</a> at the start of each game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="44233"></span><a href="../asm/44233.html">44233</a></td>
+<td class="map-length">212</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/44233.html">Default Data: Room #19</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The starting state of <a href="../graphics/rooms.html#room_19">Room #19</a>. <a href="../asm/43671.html">Unpack_AllRooms</a> copies this to <a href="../asm/48574.html">Data_RoomNineteen</a> at the start of each game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="44445"></span><a href="../asm/44445.html">44445</a></td>
+<td class="map-length">212</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/44445.html">Default Data: Room #18</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The starting state of <a href="../graphics/rooms.html#room_18">Room #18</a>. <a href="../asm/43671.html">Unpack_AllRooms</a> copies this to <a href="../asm/48786.html">Data_RoomEighteen</a> at the start of each game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="44657"></span><a href="../asm/44657.html">44657</a></td>
+<td class="map-length">247</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/44657.html">Default Data: Room #17</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The starting state of <a href="../graphics/rooms.html#room_17">Room #17</a>. <a href="../asm/43671.html">Unpack_AllRooms</a> copies this to <a href="../asm/48998.html">Data_RoomSeventeen</a> at the start of each game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="44904"></span><a href="../asm/44904.html">44904</a></td>
+<td class="map-length">208</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/44904.html">Default Data: Room #16</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The starting state of <a href="../graphics/rooms.html#room_16">Room #16</a>. <a href="../asm/43671.html">Unpack_AllRooms</a> copies this to <a href="../asm/49245.html">Data_RoomSixteen</a> at the start of each game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="45112"></span><a href="../asm/45112.html">45112</a></td>
+<td class="map-length">215</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/45112.html">Default Data: Room #15</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The starting state of <a href="../graphics/rooms.html#room_15">Room #15</a>. <a href="../asm/43671.html">Unpack_AllRooms</a> copies this to <a href="../asm/49453.html">Data_RoomFifteen</a> at the start of each game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="45327"></span><a href="../asm/45327.html">45327</a></td>
+<td class="map-length">185</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/45327.html">Default Data: Room #14</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The starting state of <a href="../graphics/rooms.html#room_14">Room #14</a>. <a href="../asm/43671.html">Unpack_AllRooms</a> copies this to <a href="../asm/49668.html">Data_RoomFourteen</a> at the start of each game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="45512"></span><a href="../asm/45512.html">45512</a></td>
+<td class="map-length">186</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/45512.html">Default Data: Room #13</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The starting state of <a href="../graphics/rooms.html#room_13">Room #13</a>. <a href="../asm/43671.html">Unpack_AllRooms</a> copies this to <a href="../asm/49853.html">Data_RoomThirteen</a> at the start of each game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="45698"></span><a href="../asm/45698.html">45698</a></td>
+<td class="map-length">210</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/45698.html">Default Data: Room #12</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The starting state of <a href="../graphics/rooms.html#room_12">Room #12</a>. <a href="../asm/43671.html">Unpack_AllRooms</a> copies this to <a href="../asm/50039.html">Data_RoomTwelve</a> at the start of each game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="45908"></span><a href="../asm/45908.html">45908</a></td>
+<td class="map-length">171</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/45908.html">Default Data: Room #11</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The starting state of <a href="../graphics/rooms.html#room_11">Room #11</a>. <a href="../asm/43671.html">Unpack_AllRooms</a> copies this to <a href="../asm/50249.html">Data_RoomEleven</a> at the start of each game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="46079"></span><a href="../asm/46079.html">46079</a></td>
+<td class="map-length">174</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/46079.html">Default Data: Room #10</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The starting state of <a href="../graphics/rooms.html#room_10">Room #10</a>. <a href="../asm/43671.html">Unpack_AllRooms</a> copies this to <a href="../asm/50420.html">Data_RoomTen</a> at the start of each game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="46253"></span><a href="../asm/46253.html">46253</a></td>
+<td class="map-length">143</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/46253.html">Default Data: Room #09</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The starting state of <a href="../graphics/rooms.html#room_09">Room #09</a>. <a href="../asm/43671.html">Unpack_AllRooms</a> copies this to <a href="../asm/50594.html">Data_RoomNine</a> at the start of each game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="46396"></span><a href="../asm/46396.html">46396</a></td>
+<td class="map-length">165</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/46396.html">Default Data: Room #08</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The starting state of <a href="../graphics/rooms.html#room_08">Room #08</a>. <a href="../asm/43671.html">Unpack_AllRooms</a> copies this to <a href="../asm/50737.html">Data_RoomEight</a> at the start of each game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="46561"></span><a href="../asm/46561.html">46561</a></td>
+<td class="map-length">172</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/46561.html">Default Data: Room #07</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The starting state of <a href="../graphics/rooms.html#room_07">Room #07</a>. <a href="../asm/43671.html">Unpack_AllRooms</a> copies this to <a href="../asm/50902.html">Data_RoomSeven</a> at the start of each game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="46733"></span><a href="../asm/46733.html">46733</a></td>
+<td class="map-length">138</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/46733.html">Default Data: Room #06</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The starting state of <a href="../graphics/rooms.html#room_06">Room #06</a>. <a href="../asm/43671.html">Unpack_AllRooms</a> copies this to <a href="../asm/51074.html">Data_RoomSix</a> at the start of each game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="46871"></span><a href="../asm/46871.html">46871</a></td>
+<td class="map-length">158</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/46871.html">Default Data: Room #05</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The starting state of <a href="../graphics/rooms.html#room_05">Room #05</a>. <a href="../asm/43671.html">Unpack_AllRooms</a> copies this to <a href="../asm/51212.html">Data_RoomFive</a> at the start of each game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="47029"></span><a href="../asm/47029.html">47029</a></td>
+<td class="map-length">199</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/47029.html">Default Data: Room #04</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The starting state of <a href="../graphics/rooms.html#room_04">Room #04</a>. <a href="../asm/43671.html">Unpack_AllRooms</a> copies this to <a href="../asm/51370.html">Data_RoomFour</a> at the start of each game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="47228"></span><a href="../asm/47228.html">47228</a></td>
+<td class="map-length">162</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/47228.html">Default Data: Room #03</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The starting state of <a href="../graphics/rooms.html#room_03">Room #03</a>. <a href="../asm/43671.html">Unpack_AllRooms</a> copies this to <a href="../asm/51569.html">Data_RoomThree</a> at the start of each game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="47390"></span><a href="../asm/47390.html">47390</a></td>
+<td class="map-length">198</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/47390.html">Default Data: Room #02</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The starting state of <a href="../graphics/rooms.html#room_02">Room #02</a>. <a href="../asm/43671.html">Unpack_AllRooms</a> copies this to <a href="../asm/51731.html">Data_RoomTwo</a> at the start of each game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="47588"></span><a href="../asm/47588.html">47588</a></td>
+<td class="map-length">190</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/47588.html">Default Data: Room #01</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The starting state of <a href="../graphics/rooms.html#room_01">Room #01</a>. <a href="../asm/43671.html">Unpack_AllRooms</a> copies this to <a href="../asm/51929.html">Data_RoomOne</a> at the start of each game.
+</div>
 </div>
 </td>
 </tr>
@@ -497,7 +776,7 @@ Pixel-shift workspace. <a href="../asm/54855.html">GoldfishGame_PrintShiftedSpri
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/47778.html">Draw Sprite ID</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-The sprite ID being written by <a href="../asm/43071.html">WriteSpriteBuffer</a>. Starts as one less than the real ID; the print loop increments it.
+The sprite ID being written by <a href="../asm/43071.html">Write_SpriteBuffer</a>. Starts as one less than the real ID; the print loop increments it.
 </div>
 </div>
 </td>
@@ -509,7 +788,7 @@ The sprite ID being written by <a href="../asm/43071.html">WriteSpriteBuffer</a>
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/47779.html">Draw Sprite Width</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-The width of the sprite being written by <a href="../asm/43071.html">WriteSpriteBuffer</a>.
+The width of the sprite being written by <a href="../asm/43071.html">Write_SpriteBuffer</a>.
 </div>
 </div>
 </td>
@@ -521,7 +800,7 @@ The width of the sprite being written by <a href="../asm/43071.html">WriteSprite
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/47781.html">Temporary Table Room Data Pointer</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-Used to assist with populating <a href="../asm/47785.html">TableRoomData</a>, as this table is blank when the game is first loaded.
+Used to assist with populating <a href="../asm/47785.html">Table_RoomData</a>, as this table is blank when the game is first loaded.
 </div>
 </div>
 </td>
@@ -545,7 +824,7 @@ Note that room ID 22 is never used, and hence is 0000. Room ID 21 is a valid ref
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/47829.html">Buffer Pointer</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-See <a href="../asm/43155.html">PopulateRoomBuffer</a> for usage.
+See <a href="../asm/43155.html">Populate_RoomBuffer</a> for usage.
 </div>
 </div>
 </td>
@@ -557,7 +836,7 @@ See <a href="../asm/43155.html">PopulateRoomBuffer</a> for usage.
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/47831.html">Buffer: Room Data</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-<a href="../asm/23528.html">PointerCurrentRoomBuffer</a> will point here. Populated by <a href="../asm/43764.html">UnpackRoom</a>. Used by <a href="../asm/43264.html">DrawRoom</a>.
+<a href="../asm/23528.html">Pointer_CurrentRoomBuffer</a> will point here. Populated by <a href="../asm/43764.html">Unpack_Room</a>. Used by <a href="../asm/43264.html">Draw_Room</a>.
 </div>
 </div>
 </td>
@@ -833,7 +1112,7 @@ Contains the currently in-focus key position; used for highlighting.
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/53804.html">Table: Key Map</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-See <a href="../asm/52591.html">SetDefaultKeyboardInputs</a> for an example of how this is used. Each key is stored as an offset. So a stored value of 5 equates to the "T" key.
+See <a href="../asm/52591.html">Set_DefaultKeyboardInputs</a> for an example of how this is used. Each key is stored as an offset. So a stored value of 5 equates to the "T" key.
 </div>
 </div>
 </td>
@@ -844,6 +1123,9 @@ See <a href="../asm/52591.html">SetDefaultKeyboardInputs</a> for an example of h
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/54078.html">Goldfish Game: Oxygen Level</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Starts at 19 and is decreased by <a href="../asm/54002.html">GoldfishGame_AirBar</a>.
+</div>
 </div>
 </td>
 </tr>
@@ -889,6 +1171,9 @@ First holds the bit-rotate count while shifting, then the tile step when printin
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/56123.html">Goldfish Game: Temporary Sprite Width</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Holds the sprite width while <a href="../asm/54368.html">GoldfishGame_PrintSprite</a> prints each row.
+</div>
 </div>
 </td>
 </tr>
@@ -898,6 +1183,9 @@ First holds the bit-rotate count while shifting, then the tile step when printin
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/56124.html">Goldfish Game: Temporary Sprite ID</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The ID of the tile being printed by <a href="../asm/54368.html">GoldfishGame_PrintSprite</a>.
+</div>
 </div>
 </td>
 </tr>
@@ -907,6 +1195,9 @@ First holds the bit-rotate count while shifting, then the tile step when printin
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/56130.html">Goldfish Game: Number Of Fish Caught</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Compared with <a href="../asm/56132.html">GoldfishGame_FishToCollect</a> to see if the game has been completed. Hitting a sea creature or running out of air resets this to zero.
+</div>
 </div>
 </td>
 </tr>
@@ -928,6 +1219,9 @@ The number of fish needed to complete the game; see <a href="../asm/52801.html#5
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/56334.html">Goldfish Game: Player Attributes</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The position, movement and sprite details of the player. Initialised by <a href="../asm/52801.html">Start_GoldfishGame</a>.
+</div>
 </div>
 </td>
 </tr>
@@ -938,7 +1232,7 @@ The number of fish needed to complete the game; see <a href="../asm/52801.html#5
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/56354.html">Buffer: Sand Animation (Goldfish Game)</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-Populated by <a href="../asm/52801.html#52966">PopulateSandBuffer</a>.
+Populated by <a href="../asm/52801.html#52966">Populate_SandBuffer</a>.
 </div>
 </div>
 </td>
@@ -949,6 +1243,9 @@ Populated by <a href="../asm/52801.html#52966">PopulateSandBuffer</a>.
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/56618.html">Data: Bubbles (Goldfish Game)</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Ten 11 byte entries, although <a href="../asm/53856.html">GoldfishGame_Handler_Bubbles</a> only uses the first five.
+</div>
 </div>
 </td>
 </tr>
@@ -958,6 +1255,9 @@ Populated by <a href="../asm/52801.html#52966">PopulateSandBuffer</a>.
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/56728.html">Goldfish Game Creature Burst</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Used as loop counters for the sea creature slots by <a href="../asm/52801.html">Start_GoldfishGame</a> and <a href="../asm/55271.html">Handler_SeaCreatures_Chooser</a>.
+</div>
 </div>
 </td>
 </tr>
@@ -967,6 +1267,9 @@ Populated by <a href="../asm/52801.html#52966">PopulateSandBuffer</a>.
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/58479.html">Table: Bomb</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The position, fuse frame and state of the current bomb. Created by <a href="../asm/58306.html">Controller_BombCheck</a> and updated by <a href="../asm/58490.html">Handler_Bomb</a>.
+</div>
 </div>
 </td>
 </tr>
@@ -988,6 +1291,9 @@ Set to 2 when a lift overlaps the player. See <a href="../asm/59425.html">Handle
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/62001.html">Table: Player Attributes</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The position, movement, sprite and action details of the player. Reset from <a href="../asm/62021.html">Table_DefaultPlayerAttributes</a> by <a href="../asm/57000.html">Initialise_Game</a>.
+</div>
 </div>
 </td>
 </tr>
@@ -998,7 +1304,7 @@ Set to 2 when a lift overlaps the player. See <a href="../asm/59425.html">Handle
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/62021.html">Table: Default Player Attributes</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-See <a href="../asm/62001.html">TablePlayerAttributes</a>.
+See <a href="../asm/62001.html">Table_PlayerAttributes</a>.
 </div>
 </div>
 </td>
@@ -1022,10 +1328,10 @@ This value is incremented every frame, and every 4th frame will animate the port
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/62171.html">Table: Bomb Sparks</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-Used by the routines at <a href="../asm/58490.html">Handler_Bomb</a> (for creation) and <a href="../asm/58336.html">Handler_Explosion</a> for animation.
+The five sparks which fly out when a bomb explodes. They're copied from <a href="../asm/62201.html">Table_DefaultBombSparks</a>, and then all start from the position of the bomb.
 </div>
 <div class="paragraph">
-Initial values are populated from <a href="../asm/62201.html">TableDefaultBombSparks</a>.
+The first byte also shows if there's an explosion in progress, as it's 0 when there isn't.
 </div>
 </div>
 </td>
@@ -1037,10 +1343,7 @@ Initial values are populated from <a href="../asm/62201.html">TableDefaultBombSp
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/62201.html">Table: Default Bomb Sparks</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-Used by the routine at <a href="../asm/58490.html">Handler_Bomb</a>.
-</div>
-<div class="paragraph">
-These default values are copied to <a href="../asm/62171.html">TableBombSparks</a>.
+The starting values for each spark, copied to <a href="../asm/62171.html">Table_BombSparks</a> when a bomb explodes.
 </div>
 </div>
 </td>
@@ -1052,10 +1355,7 @@ These default values are copied to <a href="../asm/62171.html">TableBombSparks</
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/62231.html">Table: Animal Spawn Rows</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-Used by the routine at <a href="../asm/57642.html">AnimalsEventTiming</a>.
-</div>
-<div class="paragraph">
-Five vertical character positions. <a href="../asm/57642.html">AnimalsEventTiming</a> picks a random index 0-3 uses that byte as the spawn row, and the next byte when matching a <a href="../asm/23514.html">ReferenceKeysAndLockedDoors</a> entry.
+The rows where a rat or a bird can appear. One of the first four is picked at random, and the byte after it is the row to check for locked doors (see <a href="../asm/57642.html">Animals_EventTiming</a>).
 </div>
 </div>
 </td>
@@ -1067,10 +1367,7 @@ Five vertical character positions. <a href="../asm/57642.html">AnimalsEventTimin
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/62236.html">Table: Animal Attributes</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-Used by the routines at <a href="../asm/57624.html">AbortAnimalEvent</a>, <a href="../asm/57642.html">AnimalsEventTiming</a> and <a href="../asm/57901.html">Handler_Animals</a>.
-</div>
-<div class="paragraph">
-Live animal sprite slot. Cleared by <a href="../asm/57624.html">AbortAnimalEvent</a>; populated by <a href="../asm/57642.html">AnimalsEventTiming</a>.
+The rat or bird which is currently in the room. There can only be one at a time. It's set up by <a href="../asm/57642.html">Animals_EventTiming</a>, and cleared again by either <a href="../asm/57624.html">Abort_AnimalEvent</a> or <a href="../asm/57901.html">Handler_Animals</a>.
 </div>
 </div>
 </td>
@@ -1082,7 +1379,7 @@ Live animal sprite slot. Cleared by <a href="../asm/57624.html">AbortAnimalEvent
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/62252.html">Player Collision Masks</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-Three screen-byte masks copied from <a href="../asm/41227.html">WalkMaskSources</a> / <a href="../asm/41227.html#41259">WalkMaskSources_Middle</a> / <a href="../asm/41227.html#41291">WalkMaskSources_Right</a> while the player is walking. <a href="../asm/60376.html">Handler_Player</a> ANDs these with the pixels under the player's feet.
+Three screen-byte masks copied from <a href="../asm/41227.html">Working_Shift_Buffer_WalkMasks</a> / <a href="../asm/41227.html#41259">Working_Shift_Buffer_WalkMasks_Middle</a> / <a href="../asm/41227.html#41291">Working_Shift_Buffer_WalkMasks_Right</a> while the player is walking. <a href="../asm/60376.html">Handler_Player</a> ANDs these with the pixels under the player's feet.
 </div>
 </div>
 </td>
@@ -1094,10 +1391,7 @@ Three screen-byte masks copied from <a href="../asm/41227.html">WalkMaskSources<
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/62255.html">Player Walk Ready</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-Used by the routine at <a href="../asm/60376.html">Handler_Player</a>.
-</div>
-<div class="paragraph">
-Set to 1 when a walk step is ready to reprint.
+Set to 1 when the player has moved during the current frame. The game only looks for a key or a locked door next to the player when this is set.
 </div>
 </div>
 </td>
@@ -1111,9 +1405,6 @@ Set to 1 when a walk step is ready to reprint.
 <div class="paragraph">
 Keeps track of the current position in the room buffer being processed.
 </div>
-<div class="paragraph">
-Used by the routines at <a href="../asm/59234.html">ConvertCoordinateToBufferOffset</a>, <a href="../asm/59271.html">PrintSpriteUpdateBuffer</a>, <a href="../asm/59396.html">PopulateGameRoomBuffer</a> and <a href="../asm/61441.html">Handler_Pirates</a>.
-</div>
 </div>
 </td>
 </tr>
@@ -1124,7 +1415,7 @@ Used by the routines at <a href="../asm/59234.html">ConvertCoordinateToBufferOff
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/62258.html">Sprite Pixel Shift</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-Working shift count used by <a href="../asm/61143.html">PrintShiftedSprite</a> when bit-rotating a sprite.
+Working shift count used by <a href="../asm/61143.html">Print_ShiftedSprite</a> when bit-rotating a sprite.
 </div>
 </div>
 </td>
@@ -1169,10 +1460,10 @@ The ID of the sprite actively being printed. Note; this starts off as -1 of the 
 <td class="map-g"><span id="62266"></span><a href="../asm/62266.html">62266</a></td>
 <td class="map-length">2</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/62266.html">Player Step Counter</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/62266.html">Player Fall Counter</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-Incremented while walking; <a href="../asm/60376.html">Handler_Player</a> treats a count higher than 8 as a fall.
+Counts the frames with no floor beneath the player. <a href="../asm/60376.html">Handler_Player</a> treats 8 or more as a fall.
 </div>
 </div>
 </td>
@@ -1184,7 +1475,7 @@ Incremented while walking; <a href="../asm/60376.html">Handler_Player</a> treats
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/62268.html">Sprite Shift Width</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-Pixel width working value used by <a href="../asm/61143.html">PrintShiftedSprite</a>.
+Pixel width working value used by <a href="../asm/61143.html">Print_ShiftedSprite</a>.
 </div>
 </div>
 </td>
@@ -1196,7 +1487,7 @@ Pixel width working value used by <a href="../asm/61143.html">PrintShiftedSprite
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/62270.html">Sprite Shift Row</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-Working row offset used by <a href="../asm/61143.html">PrintShiftedSprite</a>.
+Working row offset used by <a href="../asm/61143.html">Print_ShiftedSprite</a>.
 </div>
 </div>
 </td>
@@ -1208,7 +1499,7 @@ Working row offset used by <a href="../asm/61143.html">PrintShiftedSprite</a>.
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/62271.html">Player Fallen Flag</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-Set when the player has fallen; written to <a href="../asm/65532.html">SoundFlag_PlayerCollision</a>.
+Set when the player has fallen; written to <a href="../asm/65532.html">SoundFlag_PlayerFallen</a>.
 </div>
 </div>
 </td>
@@ -1220,7 +1511,7 @@ Set when the player has fallen; written to <a href="../asm/65532.html">SoundFlag
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/62272.html">Demo Mode Timer</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-Counts down while demo mode is active. Used by the routine at <a href="../asm/57000.html">InitialiseGame</a>.
+Counts up each time demo mode changes room; the demo ends when this reaches 2.
 </div>
 </div>
 </td>
@@ -1243,6 +1534,9 @@ See <a href="../asm/58490.html#58496">Handler_Bomb_FrameSkip</a>.
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/62274.html">Kempston Control</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Only used by <a href="../asm/58123.html">Player_Controls_Kempston</a>.
+</div>
 </div>
 </td>
 </tr>
@@ -1253,7 +1547,7 @@ See <a href="../asm/58490.html#58496">Handler_Bomb_FrameSkip</a>.
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/62275.html">Random Number Seed</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-Used by the routine at <a href="../asm/58185.html">GetRandomNumber</a>. Not random at all!
+The last value <a href="../asm/58185.html">Get_RandomNumber</a> came up with, which is used to work out the next one. Not random at all!
 </div>
 </div>
 </td>
@@ -1262,10 +1556,10 @@ Used by the routine at <a href="../asm/58185.html">GetRandomNumber</a>. Not rand
 <td class="map-g"><span id="65158"></span><a href="../asm/65158.html">65158</a></td>
 <td class="map-length">2</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65158.html">Bomb Helper</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65158.html">Pointer: ROM Noise Byte</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-Incremented address which points to ZX Spectrum ROM for the purposes of creating the screeching noice you hear when the bomb is counting down.
+Incremented address which points to ZX Spectrum ROM for the purposes of creating the screeching noise you hear when the bomb is counting down.
 </div>
 </div>
 </td>
@@ -1289,10 +1583,7 @@ Increments by one on every generated interrupt.
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65527.html">Music: Theme Tune Mask</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-Used by the routines at <a href="../asm/52500.html">GameEntryPoint</a> and <a href="../asm/63195.html">MusicThemeTune</a>.
-</div>
-<div class="paragraph">
-<a href="../asm/63195.html">MusicThemeTune</a> ANDs this with *<a href="../asm/65160.html">InterruptCounter</a>; the theme tune plays only when the result is zero.
+Controls the speed of the theme tune. The next note is only played when none of the bits set here are also set in *<a href="../asm/65160.html">Interrupt_Counter</a>. This is always 3, so that's once every four interrupts.
 </div>
 </div>
 </td>
@@ -1303,6 +1594,9 @@ Used by the routines at <a href="../asm/52500.html">GameEntryPoint</a> and <a hr
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65528.html">Music: On/ Off</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The theme tune is silent when this is 0. Toggled by <a href="../asm/54704.html">Toggle_Music</a> and <a href="../asm/60797.html">InGame_ToggleMusic</a>.
+</div>
 </div>
 </td>
 </tr>
@@ -1325,10 +1619,7 @@ Keep track of the current position of the music data. This is important as the t
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65531.html">Sound Flag: Lose Life</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-Used by the routines at <a href="../asm/52500.html">GameEntryPoint</a>, <a href="../asm/57432.html">ResetSoundFlags</a>, <a href="../asm/58276.html">LoseLife</a> and <a href="../asm/63624.html">SoundHandler_LoseLife</a>.
-</div>
-<div class="paragraph">
-Set to 1 by <a href="../asm/58276.html">LoseLife</a>. <a href="../asm/63624.html">SoundHandler_LoseLife</a> plays when this and <a href="../asm/65532.html">SoundFlag_PlayerCollision</a> are both set.
+Set to 1 each time the player loses a life. The sound at <a href="../asm/63624.html">SoundHandler_LoseLife</a> only plays if <a href="../asm/65532.html">SoundFlag_PlayerFallen</a> is set too.
 </div>
 </div>
 </td>
@@ -1337,13 +1628,10 @@ Set to 1 by <a href="../asm/58276.html">LoseLife</a>. <a href="../asm/63624.html
 <td class="map-g"><span id="65532"></span><a href="../asm/65532.html">65532</a></td>
 <td class="map-length">1</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65532.html">Sound Flag: Player Collision</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65532.html">Sound Flag: Player Fallen</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-Used by the routines at <a href="../asm/52500.html">GameEntryPoint</a>, <a href="../asm/60376.html">Handler_Player</a> and <a href="../asm/63624.html">SoundHandler_LoseLife</a>.
-</div>
-<div class="paragraph">
-Written by <a href="../asm/60376.html">Handler_Player</a>. <a href="../asm/63624.html">SoundHandler_LoseLife</a> plays when this and <a href="../asm/65531.html">SoundFlag_LoseLife</a> are both set.
+Set when the player lands after falling too far, which is copied from <a href="../asm/62271.html">Player_FallenFlag</a>. The sound at <a href="../asm/63624.html">SoundHandler_LoseLife</a> only plays if <a href="../asm/65531.html">SoundFlag_LoseLife</a> is set too, so it's only heard when the player loses a life by falling.
 </div>
 </div>
 </td>
@@ -1355,7 +1643,7 @@ Written by <a href="../asm/60376.html">Handler_Player</a>. <a href="../asm/63624
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65533.html">Sound Flag: Bomb</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-Used by the routines at <a href="../asm/58209.html">Handler_BadDoor</a>, <a href="../asm/58336.html">Handler_Explosion</a>, <a href="../asm/58490.html">Handler_Bomb</a> and <a href="../asm/63573.html">Controller_BombSounds</a>.
+The bomb sound to play, if any. <a href="../asm/63573.html">Controller_BombSounds</a> repeats it until this changes.
 </div>
 <div class="paragraph">
 <table class="default">
@@ -1387,7 +1675,7 @@ Used by the routines at <a href="../asm/58209.html">Handler_BadDoor</a>, <a href
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65534.html">Sound Flag: General</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-Used by the routines at <a href="../asm/52500.html">GameEntryPoint</a>, <a href="../asm/57901.html">Handler_Animals</a>, <a href="../asm/58209.html">Handler_BadDoor</a>, <a href="../asm/58336.html">Handler_Explosion</a>, <a href="../asm/58868.html">Handler_Items</a>, <a href="../asm/60301.html">Handler_UnlockDoor</a>, <a href="../asm/61441.html">Handler_Pirates</a>, <a href="../asm/61703.html">Handler_KeysAndLockedDoors</a>, <a href="../asm/63267.html">SoundHandler_CollectedKey</a>, <a href="../asm/63291.html">SoundHandler_UnlockedDoor</a>, <a href="../asm/63315.html">SoundHandler_CaughtByPirate</a>, <a href="../asm/63348.html">SoundHandler_BombExplosion</a>, <a href="../asm/63372.html">SoundHandler_CollectedItem</a>, <a href="../asm/63396.html">SoundHandler_TouchedAnimal</a> and <a href="../asm/63587.html">Controller_GeneralSounds</a>.
+The next sound effect to play, if any. This is set back to 0 once the sound has been played by <a href="../asm/63587.html">Controller_GeneralSounds</a>.
 </div>
 <div class="paragraph">
 <table class="default">
@@ -1439,7 +1727,7 @@ Used by the routines at <a href="../asm/52500.html">GameEntryPoint</a>, <a href=
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/65535.html">Sound Flag: Animal</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-Used by the routines at <a href="../asm/57642.html">AnimalsEventTiming</a>, <a href="../asm/57901.html">Handler_Animals</a> and <a href="../asm/63501.html">Controller_AnimalSounds</a>.
+The sound of the animal in the room, if there is one. <a href="../asm/63501.html">Controller_AnimalSounds</a> repeats it until the animal leaves.
 </div>
 <div class="paragraph">
 <table class="default">
@@ -1466,8 +1754,8 @@ Used by the routines at <a href="../asm/57642.html">AnimalsEventTiming</a>, <a h
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../buffers/gbuffer.html">Switch to hexadecimal</a>.</div>

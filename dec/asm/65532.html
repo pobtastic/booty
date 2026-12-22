@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-g">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Game status buffer</td>
 </tr>
 </table>
@@ -93,22 +93,19 @@ Next: <a href="65533.html">65533</a>
 </td>
 </tr>
 </table>
-<div class="description">65532: Sound Flag: Player Collision</div>
+<div class="description">65532: Sound Flag: Player Fallen</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="52500.html">GameEntryPoint</a>, <a href="60376.html">Handler_Player</a> and <a href="63624.html">SoundHandler_LoseLife</a>.
-</div>
-<div class="paragraph">
-Written by <a href="60376.html">Handler_Player</a>. <a href="63624.html">SoundHandler_LoseLife</a> plays when this and <a href="65531.html">SoundFlag_LoseLife</a> are both set.
+Set when the player lands after falling too far, which is copied from <a href="62271.html">Player_FallenFlag</a>. The sound at <a href="63624.html">SoundHandler_LoseLife</a> only plays if <a href="65531.html">SoundFlag_LoseLife</a> is set too, so it's only heard when the player loses a life by falling.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">SoundFlag_PlayerCollision</td>
+<td class="asm-label">SoundFlag_PlayerFallen</td>
 <td class="address-1"><span id="65532"></span>65532</td>
 <td class="instruction">DEFB 0</td>
 <td class="comment-0" rowspan="1"></td>
@@ -126,8 +123,8 @@ Next: <a href="65533.html">65533</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/FFFC.html">Switch to hexadecimal</a>.</div>

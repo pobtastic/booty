@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -99,7 +99,7 @@ Next: <a href="EB05.html">EB05</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="DFD3.html">AllTreasureCollected</a>, <a href="E3E0.html">Handler_Explosion</a>, <a href="E47A.html">Handler_Bomb</a>, <a href="E581.html">Handler_DisappearingFloors</a>, <a href="E5F4.html">Handler_Items</a>, <a href="EB8D.html">Handler_UnlockDoor</a>, <a href="F107.html">Handler_KeysAndLockedDoors</a> and <a href="F1FC.html">Handler_PortHole</a>.
+Used by the routines at <a href="DFD3.html">Handler_AllTreasureCollected</a>, <a href="E3E0.html">Handler_Explosion</a>, <a href="E47A.html">Handler_Bomb</a>, <a href="E581.html">Handler_DisappearingFloors</a>, <a href="E5F4.html">Handler_Items</a>, <a href="EB8D.html">Handler_UnlockDoor</a>, <a href="F107.html">Handler_KeysAndLockedDoors</a> and <a href="F1FC.html">Handler_PortHole</a>.
 </div>
 <div class="paragraph">
 Prints a rectangular sprite, clipping at the screen edges. Goldfish-game clone is <a href="D460.html">GoldfishGame_PrintSprite</a>.
@@ -133,7 +133,7 @@ Prints a rectangular sprite, clipping at the screen edges. Goldfish-game clone i
 </td>
 </tr>
 <tr>
-<td class="asm-label">PrintSprite</td>
+<td class="asm-label">Print_Sprite</td>
 <td class="address-2"><span id="ea93"></span>EA93</td>
 <td class="instruction">PUSH HL</td>
 <td class="comment-1" rowspan="1">Stash <span class="register">HL</span> on the stack.</td>
@@ -148,13 +148,13 @@ Prints a rectangular sprite, clipping at the screen edges. Goldfish-game clone i
 <td class="asm-label"></td>
 <td class="address-1"><span id="ea95"></span>EA95</td>
 <td class="instruction">LD ($F336),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="F336.html">ActiveSpriteID</a>.</td>
+<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="F336.html">Active_SpriteID</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ea98"></span>EA98</td>
 <td class="instruction">LD A,E</td>
-<td class="comment-1" rowspan="2">Write <span class="register">E</span> to *<a href="F335.html">ActiveSpriteWidth</a>.</td>
+<td class="comment-1" rowspan="2">Write <span class="register">E</span> to *<a href="F335.html">Active_SpriteWidth</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -162,10 +162,20 @@ Prints a rectangular sprite, clipping at the screen edges. Goldfish-game clone i
 <td class="instruction">LD ($F335),A</td>
 </tr>
 <tr>
-<td class="asm-label">PrintSprite_RowLoop</td>
+<td class="routine-comment" colspan="5">
+<span id="ea9c"></span>
+<div class="comments">
+<div class="paragraph">
+For each row of tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Print_Sprite_RowLoop</td>
 <td class="address-2"><span id="ea9c"></span>EA9C</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="3">Jump to <a href="EA93.html#eacd">PrintSprite_RestoreSource</a> if <span class="register">C</span> is lower than 02.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="EA93.html#eacd">Print_Sprite_RestoreSource</a> if <span class="register">C</span> is lower than 02.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -175,13 +185,13 @@ Prints a rectangular sprite, clipping at the screen edges. Goldfish-game clone i
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ea9f"></span>EA9F</td>
-<td class="instruction">JP C,<a href="EA93.html#eacd">PrintSprite_RestoreSource</a></td>
+<td class="instruction">JP C,<a href="EA93.html#eacd">Print_Sprite_RestoreSource</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eaa2"></span>EAA2</td>
 <td class="instruction">LD A,($F335)</td>
-<td class="comment-1" rowspan="2"><span class="register">E</span>=*<a href="F335.html">ActiveSpriteWidth</a>.</td>
+<td class="comment-1" rowspan="2"><span class="register">E</span>=*<a href="F335.html">Active_SpriteWidth</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -192,7 +202,7 @@ Prints a rectangular sprite, clipping at the screen edges. Goldfish-game clone i
 <td class="asm-label"></td>
 <td class="address-1"><span id="eaa6"></span>EAA6</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="3">Jump to <a href="EA93.html#eade">PrintSprite_NextRow</a> if <span class="register">C</span> is higher than 22.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="EA93.html#eade">Print_Sprite_NextRow</a> if <span class="register">C</span> is 22 or higher.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -202,10 +212,20 @@ Prints a rectangular sprite, clipping at the screen edges. Goldfish-game clone i
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eaa9"></span>EAA9</td>
-<td class="instruction">JP NC,<a href="EA93.html#eade">PrintSprite_NextRow</a></td>
+<td class="instruction">JP NC,<a href="EA93.html#eade">Print_Sprite_NextRow</a></td>
 </tr>
 <tr>
-<td class="asm-label">PrintSprite_OffRight</td>
+<td class="routine-comment" colspan="5">
+<span id="eaac"></span>
+<div class="comments">
+<div class="paragraph">
+This part of the sprite is on-screen, so print it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Print_Sprite_OffRight</td>
 <td class="address-2"><span id="eaac"></span>EAAC</td>
 <td class="instruction">PUSH BC</td>
 <td class="comment-1" rowspan="2">Stash <span class="register">BC</span> and <span class="register">DE</span> on the stack.</td>
@@ -228,10 +248,10 @@ Prints a rectangular sprite, clipping at the screen edges. Goldfish-game clone i
 <td class="comment-1" rowspan="1">Restore <span class="register">DE</span> from the stack.</td>
 </tr>
 <tr>
-<td class="asm-label">PrintSprite_AdvanceTile</td>
+<td class="asm-label">Print_Sprite_AdvanceTile</td>
 <td class="address-2"><span id="eab2"></span>EAB2</td>
 <td class="instruction">LD A,($F336)</td>
-<td class="comment-1" rowspan="3">Increment *<a href="F336.html">ActiveSpriteID</a> by one.</td>
+<td class="comment-1" rowspan="3">Increment *<a href="F336.html">Active_SpriteID</a> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -246,14 +266,14 @@ Prints a rectangular sprite, clipping at the screen edges. Goldfish-game clone i
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eab9"></span>EAB9</td>
-<td class="instruction">CALL <a href="E6DC.html">PrintColourCharacter</a></td>
-<td class="comment-1" rowspan="1">Print this colour character using <a href="E6DC.html">PrintColourCharacter</a>.</td>
+<td class="instruction">CALL <a href="E6DC.html">Print_ColourCharacter</a></td>
+<td class="comment-1" rowspan="1">Print this colour character using <a href="E6DC.html">Print_ColourCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eabc"></span>EABC</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="3">Call <a href="EA93.html#eacf">PrintSprite_SkipColumn</a> if the print column is the right-edge column (02).</td>
+<td class="comment-1" rowspan="3">Call <a href="EA93.html#eacf">Print_Sprite_SkipColumn</a> if the print column is the right-edge column (02).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -263,7 +283,7 @@ Prints a rectangular sprite, clipping at the screen edges. Goldfish-game clone i
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eabf"></span>EABF</td>
-<td class="instruction">CALL Z,<a href="EA93.html#eacf">PrintSprite_SkipColumn</a></td>
+<td class="instruction">CALL Z,<a href="EA93.html#eacf">Print_Sprite_SkipColumn</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -275,12 +295,12 @@ Prints a rectangular sprite, clipping at the screen edges. Goldfish-game clone i
 <td class="asm-label"></td>
 <td class="address-1"><span id="eac3"></span>EAC3</td>
 <td class="instruction">DEC E</td>
-<td class="comment-1" rowspan="2">Decrease the remaining width and loop back to <a href="EA93.html#eab2">PrintSprite_AdvanceTile</a> until this row is done.</td>
+<td class="comment-1" rowspan="2">Decrease the remaining width and loop back to <a href="EA93.html#eab2">Print_Sprite_AdvanceTile</a> until this row is done.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eac4"></span>EAC4</td>
-<td class="instruction">JR NZ,<a href="EA93.html#eab2">PrintSprite_AdvanceTile</a></td>
+<td class="instruction">JR NZ,<a href="EA93.html#eab2">Print_Sprite_AdvanceTile</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -297,21 +317,31 @@ Prints a rectangular sprite, clipping at the screen edges. Goldfish-game clone i
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eac8"></span>EAC8</td>
-<td class="instruction">JR Z,<a href="EA93.html#eacd">PrintSprite_RestoreSource</a></td>
+<td class="instruction">JR Z,<a href="EA93.html#eacd">Print_Sprite_RestoreSource</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eaca"></span>EACA</td>
 <td class="instruction">DEC B</td>
-<td class="comment-1" rowspan="2">Move one row down and loop back to <a href="EA93.html#ea9c">PrintSprite_RowLoop</a>.</td>
+<td class="comment-1" rowspan="2">Move one row down and loop back to <a href="EA93.html#ea9c">Print_Sprite_RowLoop</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eacb"></span>EACB</td>
-<td class="instruction">JR <a href="EA93.html#ea9c">PrintSprite_RowLoop</a></td>
+<td class="instruction">JR <a href="EA93.html#ea9c">Print_Sprite_RowLoop</a></td>
 </tr>
 <tr>
-<td class="asm-label">PrintSprite_RestoreSource</td>
+<td class="routine-comment" colspan="5">
+<span id="eacd"></span>
+<div class="comments">
+<div class="paragraph">
+The sprite is finished, so tidy up and return.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Print_Sprite_RestoreSource</td>
 <td class="address-2"><span id="eacd"></span>EACD</td>
 <td class="instruction">POP HL</td>
 <td class="comment-1" rowspan="1">Restore <span class="register">HL</span> from the stack.</td>
@@ -333,7 +363,7 @@ The print column has reached the right-hand screen edge; skip the rest of this r
 </td>
 </tr>
 <tr>
-<td class="asm-label">PrintSprite_SkipColumn</td>
+<td class="asm-label">Print_Sprite_SkipColumn</td>
 <td class="address-2"><span id="eacf"></span>EACF</td>
 <td class="instruction">DEC E</td>
 <td class="comment-1" rowspan="3">Test whether this is the last remaining tile.</td>
@@ -379,18 +409,34 @@ The print column has reached the right-hand screen edge; skip the rest of this r
 <td class="asm-label"></td>
 <td class="address-1"><span id="eadb"></span>EADB</td>
 <td class="instruction">DEC E</td>
-<td class="comment-1" rowspan="2">Skip one remaining tile and loop back to <a href="EA93.html#eacf">PrintSprite_SkipColumn</a>.</td>
+<td class="comment-1" rowspan="2">Skip one remaining tile and loop back to <a href="EA93.html#eacf">Print_Sprite_SkipColumn</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eadc"></span>EADC</td>
-<td class="instruction">JR <a href="EA93.html#eacf">PrintSprite_SkipColumn</a></td>
+<td class="instruction">JR <a href="EA93.html#eacf">Print_Sprite_SkipColumn</a></td>
 </tr>
 <tr>
-<td class="asm-label">PrintSprite_NextRow</td>
+<td class="routine-comment" colspan="5">
+<span id="eade"></span>
+<div class="comments">
+<div class="paragraph">
+The sprite starts off the left of the screen, so skip a tile and move one column to the right.
+</div>
+<div class="paragraph">
+The test at the end looks like a mistake, as it's the wrong way round: the tile is printed if it's still off the screen, and skipped if it isn't. The same code in <a href="EED7.html">Print_ShiftedSprite</a> does the opposite.
+</div>
+<div class="paragraph">
+The player never sees this, as nothing printed by this routine ever starts off the left of the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Print_Sprite_NextRow</td>
 <td class="address-2"><span id="eade"></span>EADE</td>
 <td class="instruction">LD A,($F336)</td>
-<td class="comment-1" rowspan="3">Increment *<a href="F336.html">ActiveSpriteID</a> by one.</td>
+<td class="comment-1" rowspan="3">Move *<a href="F336.html">Active_SpriteID</a> past the tile being skipped.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -406,25 +452,24 @@ The print column has reached the right-hand screen edge; skip the rest of this r
 <td class="asm-label"></td>
 <td class="address-1"><span id="eae5"></span>EAE5</td>
 <td class="instruction">DEC E</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">E</span> by one.</td>
+<td class="comment-1" rowspan="2">Decrease the tile counter by one and jump to <a href="EA93.html#eacd">Print_Sprite_RestoreSource</a> if there are none left.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eae6"></span>EAE6</td>
-<td class="instruction">JP Z,<a href="EA93.html#eacd">PrintSprite_RestoreSource</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="EA93.html#eacd">PrintSprite_RestoreSource</a> if <span class="register">E</span> is zero.</td>
+<td class="instruction">JP Z,<a href="EA93.html#eacd">Print_Sprite_RestoreSource</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eae9"></span>EAE9</td>
 <td class="instruction">DEC C</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">C</span> by one.</td>
+<td class="comment-1" rowspan="1">Move one column right.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eaea"></span>EAEA</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="3">Jump to <a href="EA93.html#eaac">PrintSprite_OffRight</a> if <span class="register">C</span> is higher than 22.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="EA93.html#eaac">Print_Sprite_OffRight</a> to print the tile if this column is still off the left of the screen.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -434,20 +479,20 @@ The print column has reached the right-hand screen edge; skip the rest of this r
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eaed"></span>EAED</td>
-<td class="instruction">JR NC,<a href="EA93.html#eaac">PrintSprite_OffRight</a></td>
+<td class="instruction">JR NC,<a href="EA93.html#eaac">Print_Sprite_OffRight</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eaef"></span>EAEF</td>
-<td class="instruction">JR <a href="EA93.html#eade">PrintSprite_NextRow</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="EA93.html#eade">PrintSprite_NextRow</a>.</td>
+<td class="instruction">JR <a href="EA93.html#eade">Print_Sprite_NextRow</a></td>
+<td class="comment-1" rowspan="1">Otherwise, loop back to <a href="EA93.html#eade">Print_Sprite_NextRow</a> and skip another tile.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="eaf1"></span>
 <div class="comments">
 <div class="paragraph">
-Clear the play area and the room buffer.
+This is never reached. It would clear the play area and the room buffer.
 </div>
 </div>
 </td>
@@ -467,7 +512,7 @@ Clear the play area and the room buffer.
 <td class="asm-label"></td>
 <td class="address-1"><span id="eaf6"></span>EAF6</td>
 <td class="instruction">LD BC,$0640</td>
-<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at <a href="A1C4.html">BufferRoom</a> and set the fill count.</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at <a href="A1C4.html">Buffer_Room</a> and set the fill count.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -475,7 +520,7 @@ Clear the play area and the room buffer.
 <td class="instruction">LD HL,$A1C4</td>
 </tr>
 <tr>
-<td class="asm-label">PrintSprite_ClearBufferLoop</td>
+<td class="asm-label">Print_Sprite_ClearBufferLoop</td>
 <td class="address-2"><span id="eafc"></span>EAFC</td>
 <td class="instruction">XOR A</td>
 <td class="comment-1" rowspan="7">Write 00 to the next byte and loop back until the room buffer is clear.</td>
@@ -508,7 +553,7 @@ Clear the play area and the room buffer.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eb02"></span>EB02</td>
-<td class="instruction">JR NZ,<a href="EA93.html#eafc">PrintSprite_ClearBufferLoop</a></td>
+<td class="instruction">JR NZ,<a href="EA93.html#eafc">Print_Sprite_ClearBufferLoop</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -529,8 +574,8 @@ Next: <a href="EB05.html">EB05</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/60051.html">Switch to decimal</a>.</div>

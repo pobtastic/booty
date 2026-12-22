@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-g">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Game status buffer</td>
 </tr>
 </table>
@@ -99,10 +99,7 @@ Next: <a href="62231.html">62231</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="58490.html">Handler_Bomb</a>.
-</div>
-<div class="paragraph">
-These default values are copied to <a href="62171.html">TableBombSparks</a>.
+The starting values for each spark, copied to <a href="62171.html">Table_BombSparks</a> when a bomb explodes.
 </div>
 </div>
 </td>
@@ -118,7 +115,7 @@ Explosion: 1.
 </td>
 </tr>
 <tr>
-<td class="asm-label">TableDefaultBombSparks</td>
+<td class="asm-label">Table_DefaultBombSparks</td>
 <td class="address-1"><span id="62201"></span>62201</td>
 <td class="instruction">DEFB 0</td>
 <td class="comment-1" rowspan="1">Horizontal position.</td>
@@ -133,19 +130,19 @@ Explosion: 1.
 <td class="asm-label"></td>
 <td class="address-1"><span id="62203"></span>62203</td>
 <td class="instruction">DEFB 1</td>
-<td class="comment-1" rowspan="1">Velocity: Left.</td>
+<td class="comment-1" rowspan="1">Horizontal velocity.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="62204"></span>62204</td>
 <td class="instruction">DEFB 0</td>
-<td class="comment-1" rowspan="1">Velocity: Up.</td>
+<td class="comment-1" rowspan="1">Vertical velocity.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="62205"></span>62205</td>
 <td class="instruction">DEFB 0</td>
-<td class="comment-1" rowspan="1">Velocity: Right.</td>
+<td class="comment-1" rowspan="1">Not read by <a href="58336.html">Handler_Explosion</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -179,19 +176,19 @@ Explosion: 2.
 <td class="asm-label"></td>
 <td class="address-1"><span id="62209"></span>62209</td>
 <td class="instruction">DEFB 1</td>
-<td class="comment-1" rowspan="1">Velocity: Left.</td>
+<td class="comment-1" rowspan="1">Horizontal velocity.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="62210"></span>62210</td>
 <td class="instruction">DEFB 1</td>
-<td class="comment-1" rowspan="1">Velocity: Up.</td>
+<td class="comment-1" rowspan="1">Vertical velocity.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="62211"></span>62211</td>
 <td class="instruction">DEFB 0</td>
-<td class="comment-1" rowspan="1">Velocity: Right.</td>
+<td class="comment-1" rowspan="1">Not read by <a href="58336.html">Handler_Explosion</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -225,19 +222,19 @@ Explosion: 3.
 <td class="asm-label"></td>
 <td class="address-1"><span id="62215"></span>62215</td>
 <td class="instruction">DEFB 0</td>
-<td class="comment-1" rowspan="1">Velocity: Left.</td>
+<td class="comment-1" rowspan="1">Horizontal velocity.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="62216"></span>62216</td>
 <td class="instruction">DEFB 1</td>
-<td class="comment-1" rowspan="1">Velocity: Up.</td>
+<td class="comment-1" rowspan="1">Vertical velocity.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="62217"></span>62217</td>
 <td class="instruction">DEFB 0</td>
-<td class="comment-1" rowspan="1">Velocity: Right.</td>
+<td class="comment-1" rowspan="1">Not read by <a href="58336.html">Handler_Explosion</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -271,19 +268,19 @@ Explosion: 4.
 <td class="asm-label"></td>
 <td class="address-1"><span id="62221"></span>62221</td>
 <td class="instruction">DEFB 255</td>
-<td class="comment-1" rowspan="1">Velocity: Left.</td>
+<td class="comment-1" rowspan="1">Horizontal velocity.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="62222"></span>62222</td>
 <td class="instruction">DEFB 1</td>
-<td class="comment-1" rowspan="1">Velocity: Up.</td>
+<td class="comment-1" rowspan="1">Vertical velocity.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="62223"></span>62223</td>
 <td class="instruction">DEFB 0</td>
-<td class="comment-1" rowspan="1">Velocity: Right.</td>
+<td class="comment-1" rowspan="1">Not read by <a href="58336.html">Handler_Explosion</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -317,19 +314,19 @@ Explosion: 5.
 <td class="asm-label"></td>
 <td class="address-1"><span id="62227"></span>62227</td>
 <td class="instruction">DEFB 255</td>
-<td class="comment-1" rowspan="1">Velocity: Left.</td>
+<td class="comment-1" rowspan="1">Horizontal velocity.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="62228"></span>62228</td>
 <td class="instruction">DEFB 0</td>
-<td class="comment-1" rowspan="1">Velocity: Up.</td>
+<td class="comment-1" rowspan="1">Vertical velocity.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="62229"></span>62229</td>
 <td class="instruction">DEFB 0</td>
-<td class="comment-1" rowspan="1">Velocity: Right.</td>
+<td class="comment-1" rowspan="1">Not read by <a href="58336.html">Handler_Explosion</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -350,8 +347,8 @@ Next: <a href="62231.html">62231</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/F2F9.html">Switch to hexadecimal</a>.</div>

@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -93,7 +93,7 @@ Next: <a href="54368.html">54368</a>
 </td>
 </tr>
 </table>
-<div class="description">54191: Handler: Sea Creature Animation</div>
+<div class="description">54191: Goldfish Game: Erase Sprite Trail</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
@@ -102,7 +102,7 @@ Next: <a href="54368.html">54368</a>
 Used by the routines at <a href="54476.html">GoldfishGame_UpdatePlayer</a> and <a href="55160.html">Handler_SeaCreatures</a>.
 </div>
 <div class="paragraph">
-Erases the previous creature tiles when the slot has moved a column or row.
+Clears the character-wide strip left behind when the player or a sea creature moves. This is a clone of <a href="59874.html">Erase_SpriteTrail</a>, but the main game's version restores the background instead of printing blank tiles.
 </div>
 </div>
 <table class="input">
@@ -111,23 +111,23 @@ Erases the previous creature tiles when the slot has moved a column or row.
 </tr>
 <tr>
 <td class="register">B</td>
-<td class="register-desc">Creature vertical co-ordinate</td>
+<td class="register-desc">Current vertical position</td>
 </tr>
 <tr>
 <td class="register">C</td>
-<td class="register-desc">Creature horizontal co-ordinate</td>
+<td class="register-desc">Current horizontal position</td>
 </tr>
 <tr>
 <td class="register">D</td>
-<td class="register-desc">Creature vertical position offset in character block</td>
+<td class="register-desc">Current vertical offset</td>
 </tr>
 <tr>
 <td class="register">E</td>
-<td class="register-desc">Creature horizontal position offset in character block</td>
+<td class="register-desc">Current horizontal offset</td>
 </tr>
 <tr>
 <td class="register">IX</td>
-<td class="register-desc">Creature data</td>
+<td class="register-desc">Sprite data</td>
 </tr>
 </table>
 </td>
@@ -137,46 +137,44 @@ Erases the previous creature tiles when the slot has moved a column or row.
 <span id="54191"></span>
 <div class="comments">
 <div class="paragraph">
-Has the creature moved horizontally?
+Has the sprite moved horizontally?
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Handler_SeaCreatureAnimation</td>
+<td class="asm-label">GoldfishGame_EraseSpriteTrail</td>
 <td class="address-2"><span id="54191"></span>54191</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=the new column.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="54191.html#54209">GoldfishGame_EraseSpriteTrail_TestHorizontal</a> if the sprite is still in the same column.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54192"></span>54192</td>
 <td class="instruction">SUB (IX+13)</td>
-<td class="comment-1" rowspan="1">Subtract the previous column.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54195"></span>54195</td>
-<td class="instruction">JR Z,<a href="54191.html#54209">Handler_SeaCreatureAnimation_TestHorizontal</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="54191.html#54209">Handler_SeaCreatureAnimation_TestHorizontal</a> if the column has not changed.</td>
+<td class="instruction">JR Z,<a href="54191.html#54209">GoldfishGame_EraseSpriteTrail_TestHorizontal</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54197"></span>54197</td>
 <td class="instruction">CP 255</td>
-<td class="comment-1" rowspan="1">Test whether the creature stepped left.</td>
+<td class="comment-1" rowspan="1">Has the sprite moved right (255)?</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54199"></span>54199</td>
 <td class="instruction">PUSH AF</td>
-<td class="comment-1" rowspan="1">Stash that result on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the result on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54200"></span>54200</td>
-<td class="instruction">CALL Z,<a href="54191.html#54250">Handler_SeaCreatureAnimation_EraseLeftColumn</a></td>
-<td class="comment-1" rowspan="1">Erase the right-hand trail if it stepped left.</td>
+<td class="instruction">CALL Z,<a href="54191.html#54250">GoldfishGame_EraseSpriteTrail_EraseLeftColumn</a></td>
+<td class="comment-1" rowspan="1">Call <a href="54191.html#54250">GoldfishGame_EraseSpriteTrail_EraseLeftColumn</a> if it moved right, to erase the left-hand column.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -187,20 +185,30 @@ Has the creature moved horizontally?
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54204"></span>54204</td>
-<td class="instruction">CALL NZ,<a href="54191.html#54277">Handler_SeaCreatureAnimation_EraseRightColumn</a></td>
-<td class="comment-1" rowspan="1">Erase the left-hand trail if it stepped right.</td>
+<td class="instruction">CALL NZ,<a href="54191.html#54277">GoldfishGame_EraseSpriteTrail_EraseRightColumn</a></td>
+<td class="comment-1" rowspan="1">Call <a href="54191.html#54277">GoldfishGame_EraseSpriteTrail_EraseRightColumn</a> if it moved left, to erase the right-hand column.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54207"></span>54207</td>
-<td class="instruction">JR <a href="54191.html#54220">Handler_SeaCreatureAnimation_TestVertical</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="54191.html#54220">Handler_SeaCreatureAnimation_TestVertical</a>.</td>
+<td class="instruction">JR <a href="54191.html#54220">GoldfishGame_EraseSpriteTrail_TestVertical</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="54191.html#54220">GoldfishGame_EraseSpriteTrail_TestVertical</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_SeaCreatureAnimation_TestHorizontal</td>
+<td class="routine-comment" colspan="5">
+<span id="54209"></span>
+<div class="comments">
+<div class="paragraph">
+The column is the same, so check for movement within the character block.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">GoldfishGame_EraseSpriteTrail_TestHorizontal</td>
 <td class="address-2"><span id="54209"></span>54209</td>
 <td class="instruction">LD A,E</td>
-<td class="comment-1" rowspan="3">Jump to <a href="54191.html#54220">Handler_SeaCreatureAnimation_TestVertical</a> if the horizontal offset has not changed.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="54191.html#54220">GoldfishGame_EraseSpriteTrail_TestVertical</a> if the horizontal offset hasn't changed either.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -210,64 +218,62 @@ Has the creature moved horizontally?
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54213"></span>54213</td>
-<td class="instruction">JR Z,<a href="54191.html#54220">Handler_SeaCreatureAnimation_TestVertical</a></td>
+<td class="instruction">JR Z,<a href="54191.html#54220">GoldfishGame_EraseSpriteTrail_TestVertical</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54215"></span>54215</td>
 <td class="instruction">CP 3</td>
-<td class="comment-1" rowspan="2">Erase the left-hand trail if the offset wrapped.</td>
+<td class="comment-1" rowspan="2">Call <a href="54191.html#54277">GoldfishGame_EraseSpriteTrail_EraseRightColumn</a> if the sprite is now lined up with the columns, as it no longer covers the extra one on the right.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54217"></span>54217</td>
-<td class="instruction">CALL Z,<a href="54191.html#54277">Handler_SeaCreatureAnimation_EraseRightColumn</a></td>
+<td class="instruction">CALL Z,<a href="54191.html#54277">GoldfishGame_EraseSpriteTrail_EraseRightColumn</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="54220"></span>
 <div class="comments">
 <div class="paragraph">
-Has the creature moved vertically?
+Has the sprite moved vertically?
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Handler_SeaCreatureAnimation_TestVertical</td>
+<td class="asm-label">GoldfishGame_EraseSpriteTrail_TestVertical</td>
 <td class="address-2"><span id="54220"></span>54220</td>
 <td class="instruction">LD A,B</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=the new row.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="54191.html#54238">GoldfishGame_EraseSpriteTrail_TestVerticalOffset</a> if the sprite is still on the same row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54221"></span>54221</td>
 <td class="instruction">SUB (IX+14)</td>
-<td class="comment-1" rowspan="1">Subtract the previous row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54224"></span>54224</td>
-<td class="instruction">JR Z,<a href="54191.html#54238">Handler_SeaCreatureAnimation_TestVerticalOffset</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="54191.html#54238">Handler_SeaCreatureAnimation_TestVerticalOffset</a> if the row has not changed.</td>
+<td class="instruction">JR Z,<a href="54191.html#54238">GoldfishGame_EraseSpriteTrail_TestVerticalOffset</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54226"></span>54226</td>
 <td class="instruction">CP 255</td>
-<td class="comment-1" rowspan="1">Test whether the creature stepped up.</td>
+<td class="comment-1" rowspan="1">Has the sprite moved down (255)?</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54228"></span>54228</td>
 <td class="instruction">PUSH AF</td>
-<td class="comment-1" rowspan="1">Stash that result on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the result on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54229"></span>54229</td>
-<td class="instruction">CALL Z,<a href="54191.html#54341">Handler_SeaCreatureAnimation_EraseUpRow</a></td>
-<td class="comment-1" rowspan="1">Erase the lower trail if it stepped up.</td>
+<td class="instruction">CALL Z,<a href="54191.html#54341">GoldfishGame_EraseSpriteTrail_EraseUpRow</a></td>
+<td class="comment-1" rowspan="1">Call <a href="54191.html#54341">GoldfishGame_EraseSpriteTrail_EraseUpRow</a> if it moved down, to erase the top row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -278,20 +284,30 @@ Has the creature moved vertically?
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54233"></span>54233</td>
-<td class="instruction">CALL NZ,<a href="54191.html#54309">Handler_SeaCreatureAnimation_EraseDownRow</a></td>
-<td class="comment-1" rowspan="1">Erase the upper trail if it stepped down.</td>
+<td class="instruction">CALL NZ,<a href="54191.html#54309">GoldfishGame_EraseSpriteTrail_EraseDownRow</a></td>
+<td class="comment-1" rowspan="1">Call <a href="54191.html#54309">GoldfishGame_EraseSpriteTrail_EraseDownRow</a> if it moved up, to erase the bottom row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54236"></span>54236</td>
-<td class="instruction">JR <a href="54191.html#54249">Handler_SeaCreatureAnimation_Return</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="54191.html#54249">Handler_SeaCreatureAnimation_Return</a>.</td>
+<td class="instruction">JR <a href="54191.html#54249">GoldfishGame_EraseSpriteTrail_Return</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="54191.html#54249">GoldfishGame_EraseSpriteTrail_Return</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_SeaCreatureAnimation_TestVerticalOffset</td>
+<td class="routine-comment" colspan="5">
+<span id="54238"></span>
+<div class="comments">
+<div class="paragraph">
+The row is the same, so check for movement within the character block.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">GoldfishGame_EraseSpriteTrail_TestVerticalOffset</td>
 <td class="address-2"><span id="54238"></span>54238</td>
 <td class="instruction">LD A,D</td>
-<td class="comment-1" rowspan="3">Jump to <a href="54191.html#54249">Handler_SeaCreatureAnimation_Return</a> if the vertical offset has not changed.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="54191.html#54249">GoldfishGame_EraseSpriteTrail_Return</a> if the vertical offset hasn't changed either.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -301,21 +317,21 @@ Has the creature moved vertically?
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54242"></span>54242</td>
-<td class="instruction">JR Z,<a href="54191.html#54249">Handler_SeaCreatureAnimation_Return</a></td>
+<td class="instruction">JR Z,<a href="54191.html#54249">GoldfishGame_EraseSpriteTrail_Return</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54244"></span>54244</td>
 <td class="instruction">CP 3</td>
-<td class="comment-1" rowspan="2">Erase the upper trail if the offset wrapped.</td>
+<td class="comment-1" rowspan="2">Call <a href="54191.html#54309">GoldfishGame_EraseSpriteTrail_EraseDownRow</a> if the sprite is now lined up with the rows, as it no longer covers the extra one at the bottom.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54246"></span>54246</td>
-<td class="instruction">CALL Z,<a href="54191.html#54309">Handler_SeaCreatureAnimation_EraseDownRow</a></td>
+<td class="instruction">CALL Z,<a href="54191.html#54309">GoldfishGame_EraseSpriteTrail_EraseDownRow</a></td>
 </tr>
 <tr>
-<td class="asm-label">Handler_SeaCreatureAnimation_Return</td>
+<td class="asm-label">GoldfishGame_EraseSpriteTrail_Return</td>
 <td class="address-2"><span id="54249"></span>54249</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
@@ -325,16 +341,16 @@ Has the creature moved vertically?
 <span id="54250"></span>
 <div class="comments">
 <div class="paragraph">
-Erase the column the creature just left (stepped left).
+Erase the column the sprite just left (moved right). This checks the current vertical offset, where the main game checks the previous one.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Handler_SeaCreatureAnimation_EraseLeftColumn</td>
+<td class="asm-label">GoldfishGame_EraseSpriteTrail_EraseLeftColumn</td>
 <td class="address-2"><span id="54250"></span>54250</td>
 <td class="instruction">PUSH BC</td>
-<td class="comment-1" rowspan="2">Stash the new position and offsets on the stack.</td>
+<td class="comment-1" rowspan="2">Stash the sprite's position and offsets on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -345,13 +361,12 @@ Erase the column the creature just left (stepped left).
 <td class="asm-label"></td>
 <td class="address-1"><span id="54252"></span>54252</td>
 <td class="instruction">LD C,(IX+13)</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=the previous column.</td>
+<td class="comment-1" rowspan="2"><span class="register">BC</span>=the sprite's previous co-ordinates.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54255"></span>54255</td>
 <td class="instruction">LD B,(IX+14)</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=the previous row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -363,13 +378,13 @@ Erase the column the creature just left (stepped left).
 <td class="asm-label"></td>
 <td class="address-1"><span id="54261"></span>54261</td>
 <td class="instruction">LD E,1</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=1 (one column).</td>
+<td class="comment-1" rowspan="1"><span class="register">E</span>=1 (erase one column).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54263"></span>54263</td>
 <td class="instruction">LD A,(IX+3)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="54191.html#54271">Handler_SeaCreatureAnimation_EraseLeftTiles</a> if the vertical offset is 3.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="54191.html#54271">GoldfishGame_EraseSpriteTrail_EraseLeftTiles</a> if the sprite is lined up with the rows.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -379,25 +394,25 @@ Erase the column the creature just left (stepped left).
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54268"></span>54268</td>
-<td class="instruction">JR Z,<a href="54191.html#54271">Handler_SeaCreatureAnimation_EraseLeftTiles</a></td>
+<td class="instruction">JR Z,<a href="54191.html#54271">GoldfishGame_EraseSpriteTrail_EraseLeftTiles</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54270"></span>54270</td>
 <td class="instruction">INC D</td>
-<td class="comment-1" rowspan="1">Widen the erase by one row.</td>
+<td class="comment-1" rowspan="1">It isn't, so it covers an extra row.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_SeaCreatureAnimation_EraseLeftTiles</td>
+<td class="asm-label">GoldfishGame_EraseSpriteTrail_EraseLeftTiles</td>
 <td class="address-2"><span id="54271"></span>54271</td>
 <td class="instruction">CALL <a href="54079.html">GoldfishGame_EraseSprite</a></td>
-<td class="comment-1" rowspan="1">Erase those tiles.</td>
+<td class="comment-1" rowspan="1">Call <a href="54079.html">GoldfishGame_EraseSprite</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54274"></span>54274</td>
 <td class="instruction">POP DE</td>
-<td class="comment-1" rowspan="2">Restore the new position and offsets from the stack.</td>
+<td class="comment-1" rowspan="2">Restore the sprite's offsets and position from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -415,16 +430,16 @@ Erase the column the creature just left (stepped left).
 <span id="54277"></span>
 <div class="comments">
 <div class="paragraph">
-Erase the column the creature just left (stepped right).
+Erase the column the sprite just left (moved left).
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Handler_SeaCreatureAnimation_EraseRightColumn</td>
+<td class="asm-label">GoldfishGame_EraseSpriteTrail_EraseRightColumn</td>
 <td class="address-2"><span id="54277"></span>54277</td>
 <td class="instruction">PUSH BC</td>
-<td class="comment-1" rowspan="2">Stash the new position and offsets on the stack.</td>
+<td class="comment-1" rowspan="2">Stash the sprite's position and offsets on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -435,31 +450,28 @@ Erase the column the creature just left (stepped right).
 <td class="asm-label"></td>
 <td class="address-1"><span id="54279"></span>54279</td>
 <td class="instruction">LD A,(IX+13)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=the previous column.</td>
+<td class="comment-1" rowspan="4"><span class="register">C</span>=the column just past the right-hand side of the sprite's previous position.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54282"></span>54282</td>
 <td class="instruction">LD C,(IX+7)</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=the sprite width.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54285"></span>54285</td>
 <td class="instruction">SUB C</td>
-<td class="comment-1" rowspan="1">Subtract the width to find the trailing column.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54286"></span>54286</td>
 <td class="instruction">LD C,A</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=that trailing column.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54287"></span>54287</td>
 <td class="instruction">LD B,(IX+14)</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=the previous row.</td>
+<td class="comment-1" rowspan="1"><span class="register">B</span>=the sprite's previous vertical co-ordinate.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -471,13 +483,13 @@ Erase the column the creature just left (stepped right).
 <td class="asm-label"></td>
 <td class="address-1"><span id="54293"></span>54293</td>
 <td class="instruction">LD E,1</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=1 (one column).</td>
+<td class="comment-1" rowspan="1"><span class="register">E</span>=1 (erase one column).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54295"></span>54295</td>
 <td class="instruction">LD A,(IX+3)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="54191.html#54303">Handler_SeaCreatureAnimation_EraseRightTiles</a> if the vertical offset is 3.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="54191.html#54303">GoldfishGame_EraseSpriteTrail_EraseRightTiles</a> if the sprite is lined up with the rows.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -487,25 +499,25 @@ Erase the column the creature just left (stepped right).
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54300"></span>54300</td>
-<td class="instruction">JR Z,<a href="54191.html#54303">Handler_SeaCreatureAnimation_EraseRightTiles</a></td>
+<td class="instruction">JR Z,<a href="54191.html#54303">GoldfishGame_EraseSpriteTrail_EraseRightTiles</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54302"></span>54302</td>
 <td class="instruction">INC D</td>
-<td class="comment-1" rowspan="1">Widen the erase by one row.</td>
+<td class="comment-1" rowspan="1">It isn't, so it covers an extra row.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_SeaCreatureAnimation_EraseRightTiles</td>
+<td class="asm-label">GoldfishGame_EraseSpriteTrail_EraseRightTiles</td>
 <td class="address-2"><span id="54303"></span>54303</td>
 <td class="instruction">CALL <a href="54079.html">GoldfishGame_EraseSprite</a></td>
-<td class="comment-1" rowspan="1">Erase those tiles.</td>
+<td class="comment-1" rowspan="1">Call <a href="54079.html">GoldfishGame_EraseSprite</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54306"></span>54306</td>
 <td class="instruction">POP DE</td>
-<td class="comment-1" rowspan="2">Restore the new position and offsets from the stack.</td>
+<td class="comment-1" rowspan="2">Restore the sprite's offsets and position from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -523,16 +535,16 @@ Erase the column the creature just left (stepped right).
 <span id="54309"></span>
 <div class="comments">
 <div class="paragraph">
-Erase the row the creature just left (stepped down).
+Erase the row the sprite just left (moved up).
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Handler_SeaCreatureAnimation_EraseDownRow</td>
+<td class="asm-label">GoldfishGame_EraseSpriteTrail_EraseDownRow</td>
 <td class="address-2"><span id="54309"></span>54309</td>
 <td class="instruction">PUSH BC</td>
-<td class="comment-1" rowspan="2">Stash the new position and offsets on the stack.</td>
+<td class="comment-1" rowspan="2">Stash the sprite's position and offsets on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -543,25 +555,22 @@ Erase the row the creature just left (stepped down).
 <td class="asm-label"></td>
 <td class="address-1"><span id="54311"></span>54311</td>
 <td class="instruction">LD A,(IX+14)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=the previous row.</td>
+<td class="comment-1" rowspan="4"><span class="register">B</span>=the row just below the sprite's previous position.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54314"></span>54314</td>
 <td class="instruction">LD D,(IX+8)</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=the sprite height.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54317"></span>54317</td>
 <td class="instruction">SUB D</td>
-<td class="comment-1" rowspan="1">Subtract the height to find the trailing row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54318"></span>54318</td>
 <td class="instruction">LD B,A</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=that trailing row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -573,19 +582,19 @@ Erase the row the creature just left (stepped down).
 <td class="asm-label"></td>
 <td class="address-1"><span id="54322"></span>54322</td>
 <td class="instruction">LD C,(IX+13)</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=the previous column.</td>
+<td class="comment-1" rowspan="1"><span class="register">C</span>=the sprite's previous horizontal co-ordinate.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54325"></span>54325</td>
 <td class="instruction">LD D,1</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=1 (one row).</td>
+<td class="comment-1" rowspan="1"><span class="register">D</span>=1 (erase one row).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54327"></span>54327</td>
 <td class="instruction">LD A,(IX+2)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="54191.html#54335">Handler_SeaCreatureAnimation_EraseDownTiles</a> if the horizontal offset is 3.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="54191.html#54335">GoldfishGame_EraseSpriteTrail_EraseDownTiles</a> if the sprite is lined up with the columns.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -595,25 +604,25 @@ Erase the row the creature just left (stepped down).
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54332"></span>54332</td>
-<td class="instruction">JR Z,<a href="54191.html#54335">Handler_SeaCreatureAnimation_EraseDownTiles</a></td>
+<td class="instruction">JR Z,<a href="54191.html#54335">GoldfishGame_EraseSpriteTrail_EraseDownTiles</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54334"></span>54334</td>
 <td class="instruction">INC E</td>
-<td class="comment-1" rowspan="1">Widen the erase by one column.</td>
+<td class="comment-1" rowspan="1">It isn't, so it covers an extra column.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_SeaCreatureAnimation_EraseDownTiles</td>
+<td class="asm-label">GoldfishGame_EraseSpriteTrail_EraseDownTiles</td>
 <td class="address-2"><span id="54335"></span>54335</td>
 <td class="instruction">CALL <a href="54079.html">GoldfishGame_EraseSprite</a></td>
-<td class="comment-1" rowspan="1">Erase those tiles.</td>
+<td class="comment-1" rowspan="1">Call <a href="54079.html">GoldfishGame_EraseSprite</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54338"></span>54338</td>
 <td class="instruction">POP DE</td>
-<td class="comment-1" rowspan="2">Restore the new position and offsets from the stack.</td>
+<td class="comment-1" rowspan="2">Restore the sprite's offsets and position from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -631,16 +640,16 @@ Erase the row the creature just left (stepped down).
 <span id="54341"></span>
 <div class="comments">
 <div class="paragraph">
-Erase the row the creature just left (stepped up).
+Erase the row the sprite just left (moved down). This checks the current horizontal offset, where the main game checks the previous one.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Handler_SeaCreatureAnimation_EraseUpRow</td>
+<td class="asm-label">GoldfishGame_EraseSpriteTrail_EraseUpRow</td>
 <td class="address-2"><span id="54341"></span>54341</td>
 <td class="instruction">PUSH BC</td>
-<td class="comment-1" rowspan="2">Stash the new position and offsets on the stack.</td>
+<td class="comment-1" rowspan="2">Stash the sprite's position and offsets on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -651,19 +660,18 @@ Erase the row the creature just left (stepped up).
 <td class="asm-label"></td>
 <td class="address-1"><span id="54343"></span>54343</td>
 <td class="instruction">LD C,(IX+13)</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=the previous column.</td>
+<td class="comment-1" rowspan="2"><span class="register">BC</span>=the sprite's previous co-ordinates.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54346"></span>54346</td>
 <td class="instruction">LD B,(IX+14)</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=the previous row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54349"></span>54349</td>
 <td class="instruction">LD D,1</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=1 (one row).</td>
+<td class="comment-1" rowspan="1"><span class="register">D</span>=1 (erase one row).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -675,7 +683,7 @@ Erase the row the creature just left (stepped up).
 <td class="asm-label"></td>
 <td class="address-1"><span id="54354"></span>54354</td>
 <td class="instruction">LD A,(IX+2)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="54191.html#54362">Handler_SeaCreatureAnimation_EraseUpTiles</a> if the horizontal offset is 3.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="54191.html#54362">GoldfishGame_EraseSpriteTrail_EraseUpTiles</a> if the sprite is lined up with the columns.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -685,25 +693,25 @@ Erase the row the creature just left (stepped up).
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54359"></span>54359</td>
-<td class="instruction">JR Z,<a href="54191.html#54362">Handler_SeaCreatureAnimation_EraseUpTiles</a></td>
+<td class="instruction">JR Z,<a href="54191.html#54362">GoldfishGame_EraseSpriteTrail_EraseUpTiles</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54361"></span>54361</td>
 <td class="instruction">INC E</td>
-<td class="comment-1" rowspan="1">Widen the erase by one column.</td>
+<td class="comment-1" rowspan="1">It isn't, so it covers an extra column.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_SeaCreatureAnimation_EraseUpTiles</td>
+<td class="asm-label">GoldfishGame_EraseSpriteTrail_EraseUpTiles</td>
 <td class="address-2"><span id="54362"></span>54362</td>
 <td class="instruction">CALL <a href="54079.html">GoldfishGame_EraseSprite</a></td>
-<td class="comment-1" rowspan="1">Erase those tiles.</td>
+<td class="comment-1" rowspan="1">Call <a href="54079.html">GoldfishGame_EraseSprite</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54365"></span>54365</td>
 <td class="instruction">POP DE</td>
-<td class="comment-1" rowspan="2">Restore the new position and offsets from the stack.</td>
+<td class="comment-1" rowspan="2">Restore the sprite's offsets and position from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -729,8 +737,8 @@ Next: <a href="54368.html">54368</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/D3AF.html">Switch to hexadecimal</a>.</div>

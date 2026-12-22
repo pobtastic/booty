@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -119,10 +119,10 @@ See <a href="../reference/pokes.html#goldfishGameAccess">Access Hidden Game</a>.
 </td>
 </tr>
 <tr>
-<td class="asm-label">GoldfishGame</td>
+<td class="asm-label">Start_GoldfishGame</td>
 <td class="address-2"><span id="ce41"></span>CE41</td>
-<td class="instruction">CALL <a href="D4BE.html">ClearScreen</a></td>
-<td class="comment-1" rowspan="1">Call <a href="D4BE.html">ClearScreen</a>.</td>
+<td class="instruction">CALL <a href="D4BE.html">Clear_Screen</a></td>
+<td class="comment-1" rowspan="1">Call <a href="D4BE.html">Clear_Screen</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -150,8 +150,8 @@ Print the playing instructions.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ce47"></span>CE47</td>
-<td class="instruction">CALL <a href="D60E.html">PrintString</a></td>
-<td class="comment-1" rowspan="1">Call <a href="D60E.html">PrintString</a>.</td>
+<td class="instruction">CALL <a href="D60E.html">Print_String</a></td>
+<td class="comment-1" rowspan="1">Call <a href="D60E.html">Print_String</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -178,8 +178,8 @@ Pause to let the message sink in...
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ce4e"></span>CE4E</td>
-<td class="instruction">CALL <a href="D3A6.html">SmallPause</a></td>
-<td class="comment-1" rowspan="1">Call <a href="D3A6.html">SmallPause</a>.</td>
+<td class="instruction">CALL <a href="D3A6.html">Small_Pause</a></td>
+<td class="comment-1" rowspan="1">Call <a href="D3A6.html">Small_Pause</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -219,6 +219,9 @@ Initialise the number of goldfish needed to complete this mini-game.
 <div class="paragraph">
 See <a href="../reference/pokes.html#goldfishGameNumberOfFish">Fish To Be Caught (Hidden Game)</a>.
 </div>
+<div class="paragraph">
+See <a href="../reference/pokes.html#always_complete_hidden_game">Always Complete Hidden Game</a>.
+</div>
 </div>
 </td>
 </tr>
@@ -237,7 +240,10 @@ See <a href="../reference/pokes.html#goldfishGameNumberOfFish">Fish To Be Caught
 <td class="asm-label"></td>
 <td class="address-1"><span id="ce5c"></span>CE5C</td>
 <td class="instruction">LD A,$05</td>
-<td class="comment-1" rowspan="2">Set the border to CYAN using <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/229B.html">BORDER</a>.</td>
+<td class="comment-1" rowspan="2">Set the border to 
+
+
+CYAN using <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/2294.html&#35;229B">BORDER</a> at 229B.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -248,7 +254,10 @@ See <a href="../reference/pokes.html#goldfishGameNumberOfFish">Fish To Be Caught
 <td class="asm-label"></td>
 <td class="address-1"><span id="ce61"></span>CE61</td>
 <td class="instruction">LD A,$05</td>
-<td class="comment-1" rowspan="2">Write CYAN (05) to *<a href="5BD0.html">Active_BorderColour</a>.</td>
+<td class="comment-1" rowspan="2">Write 
+
+
+CYAN to *<a href="5BD0.html">Active_BorderColour</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -264,7 +273,7 @@ BLACK,
 PAPER:
 WHITE
 
- (38) to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C8D.html">ATTR_P</a>.</td>
+ to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C8D.html">ATTR_P</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -274,8 +283,8 @@ WHITE
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ce6b"></span>CE6B</td>
-<td class="instruction">CALL <a href="D4BE.html">ClearScreen</a></td>
-<td class="comment-1" rowspan="1">Call <a href="D4BE.html">ClearScreen</a>.</td>
+<td class="instruction">CALL <a href="D4BE.html">Clear_Screen</a></td>
+<td class="comment-1" rowspan="1">Call <a href="D4BE.html">Clear_Screen</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -285,7 +294,10 @@ WHITE
 Start colouring the game playarea.
 </div>
 <div class="paragraph">
-This is colourised in bands. First, 10 blue lines (from the bottom).
+This is colourised in bands. First, 10 
+
+
+BLUE lines (from the bottom).
 </div>
 <div class="paragraph">
 <table class="">
@@ -312,7 +324,7 @@ BLACK,
 PAPER:
 BLUE
 
- (08) to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C8D.html">ATTR_P</a>.</td>
+ to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C8D.html">ATTR_P</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -330,7 +342,10 @@ BLUE
 <span id="ce78"></span>
 <div class="comments">
 <div class="paragraph">
-Next, 08 yellow lines (again, from the bottom).
+Next, 03 
+
+
+YELLOW lines (again, from the bottom).
 </div>
 <div class="paragraph">
 <table class="">
@@ -351,7 +366,7 @@ BLACK,
 PAPER:
 YELLOW
 
- (30) to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C8D.html">ATTR_P</a>.</td>
+ to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C8D.html">ATTR_P</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -362,7 +377,7 @@ YELLOW
 <td class="asm-label"></td>
 <td class="address-1"><span id="ce7d"></span>CE7D</td>
 <td class="instruction">LD B,$03</td>
-<td class="comment-1" rowspan="2">Clear the bottom 08 lines using <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/0E44.html">CL_LINE</a>.</td>
+<td class="comment-1" rowspan="2">Clear the bottom 03 lines using <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/0E44.html">CL_LINE</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -374,7 +389,10 @@ YELLOW
 <span id="ce82"></span>
 <div class="comments">
 <div class="paragraph">
-Finally, 02 cyan lines (again, from the bottom).
+Finally, 02 
+
+
+CYAN lines (again, from the bottom).
 </div>
 <div class="paragraph">
 <table class="">
@@ -395,7 +413,7 @@ BLACK,
 PAPER:
 CYAN
 
- (28) to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C8D.html">ATTR_P</a>.</td>
+ to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C8D.html">ATTR_P</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -418,7 +436,10 @@ CYAN
 <span id="ce8c"></span>
 <div class="comments">
 <div class="paragraph">
-This entry point is used by the routine at <a href="D08A.html">StartGame</a>.
+This entry point is used by the routine at <a href="D08A.html">Start_Game</a>.
+</div>
+<div class="paragraph">
+Set the player and the sea creatures to their starting states.
 </div>
 </div>
 </td>
@@ -585,7 +606,7 @@ Randomly choose sand UDGs and write them into the Sand Animation Buffer. Note; t
 </td>
 </tr>
 <tr>
-<td class="asm-label">PopulateSandBuffer</td>
+<td class="asm-label">Populate_SandBuffer</td>
 <td class="address-1"><span id="cee6"></span>CEE6</td>
 <td class="instruction">LD DE,$DC22</td>
 <td class="comment-1" rowspan="1"><span class="register">DE</span>=<a href="DC22.html">Buffer_SandAnimation</a>.</td>
@@ -594,10 +615,20 @@ Randomly choose sand UDGs and write them into the Sand Animation Buffer. Note; t
 <td class="asm-label"></td>
 <td class="address-1"><span id="cee9"></span>CEE9</td>
 <td class="instruction">LD B,$21</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=21 (counter; number of sand UDGs to copy).</td>
+<td class="comment-1" rowspan="1"><span class="register">B</span>=21 (counter: number of sand UDGs to copy).</td>
 </tr>
 <tr>
-<td class="asm-label">PopulateSandBuffer_Loop</td>
+<td class="routine-comment" colspan="5">
+<span id="ceeb"></span>
+<div class="comments">
+<div class="paragraph">
+For each sand UDG in the buffer.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Populate_SandBuffer_Loop</td>
 <td class="address-2"><span id="ceeb"></span>CEEB</td>
 <td class="instruction">PUSH BC</td>
 <td class="comment-1" rowspan="2">Stash the sand UDG counter and sand animation buffer pointer on the stack.</td>
@@ -610,7 +641,7 @@ Randomly choose sand UDGs and write them into the Sand Animation Buffer. Note; t
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ceed"></span>CEED</td>
-<td class="instruction">CALL <a href="D8D4.html">UpdateAnimationCounter</a></td>
+<td class="instruction">CALL <a href="D8D4.html">Update_AnimationCounter</a></td>
 <td class="comment-1" rowspan="2">Fetch a semi-random number from 00-0F and store it in <span class="register">A</span>.</td>
 </tr>
 <tr>
@@ -681,15 +712,15 @@ Randomly choose sand UDGs and write them into the Sand Animation Buffer. Note; t
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cf06"></span>CF06</td>
-<td class="instruction">DJNZ <a href="CE41.html#ceeb">PopulateSandBuffer_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease the sand UDG counter by one and loop back to <a href="CE41.html#ceeb">PopulateSandBuffer_Loop</a> until it is zero.</td>
+<td class="instruction">DJNZ <a href="CE41.html#ceeb">Populate_SandBuffer_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the sand UDG counter by one and loop back to <a href="CE41.html#ceeb">Populate_SandBuffer_Loop</a> until it is zero.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="cf08"></span>
 <div class="comments">
 <div class="paragraph">
-See; <a href="99EC.html">Graphics_GoldfishGameBoat1</a> and <a href="9CEC.html">Graphics_GoldfishGameBoat2</a>.
+See; <a href="99EC.html">Graphics_GoldfishGameBoatOne</a> and <a href="9CEC.html">Graphics_GoldfishGameBoatTwo</a>.
 </div>
 </div>
 </td>
@@ -776,8 +807,8 @@ Print the status bar messaging.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cf1b"></span>CF1B</td>
-<td class="instruction">CALL <a href="D60E.html">PrintString</a></td>
-<td class="comment-1" rowspan="1">Call <a href="D60E.html">PrintString</a>.</td>
+<td class="instruction">CALL <a href="D60E.html">Print_String</a></td>
+<td class="comment-1" rowspan="1">Call <a href="D60E.html">Print_String</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -851,6 +882,9 @@ Reset any bubble data.
 <div class="paragraph">
 Set player game entry variables.
 </div>
+<div class="paragraph">
+See <a href="../reference/pokes.html#fish_caught__hidden_game_">Fish Caught (Hidden Game)</a>.
+</div>
 </div>
 </td>
 </tr>
@@ -893,7 +927,7 @@ The "normal" game just starts on completion of the Goldfish game.
 <td class="asm-label">GoldfishGame_GameLoop</td>
 <td class="address-2"><span id="cf36"></span>CF36</td>
 <td class="instruction">LD A,($DB44)</td>
-<td class="comment-1" rowspan="5">Jump to <a href="D08A.html">StartGame</a> if *<a href="DB42.html">GoldfishGame_FishCaught</a> is equal to *<a href="DB44.html">GoldfishGame_FishToCollect</a>.</td>
+<td class="comment-1" rowspan="5">Jump to <a href="D08A.html">Start_Game</a> if *<a href="DB42.html">GoldfishGame_FishCaught</a> is equal to *<a href="DB44.html">GoldfishGame_FishToCollect</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -913,7 +947,7 @@ The "normal" game just starts on completion of the Goldfish game.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cf3e"></span>CF3E</td>
-<td class="instruction">JP Z,<a href="D08A.html">StartGame</a></td>
+<td class="instruction">JP Z,<a href="D08A.html">Start_Game</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -1000,7 +1034,7 @@ Add the "float up" effect on every fourth frame.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cf60"></span>CF60</td>
-<td class="instruction">CALL <a href="D8D4.html">UpdateAnimationCounter</a></td>
+<td class="instruction">CALL <a href="D8D4.html">Update_AnimationCounter</a></td>
 <td class="comment-1" rowspan="4">Get a semi-random number between 01-08 and store it in <span class="register">B</span>.</td>
 </tr>
 <tr>
@@ -1079,19 +1113,29 @@ Add the "float up" effect on every fourth frame.
 <td class="asm-label"></td>
 <td class="address-1"><span id="cf82"></span>CF82</td>
 <td class="instruction">LD IX,$DB46</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="DB46.html">Data_SeaCreatures</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the sea creature slots (<a href="DB46.html">Data_SeaCreatures</a>).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cf86"></span>
+<div class="comments">
+<div class="paragraph">
+Has the player touched this sea creature?
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">GoldfishGame_ProcessCreature</td>
 <td class="address-2"><span id="cf86"></span>CF86</td>
 <td class="instruction">PUSH BC</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">BC</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the slot counter on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cf87"></span>CF87</td>
 <td class="instruction">LD A,(IX+$0A)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="CE41.html#cfa0">GoldfishGame_NextCreature</a> if *<span class="register">IX</span>+0A is equal to 00.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CE41.html#cfa0">GoldfishGame_NextCreature</a> if this slot isn't in use.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1107,49 +1151,43 @@ Add the "float up" effect on every fourth frame.
 <td class="asm-label"></td>
 <td class="address-1"><span id="cf8e"></span>CF8E</td>
 <td class="instruction">LD A,($DC0F)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="DC0E.html#dc0f">GoldfishGame_PlayerVerticalCoordinate</a>.</td>
+<td class="comment-1" rowspan="5">Work out how far apart the player and the creature are vertically.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cf91"></span>CF91</td>
 <td class="instruction">DEC A</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">A</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cf92"></span>CF92</td>
 <td class="instruction">ADD A,(IX+$08)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=*<span class="register">IX</span>+08.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cf95"></span>CF95</td>
 <td class="instruction">LD B,(IX+$01)</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=*<span class="register">IX</span>+01.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cf98"></span>CF98</td>
 <td class="instruction">SUB B</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>-=<span class="register">B</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cf99"></span>CF99</td>
 <td class="instruction">LD B,(IX+$08)</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=*<span class="register">IX</span>+08.</td>
+<td class="comment-1" rowspan="4">Jump to <a href="CFF6.html">GoldfishGame_Collision</a> to check the columns too, if their rows overlap.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cf9c"></span>CF9C</td>
 <td class="instruction">INC B</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">B</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cf9d"></span>CF9D</td>
 <td class="instruction">CP B</td>
-<td class="comment-1" rowspan="2">Jump to <a href="CFF6.html">GoldfishGame_Collision</a> if <span class="register">A</span> is lower than <span class="register">B</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1163,6 +1201,9 @@ Add the "float up" effect on every fourth frame.
 <div class="paragraph">
 This entry point is used by the routine at <a href="CFF6.html">GoldfishGame_Collision</a>.
 </div>
+<div class="paragraph">
+No collision, so try the next sea creature.
+</div>
 </div>
 </td>
 </tr>
@@ -1170,25 +1211,24 @@ This entry point is used by the routine at <a href="CFF6.html">GoldfishGame_Coll
 <td class="asm-label">GoldfishGame_NextCreature</td>
 <td class="address-2"><span id="cfa0"></span>CFA0</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">BC</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the slot counter from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cfa1"></span>CFA1</td>
 <td class="instruction">LD DE,$0018</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=0018.</td>
+<td class="comment-1" rowspan="2">Move <span class="register">IX</span> on to the next slot (each one is 18 bytes).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cfa4"></span>CFA4</td>
 <td class="instruction">ADD IX,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>+=<span class="register">DE</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cfa6"></span>CFA6</td>
 <td class="instruction">DJNZ <a href="CE41.html#cf86">GoldfishGame_ProcessCreature</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="CE41.html#cf86">GoldfishGame_ProcessCreature</a> until counter is zero.</td>
+<td class="comment-1" rowspan="1">Decrease the slot counter by one and loop back to <a href="CE41.html#cf86">GoldfishGame_ProcessCreature</a> until every slot has been checked.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -1204,7 +1244,10 @@ Print the number of fish the player has caught so far.
 <td class="asm-label">GoldfishGame_PrintFishCaught</td>
 <td class="address-2"><span id="cfa8"></span>CFA8</td>
 <td class="instruction">LD A,$10</td>
-<td class="comment-1" rowspan="4">Set INK: BLACK (00).</td>
+<td class="comment-1" rowspan="4">Set INK to 
+
+
+BLACK.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1225,7 +1268,10 @@ Print the number of fish the player has caught so far.
 <td class="asm-label"></td>
 <td class="address-1"><span id="cfae"></span>CFAE</td>
 <td class="instruction">LD A,$11</td>
-<td class="comment-1" rowspan="4">Set PAPER: CYAN (05).</td>
+<td class="comment-1" rowspan="4">Set PAPER to 
+
+
+CYAN.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1267,7 +1313,7 @@ Restore the default ZX Spectrum font.
 <td class="asm-label"></td>
 <td class="address-1"><span id="cfba"></span>CFBA</td>
 <td class="instruction">LD B,$02</td>
-<td class="comment-1" rowspan="3">Set up the screen buffer location 02/1C using <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/0DD9.html">CL_SET</a>.</td>
+<td class="comment-1" rowspan="3">Set the print position to 02/1C using <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/0DD9.html">CL_SET</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1293,7 +1339,7 @@ Store *<a href="DB42.html">GoldfishGame_FishCaught</a> in <span class="register"
 <td class="asm-label"></td>
 <td class="address-1"><span id="cfc1"></span>CFC1</td>
 <td class="instruction">LD A,($DB42)</td>
-<td class="comment-1" rowspan="3"><span class="register">BC</span>=*<a href="DB42.html">GoldfishGame_FishCaught</a>.</td>
+<td class="comment-1" rowspan="3"><span class="register">BC</span>=the number of fish caught (*<a href="DB42.html">GoldfishGame_FishCaught</a>).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1309,25 +1355,24 @@ Store *<a href="DB42.html">GoldfishGame_FishCaught</a> in <span class="register"
 <td class="asm-label"></td>
 <td class="address-1"><span id="cfc7"></span>CFC7</td>
 <td class="instruction">CALL $1A1B</td>
-<td class="comment-1" rowspan="1">Call <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/1A1B.html">OUT_NUM_1</a>.</td>
+<td class="comment-1" rowspan="1">Print the number using <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/1A1B.html">OUT_NUM_1</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cfca"></span>CFCA</td>
 <td class="instruction">LD A,$20</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=ASCII "space" (20).</td>
+<td class="comment-1" rowspan="2">Print a space after it, to clear any leftover digit.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cfcc"></span>CFCC</td>
 <td class="instruction">CALL <a href="D353.html">GoldfishGame_PrintColourUDG</a></td>
-<td class="comment-1" rowspan="1">Call <a href="D353.html">GoldfishGame_PrintColourUDG</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cfcf"></span>CFCF</td>
 <td class="instruction">LD A,($DC0F)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="CE41.html#cf36">GoldfishGame_GameLoop</a> if *<a href="DC0E.html#dc0f">GoldfishGame_PlayerVerticalCoordinate</a> is not equal to 10.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CE41.html#cf36">GoldfishGame_GameLoop</a> if the player isn't on the top row of the sea.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1343,7 +1388,7 @@ Store *<a href="DB42.html">GoldfishGame_FishCaught</a> in <span class="register"
 <td class="asm-label"></td>
 <td class="address-1"><span id="cfd7"></span>CFD7</td>
 <td class="instruction">LD A,($DC11)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="CE41.html#cf36">GoldfishGame_GameLoop</a> if *<a href="DC0E.html#dc11">GoldfishGame_PlayerVerticalPosition</a> is not equal to 03.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CE41.html#cf36">GoldfishGame_GameLoop</a> if the player isn't lined up with that row yet.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1359,7 +1404,7 @@ Store *<a href="DB42.html">GoldfishGame_FishCaught</a> in <span class="register"
 <td class="asm-label"></td>
 <td class="address-1"><span id="cfdf"></span>CFDF</td>
 <td class="instruction">LD A,($DC0E)</td>
-<td class="comment-1" rowspan="2"><span class="register">C</span>=*<a href="DC0E.html">GoldfishGame_PlayerAttributes</a>.</td>
+<td class="comment-1" rowspan="4">Convert the player's column so that it counts from the left.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1370,43 +1415,38 @@ Store *<a href="DB42.html">GoldfishGame_FishCaught</a> in <span class="register"
 <td class="asm-label"></td>
 <td class="address-1"><span id="cfe3"></span>CFE3</td>
 <td class="instruction">LD A,$21</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=21.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cfe5"></span>CFE5</td>
 <td class="instruction">SUB C</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>-=<span class="register">C</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cfe6"></span>CFE6</td>
 <td class="instruction">LD HL,$47E0</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=47E0 (screen buffer location).</td>
+<td class="comment-1" rowspan="4"><span class="register">HL</span>=47E0 (screen buffer), plus the player's column.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cfe9"></span>CFE9</td>
 <td class="instruction">LD E,A</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=<span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cfea"></span>CFEA</td>
 <td class="instruction">LD D,$00</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=00.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cfec"></span>CFEC</td>
 <td class="instruction">ADD HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">DE</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cfed"></span>CFED</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="D05B.html">GoldfishGame_RefillOxygen</a> if *<span class="register">HL</span> is equal to 00.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="D05B.html">GoldfishGame_RefillOxygen</a> to refill the oxygen if there's nothing above the player.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1422,7 +1462,7 @@ Store *<a href="DB42.html">GoldfishGame_FishCaught</a> in <span class="register"
 <td class="asm-label"></td>
 <td class="address-1"><span id="cff3"></span>CFF3</td>
 <td class="instruction">JP <a href="CE41.html#cf36">GoldfishGame_GameLoop</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="CE41.html#cf36">GoldfishGame_GameLoop</a>.</td>
+<td class="comment-1" rowspan="1">Jump back to <a href="CE41.html#cf36">GoldfishGame_GameLoop</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -1437,8 +1477,8 @@ Next: <a href="CFF6.html">CFF6</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/52801.html">Switch to decimal</a>.</div>

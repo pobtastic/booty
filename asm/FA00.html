@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-b">
 <table class="header">
@@ -99,6 +99,19 @@ Next: <a href="FC15.html">FC15</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
+Each note is two words: the number of cycles to play (the duration), then the delay between speaker clicks (the pitch). Longer delays give lower notes, and if the first word is zero then it's a rest.
+</div>
+<div class="paragraph">
+The frequencies are approximate, and are calculated from the number of T-states each cycle of <a href="F648.html">Play_WaveOne</a> takes.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="fa00"></span>
+<div class="comments">
+<div class="paragraph">
 <audio controls="" src="../audio/theme-tune.wav">
 <p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/theme-tune.wav">link to the audio</a> instead.</p>
 </audio>
@@ -110,793 +123,793 @@ Next: <a href="FC15.html">FC15</a>
 <td class="asm-label">MelodyData_ThemeTune</td>
 <td class="address-1"><span id="fa00"></span>FA00</td>
 <td class="instruction">DEFB $26,$00,$2B,$00</td>
-<td class="comment-1" rowspan="1">Note: 01.</td>
+<td class="comment-1" rowspan="1">Note 01: 1430 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fa04"></span>FA04</td>
 <td class="instruction">DEFB $22,$00,$30,$00</td>
-<td class="comment-1" rowspan="1">Note: 02.</td>
+<td class="comment-1" rowspan="1">Note 02: 1293 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fa08"></span>FA08</td>
 <td class="instruction">DEFB $26,$00,$2B,$00</td>
-<td class="comment-1" rowspan="1">Note: 03.</td>
+<td class="comment-1" rowspan="1">Note 03: 1430 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fa0c"></span>FA0C</td>
 <td class="instruction">DEFB $00,$00,$00,$00</td>
-<td class="comment-1" rowspan="1">Note: 04.</td>
+<td class="comment-1" rowspan="1">Note 04: rest.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fa10"></span>FA10</td>
 <td class="instruction">DEFB $16,$00,$49,$00</td>
-<td class="comment-1" rowspan="1">Note: 05.</td>
+<td class="comment-1" rowspan="1">Note 05: 873 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fa14"></span>FA14</td>
 <td class="instruction">DEFB $00,$00,$00,$00</td>
-<td class="comment-1" rowspan="1">Note: 06.</td>
+<td class="comment-1" rowspan="1">Note 06: rest.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fa18"></span>FA18</td>
 <td class="instruction">DEFB $16,$00,$49,$00</td>
-<td class="comment-1" rowspan="1">Note: 07.</td>
+<td class="comment-1" rowspan="1">Note 07: 873 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fa1c"></span>FA1C</td>
 <td class="instruction">DEFB $00,$00,$00,$00</td>
-<td class="comment-1" rowspan="1">Note: 08.</td>
+<td class="comment-1" rowspan="1">Note 08: rest.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fa20"></span>FA20</td>
 <td class="instruction">DEFB $22,$00,$30,$00</td>
-<td class="comment-1" rowspan="1">Note: 09.</td>
+<td class="comment-1" rowspan="1">Note 09: 1293 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fa24"></span>FA24</td>
 <td class="instruction">DEFB $1E,$00,$35,$00</td>
-<td class="comment-1" rowspan="1">Note: 0A.</td>
+<td class="comment-1" rowspan="1">Note 0A: 1180 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fa28"></span>FA28</td>
 <td class="instruction">DEFB $1C,$00,$3A,$00</td>
-<td class="comment-1" rowspan="1">Note: 0B.</td>
+<td class="comment-1" rowspan="1">Note 0B: 1084 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fa2c"></span>FA2C</td>
 <td class="instruction">DEFB $2E,$00,$23,$00</td>
-<td class="comment-1" rowspan="1">Note: 0C.</td>
+<td class="comment-1" rowspan="1">Note 0C: 1724 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fa30"></span>FA30</td>
 <td class="instruction">DEFB $2E,$00,$23,$00</td>
-<td class="comment-1" rowspan="1">Note: 0D.</td>
+<td class="comment-1" rowspan="1">Note 0D: 1724 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fa34"></span>FA34</td>
 <td class="instruction">DEFB $2B,$00,$26,$00</td>
-<td class="comment-1" rowspan="1">Note: 0E.</td>
+<td class="comment-1" rowspan="1">Note 0E: 1601 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fa38"></span>FA38</td>
 <td class="instruction">DEFB $2E,$00,$23,$00</td>
-<td class="comment-1" rowspan="1">Note: 0F.</td>
+<td class="comment-1" rowspan="1">Note 0F: 1724 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fa3c"></span>FA3C</td>
 <td class="instruction">DEFB $00,$00,$00,$00</td>
-<td class="comment-1" rowspan="1">Note: 10.</td>
+<td class="comment-1" rowspan="1">Note 10: rest.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fa40"></span>FA40</td>
 <td class="instruction">DEFB $35,$00,$1E,$00</td>
-<td class="comment-1" rowspan="1">Note: 11.</td>
+<td class="comment-1" rowspan="1">Note 11: 1977 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fa44"></span>FA44</td>
 <td class="instruction">DEFB $2E,$00,$23,$00</td>
-<td class="comment-1" rowspan="1">Note: 12.</td>
+<td class="comment-1" rowspan="1">Note 12: 1724 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fa48"></span>FA48</td>
 <td class="instruction">DEFB $35,$00,$1E,$00</td>
-<td class="comment-1" rowspan="1">Note: 13.</td>
+<td class="comment-1" rowspan="1">Note 13: 1977 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fa4c"></span>FA4C</td>
 <td class="instruction">DEFB $00,$00,$00,$00</td>
-<td class="comment-1" rowspan="1">Note: 14.</td>
+<td class="comment-1" rowspan="1">Note 14: rest.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fa50"></span>FA50</td>
 <td class="instruction">DEFB $19,$00,$41,$00</td>
-<td class="comment-1" rowspan="1">Note: 15.</td>
+<td class="comment-1" rowspan="1">Note 15: 974 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fa54"></span>FA54</td>
 <td class="instruction">DEFB $00,$00,$00,$00</td>
-<td class="comment-1" rowspan="1">Note: 16.</td>
+<td class="comment-1" rowspan="1">Note 16: rest.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fa58"></span>FA58</td>
 <td class="instruction">DEFB $19,$00,$41,$00</td>
-<td class="comment-1" rowspan="1">Note: 17.</td>
+<td class="comment-1" rowspan="1">Note 17: 974 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fa5c"></span>FA5C</td>
 <td class="instruction">DEFB $00,$00,$00,$00</td>
-<td class="comment-1" rowspan="1">Note: 18.</td>
+<td class="comment-1" rowspan="1">Note 18: rest.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fa60"></span>FA60</td>
 <td class="instruction">DEFB $19,$00,$41,$00</td>
-<td class="comment-1" rowspan="1">Note: 19.</td>
+<td class="comment-1" rowspan="1">Note 19: 974 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fa64"></span>FA64</td>
 <td class="instruction">DEFB $16,$00,$49,$00</td>
-<td class="comment-1" rowspan="1">Note: 1A.</td>
+<td class="comment-1" rowspan="1">Note 1A: 873 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fa68"></span>FA68</td>
 <td class="instruction">DEFB $15,$00,$4E,$00</td>
-<td class="comment-1" rowspan="1">Note: 1B.</td>
+<td class="comment-1" rowspan="1">Note 1B: 820 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fa6c"></span>FA6C</td>
 <td class="instruction">DEFB $22,$00,$30,$00</td>
-<td class="comment-1" rowspan="1">Note: 1C.</td>
+<td class="comment-1" rowspan="1">Note 1C: 1293 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fa70"></span>FA70</td>
 <td class="instruction">DEFB $22,$00,$30,$00</td>
-<td class="comment-1" rowspan="1">Note: 1D.</td>
+<td class="comment-1" rowspan="1">Note 1D: 1293 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fa74"></span>FA74</td>
 <td class="instruction">DEFB $20,$00,$32,$00</td>
-<td class="comment-1" rowspan="1">Note: 1E.</td>
+<td class="comment-1" rowspan="1">Note 1E: 1245 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fa78"></span>FA78</td>
 <td class="instruction">DEFB $22,$00,$30,$00</td>
-<td class="comment-1" rowspan="1">Note: 1F.</td>
+<td class="comment-1" rowspan="1">Note 1F: 1293 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fa7c"></span>FA7C</td>
 <td class="instruction">DEFB $00,$00,$00,$00</td>
-<td class="comment-1" rowspan="1">Note: 20.</td>
+<td class="comment-1" rowspan="1">Note 20: rest.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fa80"></span>FA80</td>
 <td class="instruction">DEFB $26,$00,$2B,$00</td>
-<td class="comment-1" rowspan="1">Note: 21.</td>
+<td class="comment-1" rowspan="1">Note 21: 1430 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fa84"></span>FA84</td>
 <td class="instruction">DEFB $2B,$00,$26,$00</td>
-<td class="comment-1" rowspan="1">Note: 22.</td>
+<td class="comment-1" rowspan="1">Note 22: 1601 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fa88"></span>FA88</td>
 <td class="instruction">DEFB $2E,$00,$23,$00</td>
-<td class="comment-1" rowspan="1">Note: 23.</td>
+<td class="comment-1" rowspan="1">Note 23: 1724 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fa8c"></span>FA8C</td>
 <td class="instruction">DEFB $2B,$00,$26,$00</td>
-<td class="comment-1" rowspan="1">Note: 24.</td>
+<td class="comment-1" rowspan="1">Note 24: 1601 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fa90"></span>FA90</td>
 <td class="instruction">DEFB $26,$00,$2B,$00</td>
-<td class="comment-1" rowspan="1">Note: 25.</td>
+<td class="comment-1" rowspan="1">Note 25: 1430 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fa94"></span>FA94</td>
 <td class="instruction">DEFB $22,$00,$30,$00</td>
-<td class="comment-1" rowspan="1">Note: 26.</td>
+<td class="comment-1" rowspan="1">Note 26: 1293 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fa98"></span>FA98</td>
 <td class="instruction">DEFB $26,$00,$2B,$00</td>
-<td class="comment-1" rowspan="1">Note: 27.</td>
+<td class="comment-1" rowspan="1">Note 27: 1430 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fa9c"></span>FA9C</td>
 <td class="instruction">DEFB $22,$00,$30,$00</td>
-<td class="comment-1" rowspan="1">Note: 28.</td>
+<td class="comment-1" rowspan="1">Note 28: 1293 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="faa0"></span>FAA0</td>
 <td class="instruction">DEFB $1E,$00,$35,$00</td>
-<td class="comment-1" rowspan="1">Note: 29.</td>
+<td class="comment-1" rowspan="1">Note 29: 1180 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="faa4"></span>FAA4</td>
 <td class="instruction">DEFB $1C,$00,$3A,$00</td>
-<td class="comment-1" rowspan="1">Note: 2A.</td>
+<td class="comment-1" rowspan="1">Note 2A: 1084 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="faa8"></span>FAA8</td>
 <td class="instruction">DEFB $1E,$00,$35,$00</td>
-<td class="comment-1" rowspan="1">Note: 2B.</td>
+<td class="comment-1" rowspan="1">Note 2B: 1180 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="faac"></span>FAAC</td>
 <td class="instruction">DEFB $1C,$00,$3A,$00</td>
-<td class="comment-1" rowspan="1">Note: 2C.</td>
+<td class="comment-1" rowspan="1">Note 2C: 1084 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fab0"></span>FAB0</td>
 <td class="instruction">DEFB $19,$00,$41,$00</td>
-<td class="comment-1" rowspan="1">Note: 2D.</td>
+<td class="comment-1" rowspan="1">Note 2D: 974 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fab4"></span>FAB4</td>
 <td class="instruction">DEFB $16,$00,$49,$00</td>
-<td class="comment-1" rowspan="1">Note: 2E.</td>
+<td class="comment-1" rowspan="1">Note 2E: 873 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fab8"></span>FAB8</td>
 <td class="instruction">DEFB $16,$00,$49,$00</td>
-<td class="comment-1" rowspan="1">Note: 2F.</td>
+<td class="comment-1" rowspan="1">Note 2F: 873 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fabc"></span>FABC</td>
 <td class="instruction">DEFB $14,$00,$50,$00</td>
-<td class="comment-1" rowspan="1">Note: 30.</td>
+<td class="comment-1" rowspan="1">Note 30: 800 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fac0"></span>FAC0</td>
 <td class="instruction">DEFB $12,$00,$5A,$00</td>
-<td class="comment-1" rowspan="1">Note: 31.</td>
+<td class="comment-1" rowspan="1">Note 31: 715 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fac4"></span>FAC4</td>
 <td class="instruction">DEFB $10,$00,$67,$00</td>
-<td class="comment-1" rowspan="1">Note: 32.</td>
+<td class="comment-1" rowspan="1">Note 32: 628 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fac8"></span>FAC8</td>
 <td class="instruction">DEFB $00,$00,$00,$00</td>
-<td class="comment-1" rowspan="1">Note: 33.</td>
+<td class="comment-1" rowspan="1">Note 33: rest.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="facc"></span>FACC</td>
 <td class="instruction">DEFB $12,$00,$5A,$00</td>
-<td class="comment-1" rowspan="1">Note: 34.</td>
+<td class="comment-1" rowspan="1">Note 34: 715 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fad0"></span>FAD0</td>
 <td class="instruction">DEFB $16,$00,$49,$00</td>
-<td class="comment-1" rowspan="1">Note: 35.</td>
+<td class="comment-1" rowspan="1">Note 35: 873 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fad4"></span>FAD4</td>
 <td class="instruction">DEFB $15,$00,$4E,$00</td>
-<td class="comment-1" rowspan="1">Note: 36.</td>
+<td class="comment-1" rowspan="1">Note 36: 820 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fad8"></span>FAD8</td>
 <td class="instruction">DEFB $19,$00,$41,$00</td>
-<td class="comment-1" rowspan="1">Note: 37.</td>
+<td class="comment-1" rowspan="1">Note 37: 974 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fadc"></span>FADC</td>
 <td class="instruction">DEFB $16,$00,$49,$00</td>
-<td class="comment-1" rowspan="1">Note: 38.</td>
+<td class="comment-1" rowspan="1">Note 38: 873 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fae0"></span>FAE0</td>
 <td class="instruction">DEFB $1C,$00,$3A,$00</td>
-<td class="comment-1" rowspan="1">Note: 39.</td>
+<td class="comment-1" rowspan="1">Note 39: 1084 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fae4"></span>FAE4</td>
 <td class="instruction">DEFB $19,$00,$41,$00</td>
-<td class="comment-1" rowspan="1">Note: 3A.</td>
+<td class="comment-1" rowspan="1">Note 3A: 974 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fae8"></span>FAE8</td>
 <td class="instruction">DEFB $1E,$00,$35,$00</td>
-<td class="comment-1" rowspan="1">Note: 3B.</td>
+<td class="comment-1" rowspan="1">Note 3B: 1180 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="faec"></span>FAEC</td>
 <td class="instruction">DEFB $1C,$00,$3A,$00</td>
-<td class="comment-1" rowspan="1">Note: 3C.</td>
+<td class="comment-1" rowspan="1">Note 3C: 1084 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="faf0"></span>FAF0</td>
 <td class="instruction">DEFB $00,$00,$00,$00</td>
-<td class="comment-1" rowspan="1">Note: 3D.</td>
+<td class="comment-1" rowspan="1">Note 3D: rest.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="faf4"></span>FAF4</td>
 <td class="instruction">DEFB $16,$00,$49,$00</td>
-<td class="comment-1" rowspan="1">Note: 3E.</td>
+<td class="comment-1" rowspan="1">Note 3E: 873 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="faf8"></span>FAF8</td>
 <td class="instruction">DEFB $00,$00,$00,$00</td>
-<td class="comment-1" rowspan="1">Note: 3F.</td>
+<td class="comment-1" rowspan="1">Note 3F: rest.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fafc"></span>FAFC</td>
 <td class="instruction">DEFB $16,$00,$49,$00</td>
-<td class="comment-1" rowspan="1">Note: 40.</td>
+<td class="comment-1" rowspan="1">Note 40: 873 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fb00"></span>FB00</td>
 <td class="instruction">DEFB $00,$00,$00,$00</td>
-<td class="comment-1" rowspan="1">Note: 41.</td>
+<td class="comment-1" rowspan="1">Note 41: rest.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fb04"></span>FB04</td>
 <td class="instruction">DEFB $00,$00,$00,$00</td>
-<td class="comment-1" rowspan="1">Note: 42.</td>
+<td class="comment-1" rowspan="1">Note 42: rest.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fb08"></span>FB08</td>
 <td class="instruction">DEFB $22,$00,$30,$00</td>
-<td class="comment-1" rowspan="1">Note: 43.</td>
+<td class="comment-1" rowspan="1">Note 43: 1293 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fb0c"></span>FB0C</td>
 <td class="instruction">DEFB $1E,$00,$35,$00</td>
-<td class="comment-1" rowspan="1">Note: 44.</td>
+<td class="comment-1" rowspan="1">Note 44: 1180 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fb10"></span>FB10</td>
 <td class="instruction">DEFB $1C,$00,$3A,$00</td>
-<td class="comment-1" rowspan="1">Note: 45.</td>
+<td class="comment-1" rowspan="1">Note 45: 1084 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fb14"></span>FB14</td>
 <td class="instruction">DEFB $2E,$00,$23,$00</td>
-<td class="comment-1" rowspan="1">Note: 46.</td>
+<td class="comment-1" rowspan="1">Note 46: 1724 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fb18"></span>FB18</td>
 <td class="instruction">DEFB $2E,$00,$23,$00</td>
-<td class="comment-1" rowspan="1">Note: 47.</td>
+<td class="comment-1" rowspan="1">Note 47: 1724 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fb1c"></span>FB1C</td>
 <td class="instruction">DEFB $22,$00,$30,$00</td>
-<td class="comment-1" rowspan="1">Note: 48.</td>
+<td class="comment-1" rowspan="1">Note 48: 1293 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fb20"></span>FB20</td>
 <td class="instruction">DEFB $1C,$00,$3A,$00</td>
-<td class="comment-1" rowspan="1">Note: 49.</td>
+<td class="comment-1" rowspan="1">Note 49: 1084 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fb24"></span>FB24</td>
 <td class="instruction">DEFB $2E,$00,$23,$00</td>
-<td class="comment-1" rowspan="1">Note: 4A.</td>
+<td class="comment-1" rowspan="1">Note 4A: 1724 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fb28"></span>FB28</td>
 <td class="instruction">DEFB $2E,$00,$23,$00</td>
-<td class="comment-1" rowspan="1">Note: 4B.</td>
+<td class="comment-1" rowspan="1">Note 4B: 1724 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fb2c"></span>FB2C</td>
 <td class="instruction">DEFB $22,$00,$30,$00</td>
-<td class="comment-1" rowspan="1">Note: 4C.</td>
+<td class="comment-1" rowspan="1">Note 4C: 1293 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fb30"></span>FB30</td>
 <td class="instruction">DEFB $26,$00,$2B,$00</td>
-<td class="comment-1" rowspan="1">Note: 4D.</td>
+<td class="comment-1" rowspan="1">Note 4D: 1430 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fb34"></span>FB34</td>
 <td class="instruction">DEFB $00,$00,$00,$00</td>
-<td class="comment-1" rowspan="1">Note: 4E.</td>
+<td class="comment-1" rowspan="1">Note 4E: rest.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fb38"></span>FB38</td>
 <td class="instruction">DEFB $1D,$00,$37,$00</td>
-<td class="comment-1" rowspan="1">Note: 4F.</td>
+<td class="comment-1" rowspan="1">Note 4F: 1140 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fb3c"></span>FB3C</td>
 <td class="instruction">DEFB $00,$00,$00,$00</td>
-<td class="comment-1" rowspan="1">Note: 50.</td>
+<td class="comment-1" rowspan="1">Note 50: rest.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fb40"></span>FB40</td>
 <td class="instruction">DEFB $1D,$00,$37,$00</td>
-<td class="comment-1" rowspan="1">Note: 51.</td>
+<td class="comment-1" rowspan="1">Note 51: 1140 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fb44"></span>FB44</td>
 <td class="instruction">DEFB $00,$00,$00,$00</td>
-<td class="comment-1" rowspan="1">Note: 52.</td>
+<td class="comment-1" rowspan="1">Note 52: rest.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fb48"></span>FB48</td>
 <td class="instruction">DEFB $26,$00,$2B,$00</td>
-<td class="comment-1" rowspan="1">Note: 53.</td>
+<td class="comment-1" rowspan="1">Note 53: 1430 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fb4c"></span>FB4C</td>
 <td class="instruction">DEFB $22,$00,$30,$00</td>
-<td class="comment-1" rowspan="1">Note: 54.</td>
+<td class="comment-1" rowspan="1">Note 54: 1293 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fb50"></span>FB50</td>
 <td class="instruction">DEFB $1D,$00,$37,$00</td>
-<td class="comment-1" rowspan="1">Note: 55.</td>
+<td class="comment-1" rowspan="1">Note 55: 1140 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fb54"></span>FB54</td>
 <td class="instruction">DEFB $35,$00,$1E,$00</td>
-<td class="comment-1" rowspan="1">Note: 56.</td>
+<td class="comment-1" rowspan="1">Note 56: 1977 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fb58"></span>FB58</td>
 <td class="instruction">DEFB $35,$00,$1E,$00</td>
-<td class="comment-1" rowspan="1">Note: 57.</td>
+<td class="comment-1" rowspan="1">Note 57: 1977 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fb5c"></span>FB5C</td>
 <td class="instruction">DEFB $26,$00,$2B,$00</td>
-<td class="comment-1" rowspan="1">Note: 58.</td>
+<td class="comment-1" rowspan="1">Note 58: 1430 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fb60"></span>FB60</td>
 <td class="instruction">DEFB $1D,$00,$37,$00</td>
-<td class="comment-1" rowspan="1">Note: 59.</td>
+<td class="comment-1" rowspan="1">Note 59: 1140 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fb64"></span>FB64</td>
 <td class="instruction">DEFB $35,$00,$1E,$00</td>
-<td class="comment-1" rowspan="1">Note: 5A.</td>
+<td class="comment-1" rowspan="1">Note 5A: 1977 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fb68"></span>FB68</td>
 <td class="instruction">DEFB $35,$00,$1E,$00</td>
-<td class="comment-1" rowspan="1">Note: 5B.</td>
+<td class="comment-1" rowspan="1">Note 5B: 1977 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fb6c"></span>FB6C</td>
 <td class="instruction">DEFB $26,$00,$2B,$00</td>
-<td class="comment-1" rowspan="1">Note: 5C.</td>
+<td class="comment-1" rowspan="1">Note 5C: 1430 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fb70"></span>FB70</td>
 <td class="instruction">DEFB $2B,$00,$26,$00</td>
-<td class="comment-1" rowspan="1">Note: 5D.</td>
+<td class="comment-1" rowspan="1">Note 5D: 1601 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fb74"></span>FB74</td>
 <td class="instruction">DEFB $00,$00,$00,$00</td>
-<td class="comment-1" rowspan="1">Note: 5E.</td>
+<td class="comment-1" rowspan="1">Note 5E: rest.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fb78"></span>FB78</td>
 <td class="instruction">DEFB $22,$00,$30,$00</td>
-<td class="comment-1" rowspan="1">Note: 5F.</td>
+<td class="comment-1" rowspan="1">Note 5F: 1293 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fb7c"></span>FB7C</td>
 <td class="instruction">DEFB $00,$00,$00,$00</td>
-<td class="comment-1" rowspan="1">Note: 60.</td>
+<td class="comment-1" rowspan="1">Note 60: rest.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fb80"></span>FB80</td>
 <td class="instruction">DEFB $22,$00,$30,$00</td>
-<td class="comment-1" rowspan="1">Note: 61.</td>
+<td class="comment-1" rowspan="1">Note 61: 1293 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fb84"></span>FB84</td>
 <td class="instruction">DEFB $00,$00,$00,$00</td>
-<td class="comment-1" rowspan="1">Note: 62.</td>
+<td class="comment-1" rowspan="1">Note 62: rest.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fb88"></span>FB88</td>
 <td class="instruction">DEFB $26,$00,$2B,$00</td>
-<td class="comment-1" rowspan="1">Note: 63.</td>
+<td class="comment-1" rowspan="1">Note 63: 1430 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fb8c"></span>FB8C</td>
 <td class="instruction">DEFB $2B,$00,$26,$00</td>
-<td class="comment-1" rowspan="1">Note: 64.</td>
+<td class="comment-1" rowspan="1">Note 64: 1601 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fb90"></span>FB90</td>
 <td class="instruction">DEFB $2E,$00,$23,$00</td>
-<td class="comment-1" rowspan="1">Note: 65.</td>
+<td class="comment-1" rowspan="1">Note 65: 1724 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fb94"></span>FB94</td>
 <td class="instruction">DEFB $2B,$00,$26,$00</td>
-<td class="comment-1" rowspan="1">Note: 66.</td>
+<td class="comment-1" rowspan="1">Note 66: 1601 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fb98"></span>FB98</td>
 <td class="instruction">DEFB $26,$00,$2B,$00</td>
-<td class="comment-1" rowspan="1">Note: 67.</td>
+<td class="comment-1" rowspan="1">Note 67: 1430 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fb9c"></span>FB9C</td>
 <td class="instruction">DEFB $22,$00,$30,$00</td>
-<td class="comment-1" rowspan="1">Note: 68.</td>
+<td class="comment-1" rowspan="1">Note 68: 1293 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fba0"></span>FBA0</td>
 <td class="instruction">DEFB $26,$00,$2B,$00</td>
-<td class="comment-1" rowspan="1">Note: 69.</td>
+<td class="comment-1" rowspan="1">Note 69: 1430 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fba4"></span>FBA4</td>
 <td class="instruction">DEFB $22,$00,$30,$00</td>
-<td class="comment-1" rowspan="1">Note: 6A.</td>
+<td class="comment-1" rowspan="1">Note 6A: 1293 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fba8"></span>FBA8</td>
 <td class="instruction">DEFB $1E,$00,$35,$00</td>
-<td class="comment-1" rowspan="1">Note: 6B.</td>
+<td class="comment-1" rowspan="1">Note 6B: 1180 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fbac"></span>FBAC</td>
 <td class="instruction">DEFB $1C,$00,$3A,$00</td>
-<td class="comment-1" rowspan="1">Note: 6C.</td>
+<td class="comment-1" rowspan="1">Note 6C: 1084 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fbb0"></span>FBB0</td>
 <td class="instruction">DEFB $1E,$00,$35,$00</td>
-<td class="comment-1" rowspan="1">Note: 6D.</td>
+<td class="comment-1" rowspan="1">Note 6D: 1180 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fbb4"></span>FBB4</td>
 <td class="instruction">DEFB $1C,$00,$3A,$00</td>
-<td class="comment-1" rowspan="1">Note: 6E.</td>
+<td class="comment-1" rowspan="1">Note 6E: 1084 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fbb8"></span>FBB8</td>
 <td class="instruction">DEFB $19,$00,$41,$00</td>
-<td class="comment-1" rowspan="1">Note: 6F.</td>
+<td class="comment-1" rowspan="1">Note 6F: 974 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fbbc"></span>FBBC</td>
 <td class="instruction">DEFB $16,$00,$49,$00</td>
-<td class="comment-1" rowspan="1">Note: 70.</td>
+<td class="comment-1" rowspan="1">Note 70: 873 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fbc0"></span>FBC0</td>
 <td class="instruction">DEFB $16,$00,$49,$00</td>
-<td class="comment-1" rowspan="1">Note: 71.</td>
+<td class="comment-1" rowspan="1">Note 71: 873 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fbc4"></span>FBC4</td>
 <td class="instruction">DEFB $14,$00,$50,$00</td>
-<td class="comment-1" rowspan="1">Note: 72.</td>
+<td class="comment-1" rowspan="1">Note 72: 800 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fbc8"></span>FBC8</td>
 <td class="instruction">DEFB $12,$00,$5A,$00</td>
-<td class="comment-1" rowspan="1">Note: 73.</td>
+<td class="comment-1" rowspan="1">Note 73: 715 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fbcc"></span>FBCC</td>
 <td class="instruction">DEFB $10,$00,$67,$00</td>
-<td class="comment-1" rowspan="1">Note: 74.</td>
+<td class="comment-1" rowspan="1">Note 74: 628 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fbd0"></span>FBD0</td>
 <td class="instruction">DEFB $00,$00,$00,$00</td>
-<td class="comment-1" rowspan="1">Note: 75.</td>
+<td class="comment-1" rowspan="1">Note 75: rest.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fbd4"></span>FBD4</td>
 <td class="instruction">DEFB $12,$00,$5A,$00</td>
-<td class="comment-1" rowspan="1">Note: 76.</td>
+<td class="comment-1" rowspan="1">Note 76: 715 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fbd8"></span>FBD8</td>
 <td class="instruction">DEFB $16,$00,$49,$00</td>
-<td class="comment-1" rowspan="1">Note: 77.</td>
+<td class="comment-1" rowspan="1">Note 77: 873 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fbdc"></span>FBDC</td>
 <td class="instruction">DEFB $15,$00,$4E,$00</td>
-<td class="comment-1" rowspan="1">Note: 78.</td>
+<td class="comment-1" rowspan="1">Note 78: 820 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fbe0"></span>FBE0</td>
 <td class="instruction">DEFB $19,$00,$41,$00</td>
-<td class="comment-1" rowspan="1">Note: 79.</td>
+<td class="comment-1" rowspan="1">Note 79: 974 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fbe4"></span>FBE4</td>
 <td class="instruction">DEFB $16,$00,$49,$00</td>
-<td class="comment-1" rowspan="1">Note: 7A.</td>
+<td class="comment-1" rowspan="1">Note 7A: 873 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fbe8"></span>FBE8</td>
 <td class="instruction">DEFB $1C,$00,$3A,$00</td>
-<td class="comment-1" rowspan="1">Note: 7B.</td>
+<td class="comment-1" rowspan="1">Note 7B: 1084 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fbec"></span>FBEC</td>
 <td class="instruction">DEFB $19,$00,$41,$00</td>
-<td class="comment-1" rowspan="1">Note: 7C.</td>
+<td class="comment-1" rowspan="1">Note 7C: 974 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fbf0"></span>FBF0</td>
 <td class="instruction">DEFB $1E,$00,$35,$00</td>
-<td class="comment-1" rowspan="1">Note: 7D.</td>
+<td class="comment-1" rowspan="1">Note 7D: 1180 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fbf4"></span>FBF4</td>
 <td class="instruction">DEFB $1C,$00,$3A,$00</td>
-<td class="comment-1" rowspan="1">Note: 7E.</td>
+<td class="comment-1" rowspan="1">Note 7E: 1084 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fbf8"></span>FBF8</td>
 <td class="instruction">DEFB $00,$00,$00,$00</td>
-<td class="comment-1" rowspan="1">Note: 7F.</td>
+<td class="comment-1" rowspan="1">Note 7F: rest.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fbfc"></span>FBFC</td>
 <td class="instruction">DEFB $16,$00,$49,$00</td>
-<td class="comment-1" rowspan="1">Note: 80.</td>
+<td class="comment-1" rowspan="1">Note 80: 873 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fc00"></span>FC00</td>
 <td class="instruction">DEFB $00,$00,$00,$00</td>
-<td class="comment-1" rowspan="1">Note: 81.</td>
+<td class="comment-1" rowspan="1">Note 81: rest.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fc04"></span>FC04</td>
 <td class="instruction">DEFB $16,$00,$49,$00</td>
-<td class="comment-1" rowspan="1">Note: 82.</td>
+<td class="comment-1" rowspan="1">Note 82: 873 Hz.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fc08"></span>FC08</td>
 <td class="instruction">DEFB $00,$00,$00,$00</td>
-<td class="comment-1" rowspan="1">Note: 83.</td>
+<td class="comment-1" rowspan="1">Note 83: rest.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fc0c"></span>FC0C</td>
 <td class="instruction">DEFB $00,$00,$00,$00</td>
-<td class="comment-1" rowspan="1">Note: 84.</td>
+<td class="comment-1" rowspan="1">Note 84: rest.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -923,8 +936,8 @@ Next: <a href="FC15.html">FC15</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/64000.html">Switch to decimal</a>.</div>

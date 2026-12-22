@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-g">
 <table class="header">
@@ -109,16 +109,16 @@ See <a href="../graphics/rooms.html#room_13">Room #13</a>.
 <span id="c2bd"></span>
 <div class="comments">
 <div class="paragraph">
-<img alt="room-bare-13" src="../images/scr/room-bare-13.png">
+<img alt="room-bare-13" src="../images/scr/room-bare-13.png"/>
 </div>
 <div class="paragraph">
-The first seven bytes relate to the colours the room uses. See <a href="AB44.html">PopulateRoomData</a>.
+The first seven bytes relate to the colours the room uses. See <a href="AB44.html">Populate_RoomData</a>.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">DataRoom13</td>
+<td class="asm-label">Data_RoomThirteen</td>
 <td class="address-1"><span id="c2bd"></span>C2BD</td>
 <td class="instruction">DEFB $07</td>
 <td class="comment-1" rowspan="1">Key Colour: 
@@ -766,7 +766,7 @@ Pirate #01.
 <td class="asm-label"></td>
 <td class="address-1"><span id="c317"></span>C317</td>
 <td class="instruction">DEFB $03,$03</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Horizontal/ vertical offset: 03/ 03.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -777,8 +777,20 @@ Pirate #01.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="c31a"></span>C31A</td>
-<td class="instruction">DEFB $00,$20,$02,$03</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Vertical movement: NONE.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c31b"></span>C31B</td>
+<td class="instruction">DEFB $20</td>
+<td class="comment-1" rowspan="1">UDG: <a href="8F28.html">Graphics_Pirate</a> (20).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c31c"></span>C31C</td>
+<td class="instruction">DEFB $02,$03</td>
+<td class="comment-1" rowspan="1">Sprite width/ height: 02/ 03.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -792,8 +804,32 @@ WHITE.</td>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="c31f"></span>C31F</td>
-<td class="instruction">DEFB $01,$03,$00,$21,$06,$03</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1">Not used by the game.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c320"></span>C320</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1">Previous horizontal offset: 03.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c321"></span>C321</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Not used by the game.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c322"></span>C322</td>
+<td class="instruction">DEFB $21,$06</td>
+<td class="comment-1" rowspan="1">Previous coordinates: 21/ 06.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c324"></span>C324</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1">Previous vertical offset: 03.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1165,7 +1201,7 @@ Item #02.
 <td class="asm-label"></td>
 <td class="address-1"><span id="c35e"></span>C35E</td>
 <td class="instruction">DEFB $38</td>
-<td class="comment-1" rowspan="1">UDG: <a href="8778.html#8838">Graphics_Stack1</a> (38).</td>
+<td class="comment-1" rowspan="1">UDG: <a href="8778.html#8838">Graphics_StackOne</a> (38).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1196,7 +1232,7 @@ Item #03.
 <td class="asm-label"></td>
 <td class="address-1"><span id="c362"></span>C362</td>
 <td class="instruction">DEFB $38</td>
-<td class="comment-1" rowspan="1">UDG: <a href="8778.html#8838">Graphics_Stack1</a> (38).</td>
+<td class="comment-1" rowspan="1">UDG: <a href="8778.html#8838">Graphics_StackOne</a> (38).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1236,7 +1272,7 @@ Lift #01.
 <td class="asm-label"></td>
 <td class="address-1"><span id="c367"></span>C367</td>
 <td class="instruction">DEFB $03,$03</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Horizontal/ vertical offset: 03/ 03.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1253,8 +1289,14 @@ Lift #01.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="c36b"></span>C36B</td>
-<td class="instruction">DEFB $24,$04,$01</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFB $24</td>
+<td class="comment-1" rowspan="1">UDG: <a href="F27B.html#f29b">F29B</a> (24).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c36c"></span>C36C</td>
+<td class="instruction">DEFB $04,$01</td>
+<td class="comment-1" rowspan="1">Sprite width/ height: 04/ 01.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1268,8 +1310,20 @@ CYAN.</td>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="c36f"></span>C36F</td>
-<td class="instruction">DEFB $13,$03,$03,$01,$00,$00</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFB $13,$03</td>
+<td class="comment-1" rowspan="1">Top limit (row/ offset): 13/ 03.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c371"></span>C371</td>
+<td class="instruction">DEFB $03,$01</td>
+<td class="comment-1" rowspan="1">Bottom limit (row/ offset): 03/ 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c373"></span>C373</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">Not used by the game.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1306,8 +1360,8 @@ Next: <a href="C377.html">C377</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/49853.html">Switch to decimal</a>.</div>

@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -99,19 +99,22 @@ Next: <a href="59874.html">59874</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="57000.html">InitialiseGame</a> and <a href="60725.html">PlayerControls</a>.
+Used by the routines at <a href="57000.html">Initialise_Game</a> and <a href="60725.html">Player_Controls</a>.
+</div>
+<div class="paragraph">
+A short delay, which is used to slow the game down.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">InGamePause</td>
+<td class="asm-label">InGame_Pause</td>
 <td class="address-2"><span id="59865"></span>59865</td>
 <td class="instruction">LD BC,2000</td>
 <td class="comment-1" rowspan="1"><span class="register">BC</span>=2000.</td>
 </tr>
 <tr>
-<td class="asm-label">InGamePause_Loop</td>
+<td class="asm-label">InGame_Pause_Loop</td>
 <td class="address-2"><span id="59868"></span>59868</td>
 <td class="instruction">DEC BC</td>
 <td class="comment-1" rowspan="1">Decrease <span class="register">BC</span> by one.</td>
@@ -120,7 +123,7 @@ Used by the routines at <a href="57000.html">InitialiseGame</a> and <a href="607
 <td class="asm-label"></td>
 <td class="address-1"><span id="59869"></span>59869</td>
 <td class="instruction">LD A,B</td>
-<td class="comment-1" rowspan="3">Jump to <a href="59865.html#59868">InGamePause_Loop</a> until <span class="register">BC</span> is zero.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="59865.html#59868">InGame_Pause_Loop</a> until <span class="register">BC</span> is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -130,7 +133,7 @@ Used by the routines at <a href="57000.html">InitialiseGame</a> and <a href="607
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59871"></span>59871</td>
-<td class="instruction">JR NZ,<a href="59865.html#59868">InGamePause_Loop</a></td>
+<td class="instruction">JR NZ,<a href="59865.html#59868">InGame_Pause_Loop</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -151,8 +154,8 @@ Next: <a href="59874.html">59874</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/E9D9.html">Switch to hexadecimal</a>.</div>

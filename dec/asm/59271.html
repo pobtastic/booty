@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -93,22 +93,21 @@ Next: <a href="59396.html">59396</a>
 </td>
 </tr>
 </table>
-<div class="description">59271: Print Sprite/ Update Buffer</div>
+<div class="description">59271: Restore Background</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="57901.html">Handler_Animals</a>, <a href="58336.html">Handler_Explosion</a>, <a href="58490.html">Handler_Bomb</a>, <a href="58753.html">Handler_DisappearingFloors</a> and <a href="59874.html">EraseSpriteTrail</a>.
+Used by the routines at <a href="57901.html">Handler_Animals</a>, <a href="58336.html">Handler_Explosion</a>, <a href="58490.html">Handler_Bomb</a>, <a href="58753.html">Handler_DisappearingFloors</a> and <a href="59874.html">Erase_SpriteTrail</a>.
+</div>
+<div class="paragraph">
+Redraws an area of the room from the room buffers at <a href="41412.html">Buffer_Room</a> and <a href="42212.html">Buffer_RoomAttributes</a>, erasing any sprite which was drawn over it.
 </div>
 </div>
 <table class="input">
 <tr class="asm-input-header">
 <th colspan="2">Input</th>
-</tr>
-<tr>
-<td class="register">A</td>
-<td class="register-desc">Sprite ID</td>
 </tr>
 <tr>
 <td class="register">B</td>
@@ -130,16 +129,15 @@ Used by the routines at <a href="57901.html">Handler_Animals</a>, <a href="58336
 </td>
 </tr>
 <tr>
-<td class="asm-label">PrintSpriteUpdateBuffer</td>
+<td class="asm-label">Restore_Background</td>
 <td class="address-2"><span id="59271"></span>59271</td>
 <td class="instruction">LD HL,(23606)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23606.html">CHARS</a>.</td>
+<td class="comment-1" rowspan="2">Stash the current character set pointer on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59274"></span>59274</td>
 <td class="instruction">PUSH HL</td>
-<td class="comment-1" rowspan="1">Stash the current character set pointer on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -156,7 +154,7 @@ Used by the routines at <a href="57901.html">Handler_Animals</a>, <a href="58336
 <td class="asm-label"></td>
 <td class="address-1"><span id="59281"></span>59281</td>
 <td class="instruction">LD A,E</td>
-<td class="comment-1" rowspan="2">Write <span class="register">E</span> to *<a href="62261.html">ActiveSpriteWidth</a>.</td>
+<td class="comment-1" rowspan="2">Keep a copy of the width in *<a href="62261.html">Active_SpriteWidth</a>, to use for every row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -164,10 +162,20 @@ Used by the routines at <a href="57901.html">Handler_Animals</a>, <a href="58336
 <td class="instruction">LD (62261),A</td>
 </tr>
 <tr>
-<td class="asm-label">PrintSpriteUpdateBuffer_Loop</td>
+<td class="routine-comment" colspan="5">
+<span id="59285"></span>
+<div class="comments">
+<div class="paragraph">
+For each row of tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Restore_Background_Loop</td>
 <td class="address-2"><span id="59285"></span>59285</td>
 <td class="instruction">LD A,(62261)</td>
-<td class="comment-1" rowspan="2">Restore *<a href="62261.html">ActiveSpriteWidth</a> back to <span class="register">E</span>.</td>
+<td class="comment-1" rowspan="2">Reset the tile counter to the full width.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -178,7 +186,7 @@ Used by the routines at <a href="57901.html">Handler_Animals</a>, <a href="58336
 <td class="asm-label"></td>
 <td class="address-1"><span id="59289"></span>59289</td>
 <td class="instruction">PUSH BC</td>
-<td class="comment-1" rowspan="2">Stash the co-ordinates and width/ height on the stack temporarily.</td>
+<td class="comment-1" rowspan="2">Stash the co-ordinates and the height/ width on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -188,20 +196,20 @@ Used by the routines at <a href="57901.html">Handler_Animals</a>, <a href="58336
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59291"></span>59291</td>
-<td class="instruction">CALL <a href="59234.html">ConvertCoordinateToBufferOffset</a></td>
-<td class="comment-1" rowspan="1">Call <a href="59234.html">ConvertCoordinateToBufferOffset</a>.</td>
+<td class="instruction">CALL <a href="59234.html">Convert_CoordinateToBufferOffset</a></td>
+<td class="comment-1" rowspan="1">Call <a href="59234.html">Convert_CoordinateToBufferOffset</a> to find the start of this row in the room buffer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59294"></span>59294</td>
 <td class="instruction">CALL 3545</td>
-<td class="comment-1" rowspan="1">Call <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/3545.html">CL_SET</a>.</td>
+<td class="comment-1" rowspan="1">Set the print position using <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/3545.html">CL_SET</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59297"></span>59297</td>
 <td class="instruction">POP DE</td>
-<td class="comment-1" rowspan="2">Restore the width/ height and the co-ordinates from the stack.</td>
+<td class="comment-1" rowspan="2">Restore the height/ width and the co-ordinates from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -209,16 +217,26 @@ Used by the routines at <a href="57901.html">Handler_Animals</a>, <a href="58336
 <td class="instruction">POP BC</td>
 </tr>
 <tr>
-<td class="asm-label">PrintSpriteUpdateBuffer_PrintTile</td>
+<td class="routine-comment" colspan="5">
+<span id="59299"></span>
+<div class="comments">
+<div class="paragraph">
+For each tile in the row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Restore_Background_PrintTile</td>
 <td class="address-2"><span id="59299"></span>59299</td>
 <td class="instruction">PUSH DE</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">DE</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the row and tile counters on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59300"></span>59300</td>
 <td class="instruction">LD HL,(62256)</td>
-<td class="comment-1" rowspan="3">Increment *<a href="62256.html">BufferRoomPointer</a> by one.</td>
+<td class="comment-1" rowspan="3">Move *<a href="62256.html">Buffer_RoomPointer</a> on to the next tile, ready for the next loop.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -234,13 +252,12 @@ Used by the routines at <a href="57901.html">Handler_Animals</a>, <a href="58336
 <td class="asm-label"></td>
 <td class="address-1"><span id="59307"></span>59307</td>
 <td class="instruction">DEC HL</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="4">Fetch the current tile from the room buffer (<a href="41412.html">Buffer_Room</a>).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59308"></span>59308</td>
 <td class="instruction">LD DE,41412</td>
-<td class="comment-1" rowspan="2"><span class="register">HL</span>+=<a href="41412.html">BufferRoom</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -251,48 +268,56 @@ Used by the routines at <a href="57901.html">Handler_Animals</a>, <a href="58336
 <td class="asm-label"></td>
 <td class="address-1"><span id="59312"></span>59312</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59313"></span>59313</td>
 <td class="instruction">POP DE</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">DE</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the row and tile counters from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59314"></span>59314</td>
 <td class="instruction">CP 0</td>
-<td class="comment-1" rowspan="2">Jump to <a href="59271.html#59325">PrintSpriteUpdateBuffer_TestBitSeven</a> if <span class="register">A</span> is not equal to 0.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="59271.html#59325">Restore_Background_TestBitSeven</a> if there's a tile here.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59316"></span>59316</td>
-<td class="instruction">JR NZ,<a href="59271.html#59325">PrintSpriteUpdateBuffer_TestBitSeven</a></td>
+<td class="instruction">JR NZ,<a href="59271.html#59325">Restore_Background_TestBitSeven</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59318"></span>59318</td>
 <td class="instruction">LD A,32</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=32.</td>
+<td class="comment-1" rowspan="2">There isn't, so print a space using <a href="59100.html">Print_ColourCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59320"></span>59320</td>
-<td class="instruction">CALL <a href="59100.html">PrintColourCharacter</a></td>
-<td class="comment-1" rowspan="1">Call <a href="59100.html">PrintColourCharacter</a>.</td>
+<td class="instruction">CALL <a href="59100.html">Print_ColourCharacter</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59323"></span>59323</td>
-<td class="instruction">JR <a href="59271.html#59347">PrintSpriteUpdateBuffer_WriteAttribute</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="59271.html#59347">PrintSpriteUpdateBuffer_WriteAttribute</a>.</td>
+<td class="instruction">JR <a href="59271.html#59347">Restore_Background_WriteAttribute</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="59271.html#59347">Restore_Background_WriteAttribute</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">PrintSpriteUpdateBuffer_TestBitSeven</td>
+<td class="routine-comment" colspan="5">
+<span id="59325"></span>
+<div class="comments">
+<div class="paragraph">
+There is a tile here. Bit 7 is set for furniture, which has its own set of graphics.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Restore_Background_TestBitSeven</td>
 <td class="address-2"><span id="59325"></span>59325</td>
 <td class="instruction">PUSH AF</td>
-<td class="comment-1" rowspan="2">Stash <span class="register">AF</span> and <span class="register">AF</span> on the stack.</td>
+<td class="comment-1" rowspan="2">Stash two copies of the tile ID on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -308,50 +333,49 @@ Used by the routines at <a href="57901.html">Handler_Animals</a>, <a href="58336
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59329"></span>59329</td>
-<td class="instruction">CALL NZ,<a href="59271.html#59387">PrintSpriteUpdateBuffer_UseBarrelFont</a></td>
-<td class="comment-1" rowspan="1">Call <a href="59271.html#59387">PrintSpriteUpdateBuffer_UseBarrelFont</a> if bit 7 is set.</td>
+<td class="instruction">CALL NZ,<a href="59271.html#59387">Restore_Background_UseBarrelFont</a></td>
+<td class="comment-1" rowspan="1">Call <a href="59271.html#59387">Restore_Background_UseBarrelFont</a> if this is a furniture tile.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59332"></span>59332</td>
 <td class="instruction">POP AF</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">AF</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the tile ID from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59333"></span>59333</td>
 <td class="instruction">AND %01111111</td>
-<td class="comment-1" rowspan="1">Keep only bits 0-6.</td>
+<td class="comment-1" rowspan="1">Strip the furniture flag, to leave only the character to print.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59335"></span>59335</td>
 <td class="instruction">RST 16</td>
-<td class="comment-1" rowspan="1">Print to the screen using RST <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/16.html">PRINT_A_1</a>.</td>
+<td class="comment-1" rowspan="1">Print the tile using RST <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/16.html">PRINT_A_1</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59336"></span>59336</td>
 <td class="instruction">POP AF</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">AF</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the other copy of the tile ID from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59337"></span>59337</td>
-<td class="instruction">JR Z,<a href="59271.html#59347">PrintSpriteUpdateBuffer_WriteAttribute</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="59271.html#59347">PrintSpriteUpdateBuffer_WriteAttribute</a> if bits 0-6 are zero.</td>
+<td class="instruction">JR Z,<a href="59271.html#59347">Restore_Background_WriteAttribute</a></td>
+<td class="comment-1" rowspan="1">Never jumps, as the restored flags are always non-zero (from the test at <a href="59271.html#59314">59314</a>).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59339"></span>59339</td>
 <td class="instruction">PUSH HL</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">HL</span> on the stack.</td>
+<td class="comment-1" rowspan="4">Switch back to the main room graphics, by writing <a href="33912.html">33656</a> to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23606.html">CHARS</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59340"></span>59340</td>
 <td class="instruction">LD HL,33656</td>
-<td class="comment-1" rowspan="2">Write <a href="33912.html">33656</a> to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23606.html">CHARS</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -362,13 +386,22 @@ Used by the routines at <a href="57901.html">Handler_Animals</a>, <a href="58336
 <td class="asm-label"></td>
 <td class="address-1"><span id="59346"></span>59346</td>
 <td class="instruction">POP HL</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">HL</span> from the stack.</td>
 </tr>
 <tr>
-<td class="asm-label">PrintSpriteUpdateBuffer_WriteAttribute</td>
+<td class="routine-comment" colspan="5">
+<span id="59347"></span>
+<div class="comments">
+<div class="paragraph">
+Restore the colour of this character block.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Restore_Background_WriteAttribute</td>
 <td class="address-2"><span id="59347"></span>59347</td>
 <td class="instruction">PUSH DE</td>
-<td class="comment-1" rowspan="2">Stash <span class="register">DE</span> and <span class="register">HL</span> on the stack.</td>
+<td class="comment-1" rowspan="2">Stash the row and tile counters, and <span class="register">HL</span> on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -379,19 +412,17 @@ Used by the routines at <a href="57901.html">Handler_Animals</a>, <a href="58336
 <td class="asm-label"></td>
 <td class="address-1"><span id="59349"></span>59349</td>
 <td class="instruction">LD HL,(62256)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="62256.html">BufferRoomPointer</a>.</td>
+<td class="comment-1" rowspan="4">Point <span class="register">HL</span> at this tile's colour in <a href="42212.html">Buffer_RoomAttributes</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59352"></span>59352</td>
 <td class="instruction">DEC HL</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">HL</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59353"></span>59353</td>
 <td class="instruction">LD DE,42212</td>
-<td class="comment-1" rowspan="2"><span class="register">HL</span>+=<a href="42212.html">BufferRoomAttributes</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -402,7 +433,7 @@ Used by the routines at <a href="57901.html">Handler_Animals</a>, <a href="58336
 <td class="asm-label"></td>
 <td class="address-1"><span id="59357"></span>59357</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="59271.html#59371">PrintSpriteUpdateBuffer_NextColumn</a> if *<span class="register">HL</span> is equal to 0.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="59271.html#59371">Restore_Background_NextColumn</a> if there's no colour stored for it.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -412,43 +443,39 @@ Used by the routines at <a href="57901.html">Handler_Animals</a>, <a href="58336
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59360"></span>59360</td>
-<td class="instruction">JR Z,<a href="59271.html#59371">PrintSpriteUpdateBuffer_NextColumn</a></td>
+<td class="instruction">JR Z,<a href="59271.html#59371">Restore_Background_NextColumn</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59362"></span>59362</td>
 <td class="instruction">LD DE,22528</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=22528 (attribute buffer location).</td>
+<td class="comment-1" rowspan="5">Copy the colour to the same position in the attribute buffer (22528 (attribute buffer)).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59365"></span>59365</td>
 <td class="instruction">LD HL,(62256)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="62256.html">BufferRoomPointer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59368"></span>59368</td>
 <td class="instruction">DEC HL</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">HL</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59369"></span>59369</td>
 <td class="instruction">ADD HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">DE</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59370"></span>59370</td>
 <td class="instruction">LD (HL),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
-<td class="asm-label">PrintSpriteUpdateBuffer_NextColumn</td>
+<td class="asm-label">Restore_Background_NextColumn</td>
 <td class="address-2"><span id="59371"></span>59371</td>
 <td class="instruction">POP HL</td>
-<td class="comment-1" rowspan="2">Restore <span class="register">HL</span> and <span class="register">DE</span> from the stack.</td>
+<td class="comment-1" rowspan="2">Restore <span class="register">HL</span>, and the row and tile counters from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -459,40 +486,47 @@ Used by the routines at <a href="57901.html">Handler_Animals</a>, <a href="58336
 <td class="asm-label"></td>
 <td class="address-1"><span id="59373"></span>59373</td>
 <td class="instruction">DEC E</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">E</span> by one.</td>
+<td class="comment-1" rowspan="2">Decrease the tile counter by one and loop back to <a href="59271.html#59299">Restore_Background_PrintTile</a> until the row is finished.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59374"></span>59374</td>
-<td class="instruction">JR NZ,<a href="59271.html#59299">PrintSpriteUpdateBuffer_PrintTile</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="59271.html#59299">PrintSpriteUpdateBuffer_PrintTile</a> until <span class="register">E</span> is zero.</td>
+<td class="instruction">JR NZ,<a href="59271.html#59299">Restore_Background_PrintTile</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59376"></span>59376</td>
 <td class="instruction">DEC D</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">D</span> by one.</td>
+<td class="comment-1" rowspan="2">Decrease the row counter by one and jump to <a href="59271.html#59382">Restore_Background_Housekeeping</a> if every row is finished.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59377"></span>59377</td>
-<td class="instruction">JR Z,<a href="59271.html#59382">PrintSpriteUpdateBuffer_Housekeeping</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="59271.html#59382">PrintSpriteUpdateBuffer_Housekeeping</a> if <span class="register">D</span> is zero.</td>
+<td class="instruction">JR Z,<a href="59271.html#59382">Restore_Background_Housekeeping</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59379"></span>59379</td>
 <td class="instruction">DEC B</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">B</span> by one.</td>
+<td class="comment-1" rowspan="2">Move one row down and loop back to <a href="59271.html#59285">Restore_Background_Loop</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59380"></span>59380</td>
-<td class="instruction">JR <a href="59271.html#59285">PrintSpriteUpdateBuffer_Loop</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="59271.html#59285">PrintSpriteUpdateBuffer_Loop</a>.</td>
+<td class="instruction">JR <a href="59271.html#59285">Restore_Background_Loop</a></td>
 </tr>
 <tr>
-<td class="asm-label">PrintSpriteUpdateBuffer_Housekeeping</td>
+<td class="routine-comment" colspan="5">
+<span id="59382"></span>
+<div class="comments">
+<div class="paragraph">
+Every row has been redrawn, so tidy up and finish.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Restore_Background_Housekeeping</td>
 <td class="address-2"><span id="59382"></span>59382</td>
 <td class="instruction">POP HL</td>
 <td class="comment-1" rowspan="1">Restore the original character set pointer from the stack.</td>
@@ -510,7 +544,17 @@ Used by the routines at <a href="57901.html">Handler_Animals</a>, <a href="58336
 <td class="comment-1" rowspan="1">Return.</td>
 </tr>
 <tr>
-<td class="asm-label">PrintSpriteUpdateBuffer_UseBarrelFont</td>
+<td class="routine-comment" colspan="5">
+<span id="59387"></span>
+<div class="comments">
+<div class="paragraph">
+Furniture tiles come from a different set of graphics.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Restore_Background_UseBarrelFont</td>
 <td class="address-2"><span id="59387"></span>59387</td>
 <td class="instruction">PUSH HL</td>
 <td class="comment-1" rowspan="1">Stash <span class="register">HL</span> on the stack.</td>
@@ -551,8 +595,8 @@ Next: <a href="59396.html">59396</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/E787.html">Switch to hexadecimal</a>.</div>

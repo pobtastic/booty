@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -99,7 +99,10 @@ Next: <a href="A817.html">A817</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="E0A9.html">PrintStatusBar</a>.
+Used by the routine at <a href="E0A9.html">Print_StatusBar</a>.
+</div>
+<div class="paragraph">
+Unpacks the data for the current room, then draws it. At the start of a new game, every room is reset first.
 </div>
 </div>
 </td>
@@ -109,7 +112,7 @@ Used by the routine at <a href="E0A9.html">PrintStatusBar</a>.
 <span id="a804"></span>
 <div class="comments">
 <div class="paragraph">
-On a new game, the game starts with the room ID being 00 (which isn't a valid room ID; <a href="DEA8.html#debc">InitialiseGameStates</a>). The reason is that it chooses between these two set up routines here (and corrects the starting room ID in <a href="AA97.html">UnpackAllRooms</a>).
+On a new game, the game starts with the room ID being 00 (which isn't a valid room ID; <a href="DEA8.html#debc">Initialise_GameStates</a>). The reason is that it chooses between these two set up routines here (and corrects the starting room ID in <a href="AA97.html">Unpack_AllRooms</a>).
 </div>
 </div>
 </td>
@@ -118,7 +121,7 @@ On a new game, the game starts with the room ID being 00 (which isn't a valid ro
 <td class="asm-label">Controller_DrawRoom</td>
 <td class="address-2"><span id="a804"></span>A804</td>
 <td class="instruction">LD A,($5BD3)</td>
-<td class="comment-1" rowspan="4">Call <a href="AA97.html">UnpackAllRooms</a> if *<a href="5BD3.html">CurrentRoom</a> is 00.</td>
+<td class="comment-1" rowspan="4">Call <a href="AA97.html">Unpack_AllRooms</a> if *<a href="5BD3.html">Current_Room</a> is 00.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -133,7 +136,7 @@ On a new game, the game starts with the room ID being 00 (which isn't a valid ro
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a80a"></span>A80A</td>
-<td class="instruction">CALL Z,<a href="AA97.html">UnpackAllRooms</a></td>
+<td class="instruction">CALL Z,<a href="AA97.html">Unpack_AllRooms</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -149,24 +152,24 @@ Handle all other room IDs.
 <td class="asm-label"></td>
 <td class="address-1"><span id="a80d"></span>A80D</td>
 <td class="instruction">POP AF</td>
-<td class="comment-1" rowspan="2">Call <a href="AAF4.html">UnpackRoom</a> if *<a href="5BD3.html">CurrentRoom</a> was not equal to 00.</td>
+<td class="comment-1" rowspan="2">Call <a href="AAF4.html">Unpack_Room</a> if *<a href="5BD3.html">Current_Room</a> was not equal to 00.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a80e"></span>A80E</td>
-<td class="instruction">CALL NZ,<a href="AAF4.html">UnpackRoom</a></td>
+<td class="instruction">CALL NZ,<a href="AAF4.html">Unpack_Room</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a811"></span>A811</td>
-<td class="instruction">CALL <a href="AB44.html">PopulateRoomData</a></td>
-<td class="comment-1" rowspan="1">Call <a href="AB44.html">PopulateRoomData</a>.</td>
+<td class="instruction">CALL <a href="AB44.html">Populate_RoomData</a></td>
+<td class="comment-1" rowspan="1">Call <a href="AB44.html">Populate_RoomData</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a814"></span>A814</td>
-<td class="instruction">JP <a href="A900.html">DrawRoom</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="A900.html">DrawRoom</a>.</td>
+<td class="instruction">JP <a href="A900.html">Draw_Room</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A900.html">Draw_Room</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -181,8 +184,8 @@ Next: <a href="A817.html">A817</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/43012.html">Switch to decimal</a>.</div>

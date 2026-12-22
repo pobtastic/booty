@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -99,7 +99,10 @@ Next: <a href="53803.html">53803</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="53640.html">SetUserDefinedKeys</a>.
+Used by the routine at <a href="53640.html">Set_UserDefinedKeys</a>.
+</div>
+<div class="paragraph">
+Prints the key currently chosen for one of the controls, followed by the name of the control. It's highlighted if it's the one being changed.
 </div>
 </div>
 <table class="input">
@@ -118,7 +121,7 @@ Used by the routine at <a href="53640.html">SetUserDefinedKeys</a>.
 </td>
 </tr>
 <tr>
-<td class="asm-label">PrintUserDefinedKey</td>
+<td class="asm-label">Print_UserDefinedKey</td>
 <td class="address-2"><span id="53773"></span>53773</td>
 <td class="instruction">PUSH DE</td>
 <td class="comment-1" rowspan="1">Stash the key position messaging pointer on the stack.</td>
@@ -133,7 +136,7 @@ Used by the routine at <a href="53640.html">SetUserDefinedKeys</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="53775"></span>53775</td>
 <td class="instruction">LD A,(53772)</td>
-<td class="comment-1" rowspan="3">Call <a href="53849.html">InverseOn</a> to highlight this key if it's the one currently in focus (i.e. if *<a href="53772.html">Current_UserDefinedKey</a> is equal to the position currently being printed).</td>
+<td class="comment-1" rowspan="3">Call <a href="53849.html">Set_InverseOn</a> to highlight this key if it's the one currently in focus (i.e. if *<a href="53772.html">Current_UserDefinedKey</a> is equal to the position currently being printed).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -143,7 +146,7 @@ Used by the routine at <a href="53640.html">SetUserDefinedKeys</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="53779"></span>53779</td>
-<td class="instruction">CALL Z,<a href="53849.html">InverseOn</a></td>
+<td class="instruction">CALL Z,<a href="53849.html">Set_InverseOn</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -246,8 +249,8 @@ Print the "action" messaging to signify what this key is for, e.g. "LEFT", "RIGH
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="53800"></span>53800</td>
-<td class="instruction">JP <a href="54798.html">PrintString</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="54798.html">PrintString</a>.</td>
+<td class="instruction">JP <a href="54798.html">Print_String</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="54798.html">Print_String</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -262,8 +265,8 @@ Next: <a href="53803.html">53803</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/D20D.html">Switch to hexadecimal</a>.</div>

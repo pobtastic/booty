@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -99,7 +99,10 @@ Next: <a href="55594.html">55594</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="52801.html">GoldfishGame</a>.
+Used by the routine at <a href="52801.html">Start_GoldfishGame</a>.
+</div>
+<div class="paragraph">
+Prints the row of sand, then scrolls its graphics one pixel to the right ready for the next frame.
 </div>
 </div>
 </td>
@@ -125,7 +128,10 @@ Set the attributes.
 <td class="asm-label">GoldfishGame_AnimateSand</td>
 <td class="address-2"><span id="55522"></span>55522</td>
 <td class="instruction">LD A,17</td>
-<td class="comment-1" rowspan="4">Set PAPER: BLUE (1).</td>
+<td class="comment-1" rowspan="4">Set PAPER to 
+
+
+BLUE.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -157,7 +163,10 @@ Set the attributes.
 <td class="asm-label"></td>
 <td class="address-1"><span id="55534"></span>55534</td>
 <td class="instruction">LD A,16</td>
-<td class="comment-1" rowspan="4">Set INK: YELLOW (6).</td>
+<td class="comment-1" rowspan="4">Set INK to 
+
+
+YELLOW.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -217,7 +226,7 @@ Print the current sand UDGs to the screen buffer.
 <td class="comment-1" rowspan="1"><span class="register">A</span>=32 (base sprite ID).</td>
 </tr>
 <tr>
-<td class="asm-label">PrintSand_Loop</td>
+<td class="asm-label">Print_Sand_Loop</td>
 <td class="address-2"><span id="55549"></span>55549</td>
 <td class="instruction">PUSH AF</td>
 <td class="comment-1" rowspan="1">Stash the current sand sprite ID on the stack.</td>
@@ -244,12 +253,12 @@ Print the current sand UDGs to the screen buffer.
 <td class="asm-label"></td>
 <td class="address-1"><span id="55555"></span>55555</td>
 <td class="instruction">CP 64</td>
-<td class="comment-1" rowspan="2">Keep looping back to <a href="55522.html#55549">PrintSand_Loop</a> until the sand sprite ID is equal to 64.</td>
+<td class="comment-1" rowspan="2">Keep looping back to <a href="55522.html#55549">Print_Sand_Loop</a> until the sand sprite ID is equal to 64.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="55557"></span>55557</td>
-<td class="instruction">JR NZ,<a href="55522.html#55549">PrintSand_Loop</a></td>
+<td class="instruction">JR NZ,<a href="55522.html#55549">Print_Sand_Loop</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -271,10 +280,20 @@ Now move all the UDGs one pixel to the right. The next time this routine is call
 <td class="asm-label"></td>
 <td class="address-1"><span id="55562"></span>55562</td>
 <td class="instruction">LD B,8</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=8 (line counter; each sand UDG is 8 bytes).</td>
+<td class="comment-1" rowspan="1"><span class="register">B</span>=8 (line counter: each sand UDG is 8 bytes).</td>
 </tr>
 <tr>
-<td class="asm-label">AnimateSandLine_Loop</td>
+<td class="routine-comment" colspan="5">
+<span id="55564"></span>
+<div class="comments">
+<div class="paragraph">
+For each pixel line of the sand.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Animate_SandLine_Loop</td>
 <td class="address-2"><span id="55564"></span>55564</td>
 <td class="instruction">PUSH BC</td>
 <td class="comment-1" rowspan="2">Stash the line counter and the sand UDG buffer pointer on the stack.</td>
@@ -329,7 +348,7 @@ Now move all the UDGs one pixel to the right. The next time this routine is call
 <td class="asm-label"></td>
 <td class="address-1"><span id="55577"></span>55577</td>
 <td class="instruction">LD B,32</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=32 (UDG counter; the total number of sand UDGs in the row).</td>
+<td class="comment-1" rowspan="1"><span class="register">B</span>=32 (UDG counter: the total number of sand UDGs in the row).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -348,7 +367,7 @@ Rotate this pixel row right across all 32 sand UDGs.
 </td>
 </tr>
 <tr>
-<td class="asm-label">AnimateSandUDG_Loop</td>
+<td class="asm-label">Animate_SandUDG_Loop</td>
 <td class="address-2"><span id="55580"></span>55580</td>
 <td class="instruction">POP AF</td>
 <td class="comment-1" rowspan="3">Rotate the next UDG byte right through the carry.</td>
@@ -367,12 +386,12 @@ Rotate this pixel row right across all 32 sand UDGs.
 <td class="asm-label"></td>
 <td class="address-1"><span id="55584"></span>55584</td>
 <td class="instruction">ADD HL,DE</td>
-<td class="comment-1" rowspan="2">Step on to the next UDG and loop back to <a href="55522.html#55580">AnimateSandUDG_Loop</a> until the row is done.</td>
+<td class="comment-1" rowspan="2">Step on to the next UDG and loop back to <a href="55522.html#55580">Animate_SandUDG_Loop</a> until the row is done.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="55585"></span>55585</td>
-<td class="instruction">DJNZ <a href="55522.html#55580">AnimateSandUDG_Loop</a></td>
+<td class="instruction">DJNZ <a href="55522.html#55580">Animate_SandUDG_Loop</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -400,8 +419,8 @@ Rotate this pixel row right across all 32 sand UDGs.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="55591"></span>55591</td>
-<td class="instruction">DJNZ <a href="55522.html#55564">AnimateSandLine_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease the line counter by one and loop back to <a href="55522.html#55564">AnimateSandLine_Loop</a> until all lines have been rotated.</td>
+<td class="instruction">DJNZ <a href="55522.html#55564">Animate_SandLine_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the line counter by one and loop back to <a href="55522.html#55564">Animate_SandLine_Loop</a> until all lines have been rotated.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -422,8 +441,8 @@ Next: <a href="55594.html">55594</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/D8E2.html">Switch to hexadecimal</a>.</div>

@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -99,7 +99,10 @@ Next: <a href="52689.html">52689</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="52500.html">GameEntryPoint</a>, <a href="53386.html">StartGame</a> and <a href="54786.html">DemoMode</a>.
+Used by the routines at <a href="52500.html">Game_EntryPoint</a>, <a href="53386.html">Start_Game</a> and <a href="54786.html">Start_DemoMode</a>.
+</div>
+<div class="paragraph">
+Shows the introduction screen, and animates it until the player presses a key. If nothing is pressed for long enough, demo mode starts instead.
 </div>
 </div>
 </td>
@@ -119,10 +122,10 @@ Used by the routines at <a href="52500.html">GameEntryPoint</a>, <a href="53386.
 </td>
 </tr>
 <tr>
-<td class="asm-label">DisplayIntroductionScreen</td>
+<td class="asm-label">Display_IntroductionScreen</td>
 <td class="address-2"><span id="52614"></span>52614</td>
 <td class="instruction">LD A,4</td>
-<td class="comment-1" rowspan="2">Write 4 to *<a href="23537.html">PlayerLives</a>.</td>
+<td class="comment-1" rowspan="2">Write 4 to *<a href="23537.html">Player_Lives</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -133,7 +136,7 @@ Used by the routines at <a href="52500.html">GameEntryPoint</a>, <a href="53386.
 <td class="asm-label"></td>
 <td class="address-1"><span id="52619"></span>52619</td>
 <td class="instruction">LD A,(23530)</td>
-<td class="comment-1" rowspan="3">Call <a href="52591.html">SetDefaultKeyboardInputs</a> if no control method has been set yet (as-in, game has just been loaded).</td>
+<td class="comment-1" rowspan="3">Call <a href="52591.html">Set_DefaultKeyboardInputs</a> if no control method has been set yet (as-in, game has just been loaded).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -143,13 +146,16 @@ Used by the routines at <a href="52500.html">GameEntryPoint</a>, <a href="53386.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52624"></span>52624</td>
-<td class="instruction">CALL Z,<a href="52591.html">SetDefaultKeyboardInputs</a></td>
+<td class="instruction">CALL Z,<a href="52591.html">Set_DefaultKeyboardInputs</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52627"></span>52627</td>
 <td class="instruction">LD A,3</td>
-<td class="comment-1" rowspan="2">Set the border to MAGENTA using <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/8859.html">BORDER</a>.</td>
+<td class="comment-1" rowspan="2">Set the border to 
+
+
+MAGENTA using <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/8852.html&#35;8859">BORDER</a> at 8859.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -160,7 +166,10 @@ Used by the routines at <a href="52500.html">GameEntryPoint</a>, <a href="53386.
 <td class="asm-label"></td>
 <td class="address-1"><span id="52632"></span>52632</td>
 <td class="instruction">LD A,3</td>
-<td class="comment-1" rowspan="2">Write MAGENTA to *<a href="23504.html">Active_BorderColour</a>.</td>
+<td class="comment-1" rowspan="2">Write 
+
+
+MAGENTA to *<a href="23504.html">Active_BorderColour</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -171,7 +180,7 @@ Used by the routines at <a href="52500.html">GameEntryPoint</a>, <a href="53386.
 <td class="asm-label"></td>
 <td class="address-1"><span id="52637"></span>52637</td>
 <td class="instruction">LD DE,16384</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=16384.</td>
+<td class="comment-1" rowspan="1"><span class="register">DE</span>=16384 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -183,7 +192,7 @@ Used by the routines at <a href="52500.html">GameEntryPoint</a>, <a href="53386.
 <td class="asm-label"></td>
 <td class="address-1"><span id="52643"></span>52643</td>
 <td class="instruction">LD HL,27000</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="27000.html">IntroductionScreen</a>.</td>
+<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="27000.html">Introduction_Screen</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -213,7 +222,17 @@ Use <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/2
 <td class="instruction">LD (23672),BC</td>
 </tr>
 <tr>
-<td class="asm-label">IntroductionScreen_Loop</td>
+<td class="routine-comment" colspan="5">
+<span id="52655"></span>
+<div class="comments">
+<div class="paragraph">
+Animate the title until a key is pressed, or until the timer starts demo mode.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Display_IntroductionScreen_Loop</td>
 <td class="address-2"><span id="52655"></span>52655</td>
 <td class="instruction">LD BC,(23672)</td>
 <td class="comment-1" rowspan="1"><span class="register">BC</span>=*<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23672.html">FRAMES</a>.</td>
@@ -222,7 +241,7 @@ Use <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/2
 <td class="asm-label"></td>
 <td class="address-1"><span id="52659"></span>52659</td>
 <td class="instruction">LD A,B</td>
-<td class="comment-1" rowspan="3">Call <a href="54786.html">DemoMode</a> if the timer held by <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23672.html">FRAMES</a> is up.</td>
+<td class="comment-1" rowspan="3">Call <a href="54786.html">Start_DemoMode</a> if the timer held by <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23672.html">FRAMES</a> is up.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -232,13 +251,13 @@ Use <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/2
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52662"></span>52662</td>
-<td class="instruction">CALL Z,<a href="54786.html">DemoMode</a></td>
+<td class="instruction">CALL Z,<a href="54786.html">Start_DemoMode</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52665"></span>52665</td>
-<td class="instruction">CALL <a href="53420.html">AnimateTitleScreen</a></td>
-<td class="comment-1" rowspan="1">Call <a href="53420.html">AnimateTitleScreen</a>.</td>
+<td class="instruction">CALL <a href="53420.html">Animate_TitleScreen</a></td>
+<td class="comment-1" rowspan="1">Call <a href="53420.html">Animate_TitleScreen</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -254,7 +273,7 @@ Don't bother checking the Kempston joystick port if we don't have to.
 <td class="asm-label"></td>
 <td class="address-1"><span id="52668"></span>52668</td>
 <td class="instruction">LD A,(23530)</td>
-<td class="comment-1" rowspan="3">Skip down to <a href="52614.html#52681">IntroductionScreen_KeyboardCheck</a> if *<a href="23530.html">ControlMethod</a> is not set to Kempston joystick (12).</td>
+<td class="comment-1" rowspan="3">Skip down to <a href="52614.html#52681">Display_IntroductionScreen_KeyboardCheck</a> if *<a href="23530.html">Control_Method</a> is not set to Kempston joystick (12).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -264,7 +283,7 @@ Don't bother checking the Kempston joystick port if we don't have to.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52673"></span>52673</td>
-<td class="instruction">JR NZ,<a href="52614.html#52681">IntroductionScreen_KeyboardCheck</a></td>
+<td class="instruction">JR NZ,<a href="52614.html#52681">Display_IntroductionScreen_KeyboardCheck</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -286,12 +305,12 @@ Handle checking input from the Kempston joystick.
 <td class="asm-label"></td>
 <td class="address-1"><span id="52677"></span>52677</td>
 <td class="instruction">CP 16</td>
-<td class="comment-1" rowspan="2">Jump to <a href="52689.html">TitleScreen</a> if fire has been pressed.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="52689.html">Display_TitleScreen</a> if fire has been pressed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52679"></span>52679</td>
-<td class="instruction">JR Z,<a href="52689.html">TitleScreen</a></td>
+<td class="instruction">JR Z,<a href="52689.html">Display_TitleScreen</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -304,7 +323,7 @@ Even if the Kempston joystick is selected, we still check the keyboard here.
 </td>
 </tr>
 <tr>
-<td class="asm-label">IntroductionScreen_KeyboardCheck</td>
+<td class="asm-label">Display_IntroductionScreen_KeyboardCheck</td>
 <td class="address-2"><span id="52681"></span>52681</td>
 <td class="instruction">CALL 654</td>
 <td class="comment-1" rowspan="1">Call <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/654.html">KEY_SCAN</a>.</td>
@@ -313,7 +332,7 @@ Even if the Kempston joystick is selected, we still check the keyboard here.
 <td class="asm-label"></td>
 <td class="address-1"><span id="52684"></span>52684</td>
 <td class="instruction">LD A,E</td>
-<td class="comment-1" rowspan="3">Loop back round to <a href="52614.html#52655">IntroductionScreen_Loop</a> if no keys have been pressed (<span class="register">E</span> is equal to 255).</td>
+<td class="comment-1" rowspan="3">Loop back round to <a href="52614.html#52655">Display_IntroductionScreen_Loop</a> if no keys have been pressed (<span class="register">E</span> is equal to 255).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -323,13 +342,13 @@ Even if the Kempston joystick is selected, we still check the keyboard here.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52687"></span>52687</td>
-<td class="instruction">JR Z,<a href="52614.html#52655">IntroductionScreen_Loop</a></td>
+<td class="instruction">JR Z,<a href="52614.html#52655">Display_IntroductionScreen_Loop</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="comments">
 <div class="paragraph">
-Continue on to <a href="52689.html">TitleScreen</a>.
+Continue on to <a href="52689.html">Display_TitleScreen</a>.
 </div>
 </div>
 </td>
@@ -347,8 +366,8 @@ Next: <a href="52689.html">52689</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/CD86.html">Switch to hexadecimal</a>.</div>

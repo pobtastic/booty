@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -99,7 +99,10 @@ Next: <a href="E058.html">E058</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="DEA8.html">InitialiseGame</a>.
+Used by the routine at <a href="DEA8.html">Initialise_Game</a>.
+</div>
+<div class="paragraph">
+Called once all of the treasure has been collected. The player now has a limited time to find the Golden Key, and running out of time ends the game however many lives are left.
 </div>
 </div>
 </td>
@@ -115,7 +118,7 @@ Restore the default ZX Spectrum font.
 </td>
 </tr>
 <tr>
-<td class="asm-label">AllTreasureCollected</td>
+<td class="asm-label">Handler_AllTreasureCollected</td>
 <td class="address-2"><span id="dfd3"></span>DFD3</td>
 <td class="instruction">LD HL,$3C00</td>
 <td class="comment-1" rowspan="2">Write <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/3D00.html">CHARSET</a>-0100 to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C36.html">CHARS</a>.</td>
@@ -139,7 +142,10 @@ Set the attributes.
 <td class="asm-label"></td>
 <td class="address-1"><span id="dfd9"></span>DFD9</td>
 <td class="instruction">LD A,$10</td>
-<td class="comment-1" rowspan="4">Set INK: WHITE (07).</td>
+<td class="comment-1" rowspan="4">Set INK to 
+
+
+WHITE.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -160,7 +166,7 @@ Set the attributes.
 <td class="asm-label"></td>
 <td class="address-1"><span id="dfdf"></span>DFDF</td>
 <td class="instruction">LD A,$11</td>
-<td class="comment-1" rowspan="4">Set PAPER: *<a href="5BD1.html">ActiveRoom_PaperColour</a>.</td>
+<td class="comment-1" rowspan="4">Set PAPER to *<a href="5BD1.html">ActiveRoom_PaperColour</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -182,7 +188,7 @@ Set the attributes.
 <span id="dfe6"></span>
 <div class="comments">
 <div class="paragraph">
-Don't decrease *<a href="5BFF.html">TimerGoldenKey</a> every frame, we track a count of the frames and only decrease it every 20th frame.
+Don't decrease *<a href="5BFF.html">Timer_GoldenKey</a> every frame, we track a count of the frames and only decrease it every 20th frame.
 </div>
 </div>
 </td>
@@ -191,7 +197,7 @@ Don't decrease *<a href="5BFF.html">TimerGoldenKey</a> every frame, we track a c
 <td class="asm-label"></td>
 <td class="address-1"><span id="dfe6"></span>DFE6</td>
 <td class="instruction">LD BC,($5BFA)</td>
-<td class="comment-1" rowspan="3">Decrease *<a href="5BFA.html">TimerGoldenKey_FrameSkip</a> by one.</td>
+<td class="comment-1" rowspan="3">Decrease *<a href="5BFA.html">Timer_GoldenKey_FrameSkip</a> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -207,7 +213,7 @@ Don't decrease *<a href="5BFF.html">TimerGoldenKey</a> every frame, we track a c
 <td class="asm-label"></td>
 <td class="address-1"><span id="dfef"></span>DFEF</td>
 <td class="instruction">LD A,B</td>
-<td class="comment-1" rowspan="3">Skip to <a href="DFD3.html#e004">DisplayGoldenKeyTimer</a> if *<a href="5BFA.html">TimerGoldenKey_FrameSkip</a> is not yet zero.</td>
+<td class="comment-1" rowspan="3">Skip to <a href="DFD3.html#e004">Display_GoldenKeyTimer</a> if *<a href="5BFA.html">Timer_GoldenKey_FrameSkip</a> is not yet zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -217,7 +223,7 @@ Don't decrease *<a href="5BFF.html">TimerGoldenKey</a> every frame, we track a c
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="dff1"></span>DFF1</td>
-<td class="instruction">JR NZ,<a href="DFD3.html#e004">DisplayGoldenKeyTimer</a></td>
+<td class="instruction">JR NZ,<a href="DFD3.html#e004">Display_GoldenKeyTimer</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -233,7 +239,7 @@ Don't decrease *<a href="5BFF.html">TimerGoldenKey</a> every frame, we track a c
 <td class="asm-label"></td>
 <td class="address-1"><span id="dff3"></span>DFF3</td>
 <td class="instruction">LD BC,$0014</td>
-<td class="comment-1" rowspan="2">Reset *<a href="5BFA.html">TimerGoldenKey_FrameSkip</a> back to 0014.</td>
+<td class="comment-1" rowspan="2">Reset *<a href="5BFA.html">Timer_GoldenKey_FrameSkip</a> back to 0014.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -244,7 +250,7 @@ Don't decrease *<a href="5BFF.html">TimerGoldenKey</a> every frame, we track a c
 <td class="asm-label"></td>
 <td class="address-1"><span id="dffa"></span>DFFA</td>
 <td class="instruction">LD A,($5BFF)</td>
-<td class="comment-1" rowspan="3">Decrease *<a href="5BFF.html">TimerGoldenKey</a> by one.</td>
+<td class="comment-1" rowspan="3">Decrease *<a href="5BFF.html">Timer_GoldenKey</a> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -269,8 +275,8 @@ Player lives don't matter with the Golden Key section of the game, once the time
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e001"></span>E001</td>
-<td class="instruction">JP Z,<a href="DFCB.html">ForceGameOver</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="DFCB.html">ForceGameOver</a> if *<a href="5BFF.html">TimerGoldenKey</a> is zero.</td>
+<td class="instruction">JP Z,<a href="DFCB.html">Force_GameOver</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="DFCB.html">Force_GameOver</a> if *<a href="5BFF.html">Timer_GoldenKey</a> is zero.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -283,7 +289,7 @@ Display the Golden Key timer.
 </td>
 </tr>
 <tr>
-<td class="asm-label">DisplayGoldenKeyTimer</td>
+<td class="asm-label">Display_GoldenKeyTimer</td>
 <td class="address-2"><span id="e004"></span>E004</td>
 <td class="instruction">LD C,$0C</td>
 <td class="comment-1" rowspan="3">Set up the screen buffer location 0C/02 using <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/0DD9.html">CL_SET</a>.</td>
@@ -303,7 +309,7 @@ Display the Golden Key timer.
 <span id="e00b"></span>
 <div class="comments">
 <div class="paragraph">
-Store *<a href="5BFF.html">TimerGoldenKey</a> in <span class="register">BC</span> so we can use <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/1A1B.html">OUT_NUM_1</a> to print it to the screen.
+Store *<a href="5BFF.html">Timer_GoldenKey</a> in <span class="register">BC</span> so we can use <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/1A1B.html">OUT_NUM_1</a> to print it to the screen.
 </div>
 </div>
 </td>
@@ -312,7 +318,7 @@ Store *<a href="5BFF.html">TimerGoldenKey</a> in <span class="register">BC</span
 <td class="asm-label"></td>
 <td class="address-1"><span id="e00b"></span>E00B</td>
 <td class="instruction">LD B,$00</td>
-<td class="comment-1" rowspan="3"><span class="register">BC</span>=*<a href="5BFF.html">TimerGoldenKey</a>.</td>
+<td class="comment-1" rowspan="3"><span class="register">BC</span>=*<a href="5BFF.html">Timer_GoldenKey</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -349,8 +355,8 @@ The ASCII space after the timer acts to clear "extra" digits when the timer tran
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e016"></span>E016</td>
-<td class="instruction">CALL <a href="E6DC.html">PrintColourCharacter</a></td>
-<td class="comment-1" rowspan="1">Call <a href="E6DC.html">PrintColourCharacter</a>.</td>
+<td class="instruction">CALL <a href="E6DC.html">Print_ColourCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="E6DC.html">Print_ColourCharacter</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -366,7 +372,7 @@ Is the Golden Key in the current room?
 <td class="asm-label"></td>
 <td class="address-1"><span id="e019"></span>E019</td>
 <td class="instruction">LD A,($5BD3)</td>
-<td class="comment-1" rowspan="4">Return if *<a href="5BD3.html">CurrentRoom</a> is not equal to *<a href="5BFC.html">GoldenKeyRoom</a>.</td>
+<td class="comment-1" rowspan="4">Return if *<a href="5BD3.html">Current_Room</a> is not equal to *<a href="5BFC.html">GoldenKey_Room</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -397,7 +403,7 @@ It is in this room, so display it.
 <td class="asm-label"></td>
 <td class="address-1"><span id="e021"></span>E021</td>
 <td class="instruction">LD BC,($5BFD)</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=*<a href="5BFD.html">PositionGoldenKey</a>.</td>
+<td class="comment-1" rowspan="1"><span class="register">BC</span>=*<a href="5BFD.html">Position_GoldenKey</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -414,7 +420,10 @@ It is in this room, so display it.
 <td class="asm-label"></td>
 <td class="address-1"><span id="e02b"></span>E02B</td>
 <td class="instruction">LD A,$10</td>
-<td class="comment-1" rowspan="4">Set INK: YELLOW (06).</td>
+<td class="comment-1" rowspan="4">Set INK to 
+
+
+YELLOW.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -441,13 +450,13 @@ It is in this room, so display it.
 <td class="asm-label"></td>
 <td class="address-1"><span id="e033"></span>E033</td>
 <td class="instruction">LD DE,$0201</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=Set the sprite width/ height (02/ 01).</td>
+<td class="comment-1" rowspan="1">Set the sprite height/ width (02/ 01).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e036"></span>E036</td>
-<td class="instruction">CALL <a href="EA93.html">PrintSprite</a></td>
-<td class="comment-1" rowspan="1">Call <a href="EA93.html">PrintSprite</a>.</td>
+<td class="instruction">CALL <a href="EA93.html">Print_Sprite</a></td>
+<td class="comment-1" rowspan="1">Call <a href="EA93.html">Print_Sprite</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -463,13 +472,13 @@ Handle player collision with the Golden Key.
 <td class="asm-label"></td>
 <td class="address-1"><span id="e039"></span>E039</td>
 <td class="instruction">LD IX,$F231</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="F231.html">TablePlayerAttributes</a>.</td>
+<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="F231.html">Table_PlayerAttributes</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e03d"></span>E03D</td>
 <td class="instruction">LD BC,($5BFD)</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=*<a href="5BFD.html">PositionGoldenKey</a>.</td>
+<td class="comment-1" rowspan="1"><span class="register">BC</span>=*<a href="5BFD.html">Position_GoldenKey</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -543,13 +552,13 @@ Hilariously, just beep at the player and restart the game. Zero fanfare!
 <td class="asm-label"></td>
 <td class="address-1"><span id="e054"></span>E054</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">BC</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Discard the return address from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e055"></span>E055</td>
-<td class="instruction">JP <a href="DEA8.html#debc">InitialiseGameStates</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="DEA8.html#debc">InitialiseGameStates</a>.</td>
+<td class="instruction">JP <a href="DEA8.html#debc">Initialise_GameStates</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="DEA8.html#debc">Initialise_GameStates</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -564,8 +573,8 @@ Next: <a href="E058.html">E058</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/57299.html">Switch to decimal</a>.</div>

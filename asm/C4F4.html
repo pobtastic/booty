@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-g">
 <table class="header">
@@ -109,16 +109,16 @@ See <a href="../graphics/rooms.html#room_10">Room #10</a>.
 <span id="c4f4"></span>
 <div class="comments">
 <div class="paragraph">
-<img alt="room-bare-10" src="../images/scr/room-bare-10.png">
+<img alt="room-bare-10" src="../images/scr/room-bare-10.png"/>
 </div>
 <div class="paragraph">
-The first seven bytes relate to the colours the room uses. See <a href="AB44.html">PopulateRoomData</a>.
+The first seven bytes relate to the colours the room uses. See <a href="AB44.html">Populate_RoomData</a>.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">DataRoom10</td>
+<td class="asm-label">Data_RoomTen</td>
 <td class="address-1"><span id="c4f4"></span>C4F4</td>
 <td class="instruction">DEFB $07</td>
 <td class="comment-1" rowspan="1">Key Colour: 
@@ -1115,7 +1115,7 @@ Lift #01.
 <td class="asm-label"></td>
 <td class="address-1"><span id="c582"></span>C582</td>
 <td class="instruction">DEFB $03,$03</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Horizontal/ vertical offset: 03/ 03.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1132,8 +1132,14 @@ Lift #01.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="c586"></span>C586</td>
-<td class="instruction">DEFB $24,$03,$01</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFB $24</td>
+<td class="comment-1" rowspan="1">UDG: <a href="F27B.html#f29b">F29B</a> (24).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c587"></span>C587</td>
+<td class="instruction">DEFB $03,$01</td>
+<td class="comment-1" rowspan="1">Sprite width/ height: 03/ 01.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1147,8 +1153,20 @@ CYAN.</td>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="c58a"></span>C58A</td>
-<td class="instruction">DEFB $13,$03,$03,$01,$00,$00</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFB $13,$03</td>
+<td class="comment-1" rowspan="1">Top limit (row/ offset): 13/ 03.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c58c"></span>C58C</td>
+<td class="instruction">DEFB $03,$01</td>
+<td class="comment-1" rowspan="1">Bottom limit (row/ offset): 03/ 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c58e"></span>C58E</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">Not used by the game.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -1170,7 +1188,7 @@ Lift #02.
 <td class="asm-label"></td>
 <td class="address-1"><span id="c592"></span>C592</td>
 <td class="instruction">DEFB $03,$03</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Horizontal/ vertical offset: 03/ 03.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1187,8 +1205,14 @@ Lift #02.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="c596"></span>C596</td>
-<td class="instruction">DEFB $24,$03,$01</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFB $24</td>
+<td class="comment-1" rowspan="1">UDG: <a href="F27B.html#f29b">F29B</a> (24).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c597"></span>C597</td>
+<td class="instruction">DEFB $03,$01</td>
+<td class="comment-1" rowspan="1">Sprite width/ height: 03/ 01.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1202,8 +1226,20 @@ CYAN.</td>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="c59a"></span>C59A</td>
-<td class="instruction">DEFB $13,$03,$03,$01,$00,$00</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFB $13,$03</td>
+<td class="comment-1" rowspan="1">Top limit (row/ offset): 13/ 03.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c59c"></span>C59C</td>
+<td class="instruction">DEFB $03,$01</td>
+<td class="comment-1" rowspan="1">Bottom limit (row/ offset): 03/ 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c59e"></span>C59E</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">Not used by the game.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1240,8 +1276,8 @@ Next: <a href="C5A2.html">C5A2</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/50420.html">Switch to decimal</a>.</div>

@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -99,7 +99,10 @@ Next: <a href="E4F1.html">E4F1</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="DEA8.html">InitialiseGame</a>.
+Used by the routine at <a href="DEA8.html">Initialise_Game</a>.
+</div>
+<div class="paragraph">
+Burns down the fuse of the current bomb. When it runs out, the bomb is replaced by five sparks.
 </div>
 </div>
 </td>
@@ -108,7 +111,7 @@ Used by the routine at <a href="DEA8.html">InitialiseGame</a>.
 <td class="asm-label">Handler_Bomb</td>
 <td class="address-2"><span id="e47a"></span>E47A</td>
 <td class="instruction">LD A,($E479)</td>
-<td class="comment-1" rowspan="3">Return if *<a href="E46F.html#e479">TableBomb_Flag</a> shows no bomb on screen.</td>
+<td class="comment-1" rowspan="3">Return if *<a href="E46F.html#e479">Table_Bomb_Flag</a> shows no bomb on screen.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -134,7 +137,7 @@ Only continue every other frame.
 <td class="asm-label">Handler_Bomb_FrameSkip</td>
 <td class="address-1"><span id="e480"></span>E480</td>
 <td class="instruction">LD A,($F341)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="F341.html">BombFrameSkip</a>.</td>
+<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="F341.html">Bomb_FrameSkip</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -146,19 +149,19 @@ Only continue every other frame.
 <td class="asm-label"></td>
 <td class="address-1"><span id="e484"></span>E484</td>
 <td class="instruction">AND %00000001</td>
-<td class="comment-1" rowspan="1">Keep *<a href="F341.html">BombFrameSkip</a> as 00 or 01.</td>
+<td class="comment-1" rowspan="1">Keep *<a href="F341.html">Bomb_FrameSkip</a> as 00 or 01.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e486"></span>E486</td>
 <td class="instruction">LD ($F341),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> back to *<a href="F341.html">BombFrameSkip</a>.</td>
+<td class="comment-1" rowspan="1">Write <span class="register">A</span> back to *<a href="F341.html">Bomb_FrameSkip</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e489"></span>E489</td>
 <td class="instruction">CP $00</td>
-<td class="comment-1" rowspan="2">Return if *<a href="F341.html">BombFrameSkip</a> is a skipped frame.</td>
+<td class="comment-1" rowspan="2">Return if *<a href="F341.html">Bomb_FrameSkip</a> is a skipped frame.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -190,7 +193,10 @@ Set up the bomb graphic.
 <td class="asm-label"></td>
 <td class="address-1"><span id="e492"></span>E492</td>
 <td class="instruction">LD A,$10</td>
-<td class="comment-1" rowspan="4">Set INK: YELLOW (06).</td>
+<td class="comment-1" rowspan="4">Set INK to 
+
+
+YELLOW.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -221,7 +227,7 @@ The fuse burning down acts as a countdown before the explosion.
 <td class="asm-label"></td>
 <td class="address-1"><span id="e498"></span>E498</td>
 <td class="instruction">LD A,($E475)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="E46F.html#e475">TableBomb_SpriteID</a>.</td>
+<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="E46F.html#e475">Table_Bomb_SpriteID</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -233,18 +239,18 @@ The fuse burning down acts as a countdown before the explosion.
 <td class="asm-label"></td>
 <td class="address-1"><span id="e49d"></span>E49D</td>
 <td class="instruction">CP $40</td>
-<td class="comment-1" rowspan="2">Jump to <a href="E47A.html#e4af">IgniteBomb</a> if the fuse has burned down.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="E47A.html#e4af">Ignite_Bomb</a> if the fuse has burned down.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e49f"></span>E49F</td>
-<td class="instruction">JR Z,<a href="E47A.html#e4af">IgniteBomb</a></td>
+<td class="instruction">JR Z,<a href="E47A.html#e4af">Ignite_Bomb</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e4a1"></span>E4A1</td>
 <td class="instruction">LD ($E475),A</td>
-<td class="comment-1" rowspan="1">Write the new fuse frame back to *<a href="E46F.html#e475">TableBomb_SpriteID</a>.</td>
+<td class="comment-1" rowspan="1">Write the new fuse frame back to *<a href="E46F.html#e475">Table_Bomb_SpriteID</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -260,7 +266,7 @@ Print the bomb on the screen.
 <td class="asm-label"></td>
 <td class="address-1"><span id="e4a4"></span>E4A4</td>
 <td class="instruction">LD BC,($E46F)</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=*<a href="E46F.html">TableBomb_Position</a>.</td>
+<td class="comment-1" rowspan="1"><span class="register">BC</span>=*<a href="E46F.html">Table_Bomb_Position</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -271,7 +277,7 @@ Print the bomb on the screen.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e4ab"></span>E4AB</td>
-<td class="instruction">CALL <a href="EA93.html">PrintSprite</a></td>
+<td class="instruction">CALL <a href="EA93.html">Print_Sprite</a></td>
 <td class="comment-1" rowspan="1">Print the bomb.</td>
 </tr>
 <tr>
@@ -291,10 +297,10 @@ The fuse has burned down; start the explosion.
 </td>
 </tr>
 <tr>
-<td class="asm-label">IgniteBomb</td>
+<td class="asm-label">Ignite_Bomb</td>
 <td class="address-2"><span id="e4af"></span>E4AF</td>
 <td class="instruction">LD BC,($E46F)</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=*<a href="E46F.html">TableBomb_Position</a>.</td>
+<td class="comment-1" rowspan="1"><span class="register">BC</span>=*<a href="E46F.html">Table_Bomb_Position</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -305,7 +311,7 @@ The fuse has burned down; start the explosion.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e4b6"></span>E4B6</td>
-<td class="instruction">CALL <a href="E787.html">PrintSpriteUpdateBuffer</a></td>
+<td class="instruction">CALL <a href="E787.html">Restore_Background</a></td>
 <td class="comment-1" rowspan="1">Erase the bomb from the room.</td>
 </tr>
 <tr>
@@ -314,7 +320,7 @@ The fuse has burned down; start the explosion.
 <td class="instruction">LD A,$00</td>
 <td class="comment-1" rowspan="3">Write 00 to: <ul class="">
 <li>*<a href="FFFD.html">SoundFlag_Bomb</a></li>
-<li>*<a href="E46F.html#e479">TableBomb_Flag</a></li>
+<li>*<a href="E46F.html#e479">Table_Bomb_Flag</a></li>
 </ul></td>
 </tr>
 <tr>
@@ -331,7 +337,7 @@ The fuse has burned down; start the explosion.
 <td class="asm-label"></td>
 <td class="address-1"><span id="e4c1"></span>E4C1</td>
 <td class="instruction">LD A,($F2DB)</td>
-<td class="comment-1" rowspan="3">Return if *<a href="F2DB.html">TableBombSparks</a> already has an explosion in progress.</td>
+<td class="comment-1" rowspan="3">Return if *<a href="F2DB.html">Table_BombSparks</a> already has an explosion in progress.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -357,7 +363,7 @@ There are 05 sparks, and each occupies 06 bytes.
 <td class="asm-label"></td>
 <td class="address-1"><span id="e4c7"></span>E4C7</td>
 <td class="instruction">LD DE,$F2DB</td>
-<td class="comment-1" rowspan="4">Copy the default sparks from <a href="F2F9.html">TableDefaultBombSparks</a> to <a href="F2DB.html">TableBombSparks</a>.</td>
+<td class="comment-1" rowspan="4">Copy the default sparks from <a href="F2F9.html">Table_DefaultBombSparks</a> to <a href="F2DB.html">Table_BombSparks</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -378,7 +384,7 @@ There are 05 sparks, and each occupies 06 bytes.
 <td class="asm-label"></td>
 <td class="address-1"><span id="e4d2"></span>E4D2</td>
 <td class="instruction">LD BC,($E46F)</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=*<a href="E46F.html">TableBomb_Position</a>.</td>
+<td class="comment-1" rowspan="1"><span class="register">BC</span>=*<a href="E46F.html">Table_Bomb_Position</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -400,7 +406,7 @@ Give every spark the bomb's starting co-ordinates.
 <td class="asm-label"></td>
 <td class="address-1"><span id="e4d7"></span>E4D7</td>
 <td class="instruction">LD IX,$F2DB</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="F2DB.html">TableBombSparks</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="F2DB.html">Table_BombSparks</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -409,7 +415,17 @@ Give every spark the bomb's starting co-ordinates.
 <td class="comment-1" rowspan="1"><span class="register">L</span>=05 (number of sparks).</td>
 </tr>
 <tr>
-<td class="asm-label">SetSparksStartingPosition</td>
+<td class="routine-comment" colspan="5">
+<span id="e4dd"></span>
+<div class="comments">
+<div class="paragraph">
+For each spark.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_SparksStartingPosition</td>
 <td class="address-2"><span id="e4dd"></span>E4DD</td>
 <td class="instruction">LD (IX+$00),C</td>
 <td class="comment-1" rowspan="1">Write the bomb column to this spark.</td>
@@ -440,8 +456,8 @@ Give every spark the bomb's starting co-ordinates.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e4e9"></span>E4E9</td>
-<td class="instruction">JR NZ,<a href="E47A.html#e4dd">SetSparksStartingPosition</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="E47A.html#e4dd">SetSparksStartingPosition</a> until every spark has a start position.</td>
+<td class="instruction">JR NZ,<a href="E47A.html#e4dd">Set_SparksStartingPosition</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="E47A.html#e4dd">Set_SparksStartingPosition</a> until every spark has a start position.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -473,8 +489,8 @@ Next: <a href="E4F1.html">E4F1</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/58490.html">Switch to decimal</a>.</div>

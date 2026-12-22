@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -99,7 +99,10 @@ Next: <a href="D8D4.html">D8D4</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="CE41.html">GoldfishGame</a>.
+Used by the routine at <a href="CE41.html">Start_GoldfishGame</a>.
+</div>
+<div class="paragraph">
+Scrolls the top third of the screen one pixel to the left. Anything which leaves the left-hand side comes back on the right.
 </div>
 </div>
 </td>
@@ -144,7 +147,7 @@ Every other frame, scroll the on-screen boats one pixel left.
 <span id="d8a8"></span>
 <div class="comments">
 <div class="paragraph">
-Walk the top third of the display: eight pixel-row groups, then eight scanlines in each group.
+Walk the top third of the display: eight pixel lines, and the eight character rows for each.
 </div>
 </div>
 </td>
@@ -153,13 +156,23 @@ Walk the top third of the display: eight pixel-row groups, then eight scanlines 
 <td class="asm-label"></td>
 <td class="address-1"><span id="d8a8"></span>D8A8</td>
 <td class="instruction">LD DE,$4000</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=4000 (top of the screen).</td>
+<td class="comment-1" rowspan="1"><span class="register">DE</span>=4000 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d8ab"></span>D8AB</td>
 <td class="instruction">LD B,$08</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=08 (pixel-row groups).</td>
+<td class="comment-1" rowspan="1"><span class="register">B</span>=08 (pixel lines).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d8ad"></span>
+<div class="comments">
+<div class="paragraph">
+For each pixel line.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">GoldfishGame_AnimateBoats_BoatLoop</td>
@@ -176,7 +189,17 @@ Walk the top third of the display: eight pixel-row groups, then eight scanlines 
 <td class="asm-label"></td>
 <td class="address-1"><span id="d8af"></span>D8AF</td>
 <td class="instruction">LD B,$08</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=08 (scanlines in this group).</td>
+<td class="comment-1" rowspan="1"><span class="register">B</span>=08 (character rows).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d8b1"></span>
+<div class="comments">
+<div class="paragraph">
+For each character row.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">GoldfishGame_AnimateBoats_CopyLoop</td>
@@ -223,6 +246,16 @@ Walk the top third of the display: eight pixel-row groups, then eight scanlines 
 <td class="comment-1" rowspan="1"><span class="register">B</span>=20 (bytes in one scanline).</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="d8bd"></span>
+<div class="comments">
+<div class="paragraph">
+For each byte across the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">GoldfishGame_AnimateBoats_ByteLoop</td>
 <td class="address-2"><span id="d8bd"></span>D8BD</td>
 <td class="instruction">POP AF</td>
@@ -264,7 +297,7 @@ Walk the top third of the display: eight pixel-row groups, then eight scanlines 
 <td class="asm-label"></td>
 <td class="address-1"><span id="d8c6"></span>D8C6</td>
 <td class="instruction">LD HL,$0020</td>
-<td class="comment-1" rowspan="3">Move <span class="register">DE</span> on to the next scanline in this character row.</td>
+<td class="comment-1" rowspan="3">Move <span class="register">DE</span> down to the same pixel line of the next character row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -303,7 +336,7 @@ Walk the top third of the display: eight pixel-row groups, then eight scanlines 
 <td class="asm-label"></td>
 <td class="address-1"><span id="d8d0"></span>D8D0</td>
 <td class="instruction">INC D</td>
-<td class="comment-1" rowspan="2">Move to the next pixel-row group and loop back to <a href="D8A2.html#d8ad">GoldfishGame_AnimateBoats_BoatLoop</a> until all 08 groups are done.</td>
+<td class="comment-1" rowspan="2">Move to the next pixel line and loop back to <a href="D8A2.html#d8ad">GoldfishGame_AnimateBoats_BoatLoop</a> until all 08 are done.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -329,8 +362,8 @@ Next: <a href="D8D4.html">D8D4</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/55458.html">Switch to decimal</a>.</div>

@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -99,22 +99,25 @@ Next: <a href="58185.html">58185</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="57000.html">InitialiseGame</a>.
+Used by the routine at <a href="57000.html">Initialise_Game</a>.
+</div>
+<div class="paragraph">
+Handles the player's movement using the Kempston joystick. In demo mode, any movement or fire ends the demo.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">PlayerControls_Kempston</td>
+<td class="asm-label">Player_Controls_Kempston</td>
 <td class="address-2"><span id="58123"></span>58123</td>
 <td class="instruction">LD IX,62001</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="62001.html">TablePlayerAttributes</a>.</td>
+<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="62001.html">Table_PlayerAttributes</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="58127"></span>58127</td>
 <td class="instruction">LD A,(23536)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="58123.html#58142">Check_PlayerControls_Kempston</a> if *<a href="23536.html">GameState</a> is not set to "Demo Mode" (3).</td>
+<td class="comment-1" rowspan="3">Jump to <a href="58123.html#58142">Check_PlayerControls_Kempston</a> if *<a href="23536.html">Game_State</a> is not set to "Demo Mode" (3).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -141,8 +144,8 @@ Used by the routine at <a href="57000.html">InitialiseGame</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="58138"></span>58138</td>
-<td class="instruction">JP NZ,<a href="60815.html">RestoreFontAndSounds</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="60815.html">RestoreFontAndSounds</a> if the result is not zero.</td>
+<td class="instruction">JP NZ,<a href="60815.html">Restore_FontAndSounds</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="60815.html">Restore_FontAndSounds</a> if the result is not zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -155,7 +158,7 @@ Used by the routine at <a href="57000.html">InitialiseGame</a>.
 <span id="58142"></span>
 <div class="comments">
 <div class="paragraph">
-The control is stored at *<a href="62274.html">KempstonControl</a> but does not appear to be referenced again outside of this routine.
+The control is stored at *<a href="62274.html">Kempston_Control</a> but does not appear to be referenced again outside of this routine.
 </div>
 </div>
 </td>
@@ -170,7 +173,7 @@ The control is stored at *<a href="62274.html">KempstonControl</a> but does not 
 <td class="asm-label"></td>
 <td class="address-1"><span id="58144"></span>58144</td>
 <td class="instruction">LD (62274),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="62274.html">KempstonControl</a>.</td>
+<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="62274.html">Kempston_Control</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -208,7 +211,7 @@ Check for "right".
 <td class="asm-label"></td>
 <td class="address-1"><span id="58152"></span>58152</td>
 <td class="instruction">LD A,(62274)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="62274.html">KempstonControl</a>.</td>
+<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="62274.html">Kempston_Control</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -219,8 +222,8 @@ Check for "right".
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="58157"></span>58157</td>
-<td class="instruction">JP NZ,<a href="60165.html">PlayerMoveRight</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="60165.html">PlayerMoveRight</a> if the result is not zero.</td>
+<td class="instruction">JP NZ,<a href="60165.html">Player_MoveRight</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="60165.html">Player_MoveRight</a> if the result is not zero.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -236,7 +239,7 @@ Check for "left".
 <td class="asm-label"></td>
 <td class="address-1"><span id="58160"></span>58160</td>
 <td class="instruction">LD A,(62274)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="62274.html">KempstonControl</a>.</td>
+<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="62274.html">Kempston_Control</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -247,8 +250,8 @@ Check for "left".
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="58165"></span>58165</td>
-<td class="instruction">JP NZ,<a href="60233.html">PlayerMoveLeft</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="60233.html">PlayerMoveLeft</a> if the result is not zero.</td>
+<td class="instruction">JP NZ,<a href="60233.html">Player_MoveLeft</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="60233.html">Player_MoveLeft</a> if the result is not zero.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -264,7 +267,7 @@ Check for "down".
 <td class="asm-label"></td>
 <td class="address-1"><span id="58168"></span>58168</td>
 <td class="instruction">LD A,(62274)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="62274.html">KempstonControl</a>.</td>
+<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="62274.html">Kempston_Control</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -292,7 +295,7 @@ Check for "up".
 <td class="asm-label"></td>
 <td class="address-1"><span id="58176"></span>58176</td>
 <td class="instruction">LD A,(62274)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="62274.html">KempstonControl</a>.</td>
+<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="62274.html">Kempston_Control</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -335,8 +338,8 @@ Next: <a href="58185.html">58185</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/E30B.html">Switch to hexadecimal</a>.</div>

@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -99,7 +99,10 @@ Next: <a href="D616.html">D616</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="CDD1.html">TitleScreen</a>, <a href="CE41.html">GoldfishGame</a>, <a href="D0E2.html">SetKempstonJoystick</a>, <a href="D10C.html">SetInterface2Joystick</a>, <a href="D188.html">SetUserDefinedKeys</a> and <a href="D20D.html">PrintUserDefinedKey</a>.
+Used by the routines at <a href="CDD1.html">Display_TitleScreen</a>, <a href="CE41.html">Start_GoldfishGame</a>, <a href="D0E2.html">Set_KempstonJoystick</a>, <a href="D10C.html">Set_Interface2Joystick</a>, <a href="D188.html">Set_UserDefinedKeys</a> and <a href="D20D.html">Print_UserDefinedKey</a>.
+</div>
+<div class="paragraph">
+Prints characters until the terminator (FF) is reached. The strings can also contain control codes, to set the colours and the print position.
 </div>
 </div>
 <table class="input">
@@ -114,7 +117,7 @@ Used by the routines at <a href="CDD1.html">TitleScreen</a>, <a href="CE41.html"
 </td>
 </tr>
 <tr>
-<td class="asm-label">PrintString</td>
+<td class="asm-label">Print_String</td>
 <td class="address-2"><span id="d60e"></span>D60E</td>
 <td class="instruction">LD A,(DE)</td>
 <td class="comment-1" rowspan="1">Fetch a character from the string data pointer.</td>
@@ -145,8 +148,8 @@ Used by the routines at <a href="CDD1.html">TitleScreen</a>, <a href="CE41.html"
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d614"></span>D614</td>
-<td class="instruction">JR <a href="D60E.html#d60e">PrintString</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="D60E.html">PrintString</a>.</td>
+<td class="instruction">JR <a href="D60E.html#d60e">Print_String</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="D60E.html">Print_String</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -161,8 +164,8 @@ Next: <a href="D616.html">D616</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/54798.html">Switch to decimal</a>.</div>

@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -99,7 +99,10 @@ Next: <a href="ED7D.html">ED7D</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="DEA8.html">InitialiseGame</a>.
+Used by the routine at <a href="DEA8.html">Initialise_Game</a>.
+</div>
+<div class="paragraph">
+Handles the player's movement using the keyboard, along with pausing the game and turning the music on or off. In demo mode, any key ends the demo.
 </div>
 </div>
 </td>
@@ -115,7 +118,7 @@ See <a href="D579.html">GoldfishGame_PlayerControls</a>.
 </td>
 </tr>
 <tr>
-<td class="asm-label">PlayerControls</td>
+<td class="asm-label">Player_Controls</td>
 <td class="address-2"><span id="ed35"></span>ED35</td>
 <td class="instruction">CALL $028E</td>
 <td class="comment-1" rowspan="1">Call <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/028E.html">KEY_SCAN</a>.</td>
@@ -124,7 +127,7 @@ See <a href="D579.html">GoldfishGame_PlayerControls</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ed38"></span>ED38</td>
 <td class="instruction">LD A,($5BF0)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="ED35.html#ed46">Check_PlayerControls</a> if *<a href="5BF0.html">GameState</a> is not demo mode.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="ED35.html#ed46">Check_PlayerControls</a> if *<a href="5BF0.html">Game_State</a> is not demo mode.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -156,8 +159,8 @@ See <a href="D579.html">GoldfishGame_PlayerControls</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ed43"></span>ED43</td>
-<td class="instruction">JP <a href="ED8F.html">RestoreFontAndSounds</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="ED8F.html">RestoreFontAndSounds</a>.</td>
+<td class="instruction">JP <a href="ED8F.html">Restore_FontAndSounds</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="ED8F.html">Restore_FontAndSounds</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -173,7 +176,7 @@ All player controls use the user-defined keys except Kempston.
 <td class="asm-label">Check_PlayerControls</td>
 <td class="address-2"><span id="ed46"></span>ED46</td>
 <td class="instruction">LD IX,$F231</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="F231.html">TablePlayerAttributes</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="F231.html">Table_PlayerAttributes</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -201,12 +204,12 @@ Check against <a href="5BEB.html">UserDefinedKeys_Left</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ed4e"></span>ED4E</td>
 <td class="instruction">CP (HL)</td>
-<td class="comment-1" rowspan="2">Jump to <a href="EB49.html">PlayerMoveLeft</a> if "left" has been pressed.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="EB49.html">Player_MoveLeft</a> if "left" has been pressed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ed4f"></span>ED4F</td>
-<td class="instruction">JP Z,<a href="EB49.html">PlayerMoveLeft</a></td>
+<td class="instruction">JP Z,<a href="EB49.html">Player_MoveLeft</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -228,12 +231,12 @@ Check against <a href="5BEB.html#5bec">UserDefinedKeys_Right</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ed53"></span>ED53</td>
 <td class="instruction">CP (HL)</td>
-<td class="comment-1" rowspan="2">Jump to <a href="EB05.html">PlayerMoveRight</a> if "right" has been pressed.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="EB05.html">Player_MoveRight</a> if "right" has been pressed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ed54"></span>ED54</td>
-<td class="instruction">JP Z,<a href="EB05.html">PlayerMoveRight</a></td>
+<td class="instruction">JP Z,<a href="EB05.html">Player_MoveRight</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -375,10 +378,20 @@ Handle the game being paused.
 <td class="comment-1" rowspan="1">Disable interrupts.</td>
 </tr>
 <tr>
-<td class="asm-label">InGamePauseLoop</td>
+<td class="routine-comment" colspan="5">
+<span id="ed6f"></span>
+<div class="comments">
+<div class="paragraph">
+Wait here until any key is pressed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Player_Controls_PauseLoop</td>
 <td class="address-2"><span id="ed6f"></span>ED6F</td>
-<td class="instruction">CALL <a href="E9D9.html">InGamePause</a></td>
-<td class="comment-1" rowspan="1">Call <a href="E9D9.html">InGamePause</a>.</td>
+<td class="instruction">CALL <a href="E9D9.html">InGame_Pause</a></td>
+<td class="comment-1" rowspan="1">Call <a href="E9D9.html">InGame_Pause</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -390,7 +403,7 @@ Handle the game being paused.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ed75"></span>ED75</td>
 <td class="instruction">LD A,E</td>
-<td class="comment-1" rowspan="3">Jump to <a href="ED35.html#ed6f">InGamePauseLoop</a> if no keys have been pressed.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="ED35.html#ed6f">Player_Controls_PauseLoop</a> if no keys have been pressed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -400,7 +413,7 @@ Handle the game being paused.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ed78"></span>ED78</td>
-<td class="instruction">JP Z,<a href="ED35.html#ed6f">InGamePauseLoop</a></td>
+<td class="instruction">JP Z,<a href="ED35.html#ed6f">Player_Controls_PauseLoop</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -427,8 +440,8 @@ Next: <a href="ED7D.html">ED7D</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/60725.html">Switch to decimal</a>.</div>

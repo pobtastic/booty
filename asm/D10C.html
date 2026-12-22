@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -99,7 +99,10 @@ Next: <a href="D16F.html">D16F</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="CDD1.html">TitleScreen</a>.
+Used by the routine at <a href="CDD1.html">Display_TitleScreen</a>.
+</div>
+<div class="paragraph">
+Asks the player to press fire, to find out which of the two joystick ports is being used. The control method isn't changed if there's no response.
 </div>
 </div>
 </td>
@@ -118,7 +121,7 @@ Ask the player to press the fire button on their joystick.
 </td>
 </tr>
 <tr>
-<td class="asm-label">SetInterface2Joystick</td>
+<td class="asm-label">Set_Interface2Joystick</td>
 <td class="address-2"><span id="d10c"></span>D10C</td>
 <td class="instruction">LD DE,$D16F</td>
 <td class="comment-1" rowspan="1"><span class="register">DE</span>=<a href="D16F.html">Messaging_PressFireButton</a>.</td>
@@ -126,8 +129,8 @@ Ask the player to press the fire button on their joystick.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d10f"></span>D10F</td>
-<td class="instruction">CALL <a href="D60E.html">PrintString</a></td>
-<td class="comment-1" rowspan="1">Call <a href="D60E.html">PrintString</a>.</td>
+<td class="instruction">CALL <a href="D60E.html">Print_String</a></td>
+<td class="comment-1" rowspan="1">Call <a href="D60E.html">Print_String</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -146,7 +149,17 @@ Pause to let the message sink in...
 <td class="comment-1" rowspan="1"><span class="register">BC</span>=03E8 (pause loops).</td>
 </tr>
 <tr>
-<td class="asm-label">SetInterface2Joystick_Loop</td>
+<td class="routine-comment" colspan="5">
+<span id="d115"></span>
+<div class="comments">
+<div class="paragraph">
+Wait for the player to press fire on either joystick.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Interface2Joystick_Loop</td>
 <td class="address-2"><span id="d115"></span>D115</td>
 <td class="instruction">PUSH BC</td>
 <td class="comment-1" rowspan="1">Stash the pause loop counter on the stack.</td>
@@ -154,8 +167,8 @@ Pause to let the message sink in...
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d116"></span>D116</td>
-<td class="instruction">CALL <a href="D3A6.html">SmallPause</a></td>
-<td class="comment-1" rowspan="1">Call <a href="D3A6.html">SmallPause</a>.</td>
+<td class="instruction">CALL <a href="D3A6.html">Small_Pause</a></td>
+<td class="comment-1" rowspan="1">Call <a href="D3A6.html">Small_Pause</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -173,7 +186,7 @@ Pause to let the message sink in...
 <td class="asm-label"></td>
 <td class="address-1"><span id="d11d"></span>D11D</td>
 <td class="instruction">LD A,E</td>
-<td class="comment-1" rowspan="3">Jump to <a href="D10C.html#d14d">SetInterface2Joystick_Left</a> if the left-hand joystick port fire button was pressed (04 == "5").</td>
+<td class="comment-1" rowspan="3">Jump to <a href="D10C.html#d14d">Set_Interface2Joystick_Left</a> if the left-hand joystick port fire button was pressed (04 == "5").</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -183,18 +196,18 @@ Pause to let the message sink in...
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d120"></span>D120</td>
-<td class="instruction">JP Z,<a href="D10C.html#d14d">SetInterface2Joystick_Left</a></td>
+<td class="instruction">JP Z,<a href="D10C.html#d14d">Set_Interface2Joystick_Left</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d123"></span>D123</td>
 <td class="instruction">CP $23</td>
-<td class="comment-1" rowspan="2">Jump to <a href="D10C.html#d135">SetInterface2Joystick_Right</a> if the right-hand joystick port fire button was pressed (23 == "0").</td>
+<td class="comment-1" rowspan="2">Jump to <a href="D10C.html#d135">Set_Interface2Joystick_Right</a> if the right-hand joystick port fire button was pressed (23 == "0").</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d125"></span>D125</td>
-<td class="instruction">JP Z,<a href="D10C.html#d135">SetInterface2Joystick_Right</a></td>
+<td class="instruction">JP Z,<a href="D10C.html#d135">Set_Interface2Joystick_Right</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -206,7 +219,7 @@ Pause to let the message sink in...
 <td class="asm-label"></td>
 <td class="address-1"><span id="d129"></span>D129</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="3">Jump to <a href="D10C.html#d115">SetInterface2Joystick_Loop</a> until the pause loop counter is zero.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="D10C.html#d115">Set_Interface2Joystick_Loop</a> until the pause loop counter is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -216,7 +229,7 @@ Pause to let the message sink in...
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d12b"></span>D12B</td>
-<td class="instruction">JR NZ,<a href="D10C.html#d115">SetInterface2Joystick_Loop</a></td>
+<td class="instruction">JR NZ,<a href="D10C.html#d115">Set_Interface2Joystick_Loop</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -256,7 +269,7 @@ Sets the user-defined keys for the right-hand Interface 2 joystick.
 </td>
 </tr>
 <tr>
-<td class="asm-label">SetInterface2Joystick_Right</td>
+<td class="asm-label">Set_Interface2Joystick_Right</td>
 <td class="address-2"><span id="d135"></span>D135</td>
 <td class="instruction">LD DE,$5BEB</td>
 <td class="comment-1" rowspan="1"><span class="register">DE</span>=<a href="5BEB.html">UserDefinedKeys_Left</a>.</td>
@@ -265,7 +278,7 @@ Sets the user-defined keys for the right-hand Interface 2 joystick.
 <td class="asm-label"></td>
 <td class="address-1"><span id="d138"></span>D138</td>
 <td class="instruction">LD HL,$D16A</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="D10C.html#d16a">Interface2KeyMap_Right</a>.</td>
+<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="D10C.html#d16a">Set_Interface2Joystick_KeyMapRight</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -283,7 +296,7 @@ Sets the user-defined keys for the right-hand Interface 2 joystick.
 <td class="asm-label"></td>
 <td class="address-1"><span id="d140"></span>D140</td>
 <td class="instruction">LD A,$1C</td>
-<td class="comment-1" rowspan="2">Write Interface 2 joystick (1C) to *<a href="5BEA.html">ControlMethod</a>.</td>
+<td class="comment-1" rowspan="2">Write Interface 2 joystick (1C) to *<a href="5BEA.html">Control_Method</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -318,7 +331,7 @@ Sets the user-defined keys for the left-hand Interface 2 joystick.
 </td>
 </tr>
 <tr>
-<td class="asm-label">SetInterface2Joystick_Left</td>
+<td class="asm-label">Set_Interface2Joystick_Left</td>
 <td class="address-2"><span id="d14d"></span>D14D</td>
 <td class="instruction">LD DE,$5BEB</td>
 <td class="comment-1" rowspan="1"><span class="register">DE</span>=<a href="5BEB.html">UserDefinedKeys_Left</a>.</td>
@@ -327,7 +340,7 @@ Sets the user-defined keys for the left-hand Interface 2 joystick.
 <td class="asm-label"></td>
 <td class="address-1"><span id="d150"></span>D150</td>
 <td class="instruction">LD HL,$D165</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="D10C.html#d165">Interface2KeyMap_Left</a>.</td>
+<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="D10C.html#d165">Set_Interface2Joystick_KeyMapLeft</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -345,7 +358,7 @@ Sets the user-defined keys for the left-hand Interface 2 joystick.
 <td class="asm-label"></td>
 <td class="address-1"><span id="d158"></span>D158</td>
 <td class="instruction">LD A,$1C</td>
-<td class="comment-1" rowspan="2">Write Interface 2 joystick (1C) to *<a href="5BEA.html">ControlMethod</a>.</td>
+<td class="comment-1" rowspan="2">Write Interface 2 joystick (1C) to *<a href="5BEA.html">Control_Method</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -380,13 +393,13 @@ The key maps for left and right Interface 2 joystick ports.
 </td>
 </tr>
 <tr>
-<td class="asm-label">Interface2KeyMap_Left</td>
+<td class="asm-label">Set_Interface2Joystick_KeyMapLeft</td>
 <td class="address-1"><span id="d165"></span>D165</td>
 <td class="instruction">DEFB $24,$1C,$0C,$14,$04</td>
 <td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
-<td class="asm-label">Interface2KeyMap_Right</td>
+<td class="asm-label">Set_Interface2Joystick_KeyMapRight</td>
 <td class="address-1"><span id="d16a"></span>D16A</td>
 <td class="instruction">DEFB $03,$0B,$1B,$13,$23</td>
 <td class="comment-1" rowspan="1"></td>
@@ -404,8 +417,8 @@ Next: <a href="D16F.html">D16F</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/53516.html">Switch to decimal</a>.</div>

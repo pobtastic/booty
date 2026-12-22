@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -99,22 +99,25 @@ Next: <a href="D60E.html">D60E</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="CD86.html">DisplayIntroductionScreen</a> and <a href="D5CF.html">MenuKeypress</a>.
+Used by the routines at <a href="CD86.html">Display_IntroductionScreen</a> and <a href="D5CF.html">Menu_Keypress</a>.
+</div>
+<div class="paragraph">
+Shows the game running with nobody playing it, jumping to a random room after a while. This ends when a key is pressed, or once enough rooms have been shown (see <a href="F340.html">Timer_DemoMode</a>).
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">DemoMode</td>
+<td class="asm-label">Start_DemoMode</td>
 <td class="address-2"><span id="d602"></span>D602</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">BC</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Discard the return address from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d603"></span>D603</td>
 <td class="instruction">LD A,$03</td>
-<td class="comment-1" rowspan="2">Write "Demo Mode" (03) to <a href="5BF0.html">GameState</a>.</td>
+<td class="comment-1" rowspan="2">Write "Demo Mode" (03) to <a href="5BF0.html">Game_State</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -124,14 +127,14 @@ Used by the routines at <a href="CD86.html">DisplayIntroductionScreen</a> and <a
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d608"></span>D608</td>
-<td class="instruction">CALL <a href="DEA8.html">InitialiseGame</a></td>
-<td class="comment-1" rowspan="1">Call <a href="DEA8.html">InitialiseGame</a>.</td>
+<td class="instruction">CALL <a href="DEA8.html">Initialise_Game</a></td>
+<td class="comment-1" rowspan="1">Call <a href="DEA8.html">Initialise_Game</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d60b"></span>D60B</td>
-<td class="instruction">JP <a href="CD86.html">DisplayIntroductionScreen</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="CD86.html">DisplayIntroductionScreen</a>.</td>
+<td class="instruction">JP <a href="CD86.html">Display_IntroductionScreen</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="CD86.html">Display_IntroductionScreen</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -146,8 +149,8 @@ Next: <a href="D60E.html">D60E</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/54786.html">Switch to decimal</a>.</div>

@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -99,22 +99,25 @@ Next: <a href="D0D4.html">D0D4</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="CD86.html">DisplayIntroductionScreen</a>.
+Used by the routine at <a href="CD86.html">Display_IntroductionScreen</a>.
+</div>
+<div class="paragraph">
+The introduction screen shimmers because every "05" byte in the image is replaced with an ever-changing value.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">AnimateTitleScreen</td>
+<td class="asm-label">Animate_TitleScreen</td>
 <td class="address-2"><span id="d0ac"></span>D0AC</td>
 <td class="instruction">LD HL,$4000</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=4000 (screen buffer destination).</td>
+<td class="comment-1" rowspan="1"><span class="register">HL</span>=4000 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d0af"></span>D0AF</td>
 <td class="instruction">LD DE,$6978</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=<a href="6978.html">IntroductionScreen</a> (source).</td>
+<td class="comment-1" rowspan="1"><span class="register">DE</span>=<a href="6978.html">Introduction_Screen</a> (source).</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -127,10 +130,10 @@ Find the next instance of "05" in the source data.
 </td>
 </tr>
 <tr>
-<td class="asm-label">AnimateTitleScreen_Loop</td>
+<td class="asm-label">Animate_TitleScreen_Loop</td>
 <td class="address-2"><span id="d0b2"></span>D0B2</td>
 <td class="instruction">LD A,(DE)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="D0AC.html#d0c7">AnimateTitleScreen_Increment</a> if *<span class="register">DE</span> is not equal to 05.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="D0AC.html#d0c7">Animate_TitleScreen_Increment</a> if *<span class="register">DE</span> is not equal to 05.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -140,13 +143,13 @@ Find the next instance of "05" in the source data.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d0b5"></span>D0B5</td>
-<td class="instruction">JR NZ,<a href="D0AC.html#d0c7">AnimateTitleScreen_Increment</a></td>
+<td class="instruction">JR NZ,<a href="D0AC.html#d0c7">Animate_TitleScreen_Increment</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d0b7"></span>D0B7</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="2">Seems to do nothing; as both <span class="register">A</span> and the flags are overwritten in the <a href="D8D4.html">UpdateAnimationCounter</a> call.</td>
+<td class="comment-1" rowspan="2">Does nothing, as both <span class="register">A</span> and the flags are overwritten in the <a href="D8D4.html">Update_AnimationCounter</a> call.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -156,8 +159,8 @@ Find the next instance of "05" in the source data.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d0ba"></span>D0BA</td>
-<td class="instruction">CALL <a href="D8D4.html">UpdateAnimationCounter</a></td>
-<td class="comment-1" rowspan="1">Call <a href="D8D4.html">UpdateAnimationCounter</a>.</td>
+<td class="instruction">CALL <a href="D8D4.html">Update_AnimationCounter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="D8D4.html">Update_AnimationCounter</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -173,12 +176,12 @@ On returning; <span class="register">A</span>=(*<a href="D86F.html">TitleScreen_
 <td class="asm-label"></td>
 <td class="address-1"><span id="d0bd"></span>D0BD</td>
 <td class="instruction">CP $80</td>
-<td class="comment-1" rowspan="2">Jump to <a href="D0AC.html#d0c4">AnimateTitleScreen_Reset</a> if <span class="register">A</span> is higher than 80.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="D0AC.html#d0c4">Animate_TitleScreen_Reset</a> if <span class="register">A</span> is 80 or higher.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d0bf"></span>D0BF</td>
-<td class="instruction">JR NC,<a href="D0AC.html#d0c4">AnimateTitleScreen_Reset</a></td>
+<td class="instruction">JR NC,<a href="D0AC.html#d0c4">Animate_TitleScreen_Reset</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -189,8 +192,8 @@ On returning; <span class="register">A</span>=(*<a href="D86F.html">TitleScreen_
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d0c2"></span>D0C2</td>
-<td class="instruction">JR <a href="D0AC.html#d0c7">AnimateTitleScreen_Increment</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="D0AC.html#d0c7">AnimateTitleScreen_Increment</a>.</td>
+<td class="instruction">JR <a href="D0AC.html#d0c7">Animate_TitleScreen_Increment</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="D0AC.html#d0c7">Animate_TitleScreen_Increment</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -203,7 +206,7 @@ This byte has finished its cycle, so reset it.
 </td>
 </tr>
 <tr>
-<td class="asm-label">AnimateTitleScreen_Reset</td>
+<td class="asm-label">Animate_TitleScreen_Reset</td>
 <td class="address-2"><span id="d0c4"></span>D0C4</td>
 <td class="instruction">LD A,$00</td>
 <td class="comment-1" rowspan="2">Reset the current byte in the screen buffer back to 00.</td>
@@ -224,7 +227,7 @@ Increment both source and destination pointers and loop back until the entire sc
 </td>
 </tr>
 <tr>
-<td class="asm-label">AnimateTitleScreen_Increment</td>
+<td class="asm-label">Animate_TitleScreen_Increment</td>
 <td class="address-2"><span id="d0c7"></span>D0C7</td>
 <td class="instruction">INC HL</td>
 <td class="comment-1" rowspan="1">Increment screen buffer pointer by one.</td>
@@ -239,7 +242,7 @@ Increment both source and destination pointers and loop back until the entire sc
 <td class="asm-label"></td>
 <td class="address-1"><span id="d0c9"></span>D0C9</td>
 <td class="instruction">LD A,H</td>
-<td class="comment-1" rowspan="3">Jump to <a href="D0AC.html#d0b2">AnimateTitleScreen_Loop</a> if <span class="register">H</span> is not equal to 58.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="D0AC.html#d0b2">Animate_TitleScreen_Loop</a> if <span class="register">H</span> is not equal to 58.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -249,13 +252,13 @@ Increment both source and destination pointers and loop back until the entire sc
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d0cc"></span>D0CC</td>
-<td class="instruction">JR NZ,<a href="D0AC.html#d0b2">AnimateTitleScreen_Loop</a></td>
+<td class="instruction">JR NZ,<a href="D0AC.html#d0b2">Animate_TitleScreen_Loop</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d0ce"></span>D0CE</td>
 <td class="instruction">LD A,L</td>
-<td class="comment-1" rowspan="3">Jump to <a href="D0AC.html#d0b2">AnimateTitleScreen_Loop</a> if <span class="register">L</span> is not equal to 00.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="D0AC.html#d0b2">Animate_TitleScreen_Loop</a> if <span class="register">L</span> is not equal to 00.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -265,7 +268,7 @@ Increment both source and destination pointers and loop back until the entire sc
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d0d1"></span>D0D1</td>
-<td class="instruction">JR NZ,<a href="D0AC.html#d0b2">AnimateTitleScreen_Loop</a></td>
+<td class="instruction">JR NZ,<a href="D0AC.html#d0b2">Animate_TitleScreen_Loop</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -296,8 +299,8 @@ Next: <a href="D0D4.html">D0D4</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/53420.html">Switch to decimal</a>.</div>

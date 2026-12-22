@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -99,13 +99,16 @@ Next: <a href="D108.html">D108</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="CDD1.html">TitleScreen</a>.
+Used by the routine at <a href="CDD1.html">Display_TitleScreen</a>.
+</div>
+<div class="paragraph">
+Asks the player to release the joystick, then selects it. Any movement or fire while waiting cancels this and goes back to the menu.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">SetKempstonJoystick</td>
+<td class="asm-label">Set_KempstonJoystick</td>
 <td class="address-2"><span id="d0e2"></span>D0E2</td>
 <td class="instruction">LD DE,$D9B6</td>
 <td class="comment-1" rowspan="1"><span class="register">DE</span>=<a href="D9B6.html">Messaging_ReleaseJoystick</a>.</td>
@@ -113,8 +116,8 @@ Used by the routine at <a href="CDD1.html">TitleScreen</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d0e5"></span>D0E5</td>
-<td class="instruction">CALL <a href="D60E.html">PrintString</a></td>
-<td class="comment-1" rowspan="1">Call <a href="D60E.html">PrintString</a>.</td>
+<td class="instruction">CALL <a href="D60E.html">Print_String</a></td>
+<td class="comment-1" rowspan="1">Call <a href="D60E.html">Print_String</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -133,7 +136,7 @@ Pause to let the message sink in...
 <td class="comment-1" rowspan="1"><span class="register">B</span>=64 (pause loops).</td>
 </tr>
 <tr>
-<td class="asm-label">SetKempstonJoystick_PauseLoop</td>
+<td class="asm-label">Set_KempstonJoystick_PauseLoop</td>
 <td class="address-2"><span id="d0ea"></span>D0EA</td>
 <td class="instruction">PUSH BC</td>
 <td class="comment-1" rowspan="1">Stash the pause loop counter on the stack.</td>
@@ -141,8 +144,8 @@ Pause to let the message sink in...
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d0eb"></span>D0EB</td>
-<td class="instruction">CALL <a href="D3A6.html">SmallPause</a></td>
-<td class="comment-1" rowspan="1">Call <a href="D3A6.html">SmallPause</a>.</td>
+<td class="instruction">CALL <a href="D3A6.html">Small_Pause</a></td>
+<td class="comment-1" rowspan="1">Call <a href="D3A6.html">Small_Pause</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -153,8 +156,8 @@ Pause to let the message sink in...
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d0ef"></span>D0EF</td>
-<td class="instruction">DJNZ <a href="D0E2.html#d0ea">SetKempstonJoystick_PauseLoop</a></td>
-<td class="comment-1" rowspan="1">Decrease the pause loop counter by one and loop back to <a href="D0E2.html#d0ea">SetKempstonJoystick_PauseLoop</a> until the counter is zero.</td>
+<td class="instruction">DJNZ <a href="D0E2.html#d0ea">Set_KempstonJoystick_PauseLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the pause loop counter by one and loop back to <a href="D0E2.html#d0ea">Set_KempstonJoystick_PauseLoop</a> until the counter is zero.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -173,7 +176,17 @@ After the above loop we loop again, this gives the player the chance to abort se
 <td class="comment-1" rowspan="1"><span class="register">BC</span>=03E8 (counter).</td>
 </tr>
 <tr>
-<td class="asm-label">SetKempstonJoystick_Read</td>
+<td class="routine-comment" colspan="5">
+<span id="d0f4"></span>
+<div class="comments">
+<div class="paragraph">
+Give the player time to release the joystick.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_KempstonJoystick_Read</td>
 <td class="address-2"><span id="d0f4"></span>D0F4</td>
 <td class="instruction">IN A,($1F)</td>
 <td class="comment-1" rowspan="1">Read from the Kempston joystick port.</td>
@@ -182,12 +195,12 @@ After the above loop we loop again, this gives the player the chance to abort se
 <td class="asm-label"></td>
 <td class="address-1"><span id="d0f6"></span>D0F6</td>
 <td class="instruction">CP $00</td>
-<td class="comment-1" rowspan="2">Jump to <a href="CDD1.html">TitleScreen</a> if any control is being pressed.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CDD1.html">Display_TitleScreen</a> if any control is being pressed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d0f8"></span>D0F8</td>
-<td class="instruction">JP NZ,<a href="CDD1.html">TitleScreen</a></td>
+<td class="instruction">JP NZ,<a href="CDD1.html">Display_TitleScreen</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -199,7 +212,7 @@ After the above loop we loop again, this gives the player the chance to abort se
 <td class="asm-label"></td>
 <td class="address-1"><span id="d0fc"></span>D0FC</td>
 <td class="instruction">LD A,B</td>
-<td class="comment-1" rowspan="3">Jump to <a href="D0E2.html#d0f4">SetKempstonJoystick_Read</a> until <span class="register">BC</span> is zero.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="D0E2.html#d0f4">Set_KempstonJoystick_Read</a> until <span class="register">BC</span> is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -209,7 +222,7 @@ After the above loop we loop again, this gives the player the chance to abort se
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d0fe"></span>D0FE</td>
-<td class="instruction">JR NZ,<a href="D0E2.html#d0f4">SetKempstonJoystick_Read</a></td>
+<td class="instruction">JR NZ,<a href="D0E2.html#d0f4">Set_KempstonJoystick_Read</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -225,7 +238,7 @@ Else, finally, set this control method.
 <td class="asm-label"></td>
 <td class="address-1"><span id="d100"></span>D100</td>
 <td class="instruction">LD A,$0C</td>
-<td class="comment-1" rowspan="2">Set Kempston joystick (0C) to *<a href="5BEA.html">ControlMethod</a>.</td>
+<td class="comment-1" rowspan="2">Set Kempston joystick (0C) to *<a href="5BEA.html">Control_Method</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -251,8 +264,8 @@ Next: <a href="D108.html">D108</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/53474.html">Switch to decimal</a>.</div>

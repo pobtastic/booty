@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -127,10 +127,10 @@ Clear the working shift buffer to blank tiles.
 </td>
 </tr>
 <tr>
-<td class="asm-label">PrintShiftedSprite</td>
+<td class="asm-label">Print_ShiftedSprite</td>
 <td class="address-2"><span id="eed7"></span>EED7</td>
 <td class="instruction">LD DE,$A0EC</td>
-<td class="comment-1" rowspan="4">Copy 80 blank tiles from <a href="A06C.html">Graphics_MaskSprite</a> to <a href="A0EC.html">Working_Shift_Buffer</a>.</td>
+<td class="comment-1" rowspan="4">Copy 80 blank bytes (10 tiles) from <a href="A06C.html">Graphics_MaskSprite</a> to <a href="A0EC.html">Working_Shift_Buffer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -271,7 +271,7 @@ Count how many bit-pairs to rotate (horizontal offset+01).
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef03"></span>EF03</td>
 <td class="instruction">LD B,(IX+$02)</td>
-<td class="comment-1" rowspan="4">Write the pixel-shift count to *<a href="F332.html">SpritePixelShift</a>.</td>
+<td class="comment-1" rowspan="4">Write the pixel-shift count to *<a href="F332.html">Sprite_PixelShift</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -380,7 +380,7 @@ Byte width of one source pixel-row, for stepping <span class="register">HL</span
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef24"></span>EF24</td>
 <td class="instruction">LD C,E</td>
-<td class="comment-1" rowspan="6">Write the source row stride to *<a href="F33C.html">SpriteShiftWidth</a>.</td>
+<td class="comment-1" rowspan="6">Write the source row stride to *<a href="F33C.html">Sprite_ShiftWidth</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -424,7 +424,7 @@ For each source column, rotate 08 pixel rows into the current and next buffer co
 </td>
 </tr>
 <tr>
-<td class="asm-label">PrintShiftedSprite_ColumnLoop</td>
+<td class="asm-label">Print_ShiftedSprite_ColumnLoop</td>
 <td class="address-2"><span id="ef35"></span>EF35</td>
 <td class="instruction">PUSH HL</td>
 <td class="comment-1" rowspan="2">Stash the source-column pointer and the remaining size on the stack.</td>
@@ -435,7 +435,17 @@ For each source column, rotate 08 pixel rows into the current and next buffer co
 <td class="instruction">PUSH DE</td>
 </tr>
 <tr>
-<td class="asm-label">PrintShiftedSprite_RowLoop</td>
+<td class="routine-comment" colspan="5">
+<span id="ef37"></span>
+<div class="comments">
+<div class="paragraph">
+For each character row in this column.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Print_ShiftedSprite_RowLoop</td>
 <td class="address-2"><span id="ef37"></span>EF37</td>
 <td class="instruction">PUSH HL</td>
 <td class="comment-1" rowspan="1">Stash the source pointer on the stack.</td>
@@ -447,7 +457,7 @@ For each source column, rotate 08 pixel rows into the current and next buffer co
 <td class="comment-1" rowspan="1"><span class="register">B</span>=08 (pixel rows).</td>
 </tr>
 <tr>
-<td class="asm-label">PrintShiftedSprite_CopyLoop</td>
+<td class="asm-label">Print_ShiftedSprite_CopyLoop</td>
 <td class="address-2"><span id="ef3a"></span>EF3A</td>
 <td class="instruction">PUSH BC</td>
 <td class="comment-1" rowspan="1">Stash the pixel-row counter on the stack.</td>
@@ -468,16 +478,16 @@ For each source column, rotate 08 pixel rows into the current and next buffer co
 <span id="ef40"></span>
 <div class="comments">
 <div class="paragraph">
-Rotate two pixels per pass into the overflow byte.
+Each pass moves two pixels out of the left of <span class="register">A</span> and into <span class="register">C</span>. Once finished, <span class="register">C</span> holds the pixels for this column and <span class="register">A</span> holds the pixels which spill over into the next one.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">PrintShiftedSprite_ShiftLoop</td>
+<td class="asm-label">Print_ShiftedSprite_ShiftLoop</td>
 <td class="address-2"><span id="ef40"></span>EF40</td>
 <td class="instruction">SLA A</td>
-<td class="comment-1" rowspan="4">Shift two pixels from the source byte into the overflow byte.</td>
+<td class="comment-1" rowspan="4">Move two pixels from <span class="register">A</span> to <span class="register">C</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -497,14 +507,14 @@ Rotate two pixels per pass into the overflow byte.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef48"></span>EF48</td>
-<td class="instruction">DJNZ <a href="EED7.html#ef40">PrintShiftedSprite_ShiftLoop</a></td>
-<td class="comment-1" rowspan="1">Decrease the shift count and loop back to <a href="EED7.html#ef40">PrintShiftedSprite_ShiftLoop</a> until the rotation is complete.</td>
+<td class="instruction">DJNZ <a href="EED7.html#ef40">Print_ShiftedSprite_ShiftLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the shift count and loop back to <a href="EED7.html#ef40">Print_ShiftedSprite_ShiftLoop</a> until the rotation is complete.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef4a"></span>EF4A</td>
 <td class="instruction">LD (IY+$00),A</td>
-<td class="comment-1" rowspan="1">Write the overflow pixels to the next column.</td>
+<td class="comment-1" rowspan="1">Write the remaining pixels to the next column.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -547,8 +557,8 @@ Rotate two pixels per pass into the overflow byte.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef5a"></span>EF5A</td>
-<td class="instruction">DJNZ <a href="EED7.html#ef3a">PrintShiftedSprite_CopyLoop</a></td>
-<td class="comment-1" rowspan="1">Decrease the pixel-row counter and loop back to <a href="EED7.html#ef3a">PrintShiftedSprite_CopyLoop</a> until all 08 rows are copied.</td>
+<td class="instruction">DJNZ <a href="EED7.html#ef3a">Print_ShiftedSprite_CopyLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the pixel-row counter and loop back to <a href="EED7.html#ef3a">Print_ShiftedSprite_CopyLoop</a> until all 08 rows are copied.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -560,7 +570,7 @@ Rotate two pixels per pass into the overflow byte.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef5d"></span>EF5D</td>
 <td class="instruction">LD BC,($F33C)</td>
-<td class="comment-1" rowspan="4">Advance it by one sprite row and loop back to <a href="EED7.html#ef37">PrintShiftedSprite_RowLoop</a> until every character row is done.</td>
+<td class="comment-1" rowspan="4">Advance it by one sprite row and loop back to <a href="EED7.html#ef37">Print_ShiftedSprite_RowLoop</a> until every character row is done.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -575,7 +585,7 @@ Rotate two pixels per pass into the overflow byte.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef63"></span>EF63</td>
-<td class="instruction">JR NZ,<a href="EED7.html#ef37">PrintShiftedSprite_RowLoop</a></td>
+<td class="instruction">JR NZ,<a href="EED7.html#ef37">Print_ShiftedSprite_RowLoop</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -609,7 +619,7 @@ Rotate two pixels per pass into the overflow byte.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef6e"></span>EF6E</td>
 <td class="instruction">ADD HL,BC</td>
-<td class="comment-1" rowspan="3">Step it on and loop back to <a href="EED7.html#ef35">PrintShiftedSprite_ColumnLoop</a> until every column is done.</td>
+<td class="comment-1" rowspan="3">Step it on and loop back to <a href="EED7.html#ef35">Print_ShiftedSprite_ColumnLoop</a> until every column is done.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -619,7 +629,7 @@ Rotate two pixels per pass into the overflow byte.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef70"></span>EF70</td>
-<td class="instruction">JR NZ,<a href="EED7.html#ef35">PrintShiftedSprite_ColumnLoop</a></td>
+<td class="instruction">JR NZ,<a href="EED7.html#ef35">Print_ShiftedSprite_ColumnLoop</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -704,7 +714,7 @@ Print one extra column or row unless the sprite is already on the last sub-cell 
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef8a"></span>EF8A</td>
 <td class="instruction">LD A,(IX+$02)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="EED7.html#ef92">PrintShiftedSprite_AdjustRow</a> if the horizontal offset is already 03.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="EED7.html#ef92">Print_ShiftedSprite_AdjustRow</a> if the horizontal offset is already 03.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -714,7 +724,7 @@ Print one extra column or row unless the sprite is already on the last sub-cell 
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef8f"></span>EF8F</td>
-<td class="instruction">JR Z,<a href="EED7.html#ef92">PrintShiftedSprite_AdjustRow</a></td>
+<td class="instruction">JR Z,<a href="EED7.html#ef92">Print_ShiftedSprite_AdjustRow</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -723,7 +733,7 @@ Print one extra column or row unless the sprite is already on the last sub-cell 
 <td class="comment-1" rowspan="1">Add one extra printed column.</td>
 </tr>
 <tr>
-<td class="asm-label">PrintShiftedSprite_AdjustRow</td>
+<td class="asm-label">Print_ShiftedSprite_AdjustRow</td>
 <td class="address-2"><span id="ef92"></span>EF92</td>
 <td class="instruction">INC D</td>
 <td class="comment-1" rowspan="1">Add one extra printed row.</td>
@@ -732,7 +742,7 @@ Print one extra column or row unless the sprite is already on the last sub-cell 
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef93"></span>EF93</td>
 <td class="instruction">LD A,D</td>
-<td class="comment-1" rowspan="2">Store the tile-to-tile character step in *<a href="F33E.html">SpriteShiftRow</a>.</td>
+<td class="comment-1" rowspan="2">Store the tile-to-tile character step in *<a href="F33E.html">Sprite_ShiftRow</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -743,7 +753,7 @@ Print one extra column or row unless the sprite is already on the last sub-cell 
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef97"></span>EF97</td>
 <td class="instruction">LD A,$03</td>
-<td class="comment-1" rowspan="3">Jump to <a href="EED7.html#ef9f">PrintShiftedSprite_LoadHeight</a> if the vertical offset is not 03.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="EED7.html#ef9f">Print_ShiftedSprite_LoadHeight</a> if the vertical offset is not 03.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -753,7 +763,7 @@ Print one extra column or row unless the sprite is already on the last sub-cell 
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ef9c"></span>EF9C</td>
-<td class="instruction">JR NZ,<a href="EED7.html#ef9f">PrintShiftedSprite_LoadHeight</a></td>
+<td class="instruction">JR NZ,<a href="EED7.html#ef9f">Print_ShiftedSprite_LoadHeight</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -762,7 +772,7 @@ Print one extra column or row unless the sprite is already on the last sub-cell 
 <td class="comment-1" rowspan="1">Keep the original printed height (no extra row).</td>
 </tr>
 <tr>
-<td class="asm-label">PrintShiftedSprite_LoadHeight</td>
+<td class="asm-label">Print_ShiftedSprite_LoadHeight</td>
 <td class="address-2"><span id="ef9f"></span>EF9F</td>
 <td class="instruction">LD B,(IX+$01)</td>
 <td class="comment-1" rowspan="2"><span class="register">BC</span>=the sprite row and column.</td>
@@ -776,7 +786,7 @@ Print one extra column or row unless the sprite is already on the last sub-cell 
 <td class="asm-label"></td>
 <td class="address-1"><span id="efa5"></span>EFA5</td>
 <td class="instruction">LD A,D</td>
-<td class="comment-1" rowspan="1">This load is unused; the next instruction overwrites <span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Does nothing, as the next instruction overwrites <span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -807,7 +817,7 @@ Print the shifted buffer row by row.
 </td>
 </tr>
 <tr>
-<td class="asm-label">PrintShiftedSprite_PrintRow</td>
+<td class="asm-label">Print_ShiftedSprite_PrintRow</td>
 <td class="address-2"><span id="efac"></span>EFAC</td>
 <td class="instruction">PUSH AF</td>
 <td class="comment-1" rowspan="3">Stash the character code, remaining size and print position on the stack.</td>
@@ -832,7 +842,7 @@ Print the shifted buffer row by row.
 <td class="asm-label"></td>
 <td class="address-1"><span id="efb0"></span>EFB0</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="3">Jump to <a href="EED7.html#efe9">PrintShiftedSprite_NextRow</a> if the print column is off the left of the screen.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="EED7.html#efe9">Print_ShiftedSprite_NextRow</a> if the print column is off the left of the screen.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -842,10 +852,20 @@ Print the shifted buffer row by row.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="efb3"></span>EFB3</td>
-<td class="instruction">JR NC,<a href="EED7.html#efe9">PrintShiftedSprite_NextRow</a></td>
+<td class="instruction">JR NC,<a href="EED7.html#efe9">Print_ShiftedSprite_NextRow</a></td>
 </tr>
 <tr>
-<td class="asm-label">PrintShiftedSprite_PrintTile</td>
+<td class="routine-comment" colspan="5">
+<span id="efb5"></span>
+<div class="comments">
+<div class="paragraph">
+The print position is on-screen, so print the rest of the row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Print_ShiftedSprite_PrintTile</td>
 <td class="address-2"><span id="efb5"></span>EFB5</td>
 <td class="instruction">PUSH DE</td>
 <td class="comment-1" rowspan="1">Stash the character code and remaining width on the stack.</td>
@@ -890,16 +910,16 @@ Set the co-ordinates of where we're going to PRINT AT.
 <td class="comment-1" rowspan="1"><span class="register">A</span>=the character code.</td>
 </tr>
 <tr>
-<td class="asm-label">PrintShiftedSprite_PrintTileLoop</td>
+<td class="asm-label">Print_ShiftedSprite_PrintTileLoop</td>
 <td class="address-2"><span id="efbd"></span>EFBD</td>
-<td class="instruction">CALL <a href="E6DC.html">PrintColourCharacter</a></td>
-<td class="comment-1" rowspan="1">Print this colour character using <a href="E6DC.html">PrintColourCharacter</a>.</td>
+<td class="instruction">CALL <a href="E6DC.html">Print_ColourCharacter</a></td>
+<td class="comment-1" rowspan="1">Print this colour character using <a href="E6DC.html">Print_ColourCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="efc0"></span>EFC0</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="3">Call <a href="EED7.html#efdc">PrintShiftedSprite_SkipColumn</a> if the print column is the right-edge column (02).</td>
+<td class="comment-1" rowspan="3">Call <a href="EED7.html#efdc">Print_ShiftedSprite_SkipColumn</a> if the print column is the right-edge column (02).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -909,7 +929,7 @@ Set the co-ordinates of where we're going to PRINT AT.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="efc3"></span>EFC3</td>
-<td class="instruction">CALL Z,<a href="EED7.html#efdc">PrintShiftedSprite_SkipColumn</a></td>
+<td class="instruction">CALL Z,<a href="EED7.html#efdc">Print_ShiftedSprite_SkipColumn</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -937,12 +957,12 @@ Set the co-ordinates of where we're going to PRINT AT.
 <td class="asm-label"></td>
 <td class="address-1"><span id="efcc"></span>EFCC</td>
 <td class="instruction">DEC E</td>
-<td class="comment-1" rowspan="2">Decrease the remaining width and loop back to <a href="EED7.html#efbd">PrintShiftedSprite_PrintTileLoop</a> until this row is done.</td>
+<td class="comment-1" rowspan="2">Decrease the remaining width and loop back to <a href="EED7.html#efbd">Print_ShiftedSprite_PrintTileLoop</a> until this row is done.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="efcd"></span>EFCD</td>
-<td class="instruction">JR NZ,<a href="EED7.html#efbd">PrintShiftedSprite_PrintTileLoop</a></td>
+<td class="instruction">JR NZ,<a href="EED7.html#efbd">Print_ShiftedSprite_PrintTileLoop</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -976,12 +996,12 @@ Set the co-ordinates of where we're going to PRINT AT.
 <td class="asm-label"></td>
 <td class="address-1"><span id="efd4"></span>EFD4</td>
 <td class="instruction">DEC D</td>
-<td class="comment-1" rowspan="2">Decrease the remaining printed height and loop back to <a href="EED7.html#efac">PrintShiftedSprite_PrintRow</a> until every row is printed.</td>
+<td class="comment-1" rowspan="2">Decrease the remaining printed height and loop back to <a href="EED7.html#efac">Print_ShiftedSprite_PrintRow</a> until every row is printed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="efd5"></span>EFD5</td>
-<td class="instruction">JR NZ,<a href="EED7.html#efac">PrintShiftedSprite_PrintRow</a></td>
+<td class="instruction">JR NZ,<a href="EED7.html#efac">Print_ShiftedSprite_PrintRow</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -994,7 +1014,7 @@ Restore the original character set and return.
 </td>
 </tr>
 <tr>
-<td class="asm-label">PrintShiftedSprite_RestoreSource</td>
+<td class="asm-label">Print_ShiftedSprite_RestoreSource</td>
 <td class="address-2"><span id="efd7"></span>EFD7</td>
 <td class="instruction">POP HL</td>
 <td class="comment-1" rowspan="1">Restore the original character set pointer from the stack.</td>
@@ -1022,7 +1042,7 @@ The print column has reached the right-hand screen edge; skip the rest of this r
 </td>
 </tr>
 <tr>
-<td class="asm-label">PrintShiftedSprite_SkipColumn</td>
+<td class="asm-label">Print_ShiftedSprite_SkipColumn</td>
 <td class="address-2"><span id="efdc"></span>EFDC</td>
 <td class="instruction">DEC E</td>
 <td class="comment-1" rowspan="5">Return if this was the last tile in the row.</td>
@@ -1051,7 +1071,7 @@ The print column has reached the right-hand screen edge; skip the rest of this r
 <td class="asm-label"></td>
 <td class="address-1"><span id="efe1"></span>EFE1</td>
 <td class="instruction">DEC E</td>
-<td class="comment-1" rowspan="5">Skip one remaining tile and loop back to <a href="EED7.html#efdc">PrintShiftedSprite_SkipColumn</a>.</td>
+<td class="comment-1" rowspan="5">Skip one remaining tile and loop back to <a href="EED7.html#efdc">Print_ShiftedSprite_SkipColumn</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1071,7 +1091,7 @@ The print column has reached the right-hand screen edge; skip the rest of this r
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="efe7"></span>EFE7</td>
-<td class="instruction">JR <a href="EED7.html#efdc">PrintShiftedSprite_SkipColumn</a></td>
+<td class="instruction">JR <a href="EED7.html#efdc">Print_ShiftedSprite_SkipColumn</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -1084,7 +1104,7 @@ The print column is off the left of the screen; skip tiles until it is back on-s
 </td>
 </tr>
 <tr>
-<td class="asm-label">PrintShiftedSprite_NextRow</td>
+<td class="asm-label">Print_ShiftedSprite_NextRow</td>
 <td class="address-2"><span id="efe9"></span>EFE9</td>
 <td class="instruction">LD A,($F33E)</td>
 <td class="comment-1" rowspan="4">Advance the character code and consume one tile.</td>
@@ -1107,8 +1127,8 @@ The print column is off the left of the screen; skip tiles until it is back on-s
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="efef"></span>EFEF</td>
-<td class="instruction">JP Z,<a href="EED7.html#effb">PrintShiftedSprite_RestoreRegisters</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="EED7.html#effb">PrintShiftedSprite_RestoreRegisters</a> if no tiles remain.</td>
+<td class="instruction">JP Z,<a href="EED7.html#effb">Print_ShiftedSprite_RestoreRegisters</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="EED7.html#effb">Print_ShiftedSprite_RestoreRegisters</a> if no tiles remain.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1120,7 +1140,7 @@ The print column is off the left of the screen; skip tiles until it is back on-s
 <td class="asm-label"></td>
 <td class="address-1"><span id="eff3"></span>EFF3</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="3">Jump to <a href="EED7.html#efe9">PrintShiftedSprite_NextRow</a> if the print column is still off the left.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="EED7.html#efe9">Print_ShiftedSprite_NextRow</a> if the print column is still off the left.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1130,13 +1150,13 @@ The print column is off the left of the screen; skip tiles until it is back on-s
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eff6"></span>EFF6</td>
-<td class="instruction">JR NC,<a href="EED7.html#efe9">PrintShiftedSprite_NextRow</a></td>
+<td class="instruction">JR NC,<a href="EED7.html#efe9">Print_ShiftedSprite_NextRow</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eff8"></span>EFF8</td>
-<td class="instruction">JP <a href="EED7.html#efb5">PrintShiftedSprite_PrintTile</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="EED7.html#efb5">PrintShiftedSprite_PrintTile</a>.</td>
+<td class="instruction">JP <a href="EED7.html#efb5">Print_ShiftedSprite_PrintTile</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="EED7.html#efb5">Print_ShiftedSprite_PrintTile</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -1149,7 +1169,7 @@ Discard the stacked print state and restore the character set.
 </td>
 </tr>
 <tr>
-<td class="asm-label">PrintShiftedSprite_RestoreRegisters</td>
+<td class="asm-label">Print_ShiftedSprite_RestoreRegisters</td>
 <td class="address-2"><span id="effb"></span>EFFB</td>
 <td class="instruction">POP BC</td>
 <td class="comment-1" rowspan="3">Discard the stacked character code, size and print position.</td>
@@ -1167,8 +1187,8 @@ Discard the stacked print state and restore the character set.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="effe"></span>EFFE</td>
-<td class="instruction">JP <a href="EED7.html#efd7">PrintShiftedSprite_RestoreSource</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="EED7.html#efd7">PrintShiftedSprite_RestoreSource</a>.</td>
+<td class="instruction">JP <a href="EED7.html#efd7">Print_ShiftedSprite_RestoreSource</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="EED7.html#efd7">Print_ShiftedSprite_RestoreSource</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -1183,8 +1203,8 @@ Next: <a href="F001.html">F001</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/61143.html">Switch to decimal</a>.</div>

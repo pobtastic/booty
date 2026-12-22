@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -99,10 +99,10 @@ Next: <a href="E581.html">E581</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="DEA8.html">InitialiseGame</a>.
+Used by the routine at <a href="DEA8.html">Initialise_Game</a>.
 </div>
 <div class="paragraph">
-Writes FF into the display file at each lift that is not on sub-row 00. Called from the game loop after <a href="E821.html">Handler_Lifts</a>.
+Writes FF into the display file at each lift which moves vertically. Called from the game loop after <a href="E821.html">Handler_Lifts</a>.
 </div>
 </div>
 </td>
@@ -111,7 +111,7 @@ Writes FF into the display file at each lift that is not on sub-row 00. Called f
 <td class="asm-label">Handler_LiftMasks</td>
 <td class="address-2"><span id="e4f1"></span>E4F1</td>
 <td class="instruction">LD IX,($5BE4)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="5BE4.html">ReferenceLifts</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at *<a href="5BE4.html">Reference_Lifts</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -209,7 +209,7 @@ Walk the lift table painting a mask under each moving lift.
 <td class="asm-label"></td>
 <td class="address-1"><span id="e517"></span>E517</td>
 <td class="instruction">DEC B</td>
-<td class="comment-1" rowspan="1">Move one row up for sub-row 00.</td>
+<td class="comment-1" rowspan="1">Move one row down for sub-row 00.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -218,10 +218,30 @@ Walk the lift table painting a mask under each moving lift.
 <td class="comment-1" rowspan="1">Call <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/0DD9.html">CL_SET</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="e51b"></span>
+<div class="comments">
+<div class="paragraph">
+Every sub-row except 01 draws its mask in one go.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Handler_LiftMasks_SetFourRows</td>
 <td class="address-2"><span id="e51b"></span>E51B</td>
 <td class="instruction">LD D,$04</td>
 <td class="comment-1" rowspan="1"><span class="register">D</span>=04 (four pixel rows of mask).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e51d"></span>
+<div class="comments">
+<div class="paragraph">
+For each pixel row of the mask.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Handler_LiftMasks_NextPixelRow</td>
@@ -290,6 +310,16 @@ Walk the lift table painting a mask under each moving lift.
 <td class="comment-1" rowspan="1">Jump to <a href="E4F1.html#e51d">Handler_LiftMasks_NextPixelRow</a> until all four rows are masked.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="e531"></span>
+<div class="comments">
+<div class="paragraph">
+This lift is finished with, so move on to the next one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Handler_LiftMasks_NextLift</td>
 <td class="address-2"><span id="e531"></span>E531</td>
 <td class="instruction">LD DE,$0010</td>
@@ -311,7 +341,7 @@ Walk the lift table painting a mask under each moving lift.
 <span id="e538"></span>
 <div class="comments">
 <div class="paragraph">
-Mask from two pixel rows further down (sub-row 02).
+Mask from four pixel rows further down (sub-row 02).
 </div>
 </div>
 </td>
@@ -366,7 +396,7 @@ Mask from two pixel rows further down (sub-row 02).
 <span id="e547"></span>
 <div class="comments">
 <div class="paragraph">
-Mask from one pixel row further down (sub-row 03).
+Mask from two pixel rows further down (sub-row 03).
 </div>
 </div>
 </td>
@@ -411,7 +441,7 @@ Mask from one pixel row further down (sub-row 03).
 <span id="e554"></span>
 <div class="comments">
 <div class="paragraph">
-Mask from three pixel rows further down (sub-row 01).
+Mask from six pixel rows further down (sub-row 01).
 </div>
 </div>
 </td>
@@ -461,6 +491,16 @@ Mask from three pixel rows further down (sub-row 01).
 <td class="address-1"><span id="e562"></span>E562</td>
 <td class="instruction">LD D,$02</td>
 <td class="comment-1" rowspan="1"><span class="register">D</span>=02 (two pixel rows of mask).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e564"></span>
+<div class="comments">
+<div class="paragraph">
+The mask crosses a character row, so draw the first half of it here.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Handler_LiftMasks_ShortRow</td>
@@ -538,7 +578,7 @@ Mask from three pixel rows further down (sub-row 01).
 <td class="asm-label"></td>
 <td class="address-1"><span id="e579"></span>E579</td>
 <td class="instruction">DEC B</td>
-<td class="comment-1" rowspan="1">Move one row up.</td>
+<td class="comment-1" rowspan="1">Move one row down.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -571,8 +611,8 @@ Next: <a href="E581.html">E581</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/58609.html">Switch to decimal</a>.</div>

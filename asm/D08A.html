@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -99,7 +99,10 @@ Next: <a href="D0AC.html">D0AC</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="CDD1.html">TitleScreen</a> and <a href="CE41.html">GoldfishGame</a>.
+Used by the routines at <a href="CDD1.html">Display_TitleScreen</a> and <a href="CE41.html">Start_GoldfishGame</a>.
+</div>
+<div class="paragraph">
+Starts either a new game, or another loop of the game after the Golden Key has been collected.
 </div>
 </div>
 </td>
@@ -109,22 +112,22 @@ Used by the routines at <a href="CDD1.html">TitleScreen</a> and <a href="CE41.ht
 <span id="d08a"></span>
 <div class="comments">
 <div class="paragraph">
-When a new game starts, the player lives have already been set to 04 in <a href="CD86.html">DisplayIntroductionScreen</a>.
+When a new game starts, the player lives have already been set to 04 in <a href="CD86.html">Display_IntroductionScreen</a>.
 </div>
 <div class="paragraph">
-*<a href="5BF0.html">GameState</a> will be set to 02 after the player has collected the golden key and the game restarts. This is how the game ensures that the lives and booty count are not reset.
+*<a href="5BF0.html">Game_State</a> will be set to 02 after the player has collected the golden key and the game restarts. This is how the game ensures that the lives and booty count are not reset.
 </div>
 <div class="paragraph">
-Game modes 01 and 02 appear to be mostly identical, however as the booty count is retained in the new game - this means the animals will continue to appear more frequently as the count checks if the number of items of booty is higher than 100. See the check at <a href="E12A.html">AnimalsEventTiming</a>.
+Game modes 01 and 02 appear to be mostly identical, however as the booty count is retained in the new game - this means the animals will continue to appear more frequently as the count checks if the number of items of booty is higher than 100. See the check at <a href="E12A.html">Animals_EventTiming</a>.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">StartGame</td>
+<td class="asm-label">Start_Game</td>
 <td class="address-2"><span id="d08a"></span>D08A</td>
 <td class="instruction">LD A,($5BF1)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="D08A.html#d099">SetNormalGame</a> if *<a href="5BF1.html">PlayerLives</a> is equal to 04.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="D08A.html#d099">Set_NormalGame</a> if *<a href="5BF1.html">Player_Lives</a> is equal to 04.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -134,14 +137,14 @@ Game modes 01 and 02 appear to be mostly identical, however as the booty count i
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d08f"></span>D08F</td>
-<td class="instruction">JR Z,<a href="D08A.html#d099">SetNormalGame</a></td>
+<td class="instruction">JR Z,<a href="D08A.html#d099">Set_NormalGame</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="d091"></span>
 <div class="comments">
 <div class="paragraph">
-Else the game has been looped already so set *GameState accordingly.
+Else the game has been looped already so set *<a href="5BF0.html">Game_State</a> accordingly.
 </div>
 </div>
 </td>
@@ -150,7 +153,7 @@ Else the game has been looped already so set *GameState accordingly.
 <td class="asm-label"></td>
 <td class="address-1"><span id="d091"></span>D091</td>
 <td class="instruction">LD A,$02</td>
-<td class="comment-1" rowspan="2">Write "Game Looped Mode" (02) to *<a href="5BF0.html">GameState</a>.</td>
+<td class="comment-1" rowspan="2">Write "Game Looped Mode" (02) to *<a href="5BF0.html">Game_State</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -160,8 +163,8 @@ Else the game has been looped already so set *GameState accordingly.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d096"></span>D096</td>
-<td class="instruction">JP <a href="D08A.html#d09e">NewGame</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="D08A.html#d09e">NewGame</a>.</td>
+<td class="instruction">JP <a href="D08A.html#d09e">Start_NewGame</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="D08A.html#d09e">Start_NewGame</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -174,10 +177,10 @@ This is a normal "new" game.
 </td>
 </tr>
 <tr>
-<td class="asm-label">SetNormalGame</td>
+<td class="asm-label">Set_NormalGame</td>
 <td class="address-2"><span id="d099"></span>D099</td>
 <td class="instruction">LD A,$01</td>
-<td class="comment-1" rowspan="2">Write "Normal Game" (01) to *<a href="5BF0.html">GameState</a>.</td>
+<td class="comment-1" rowspan="2">Write "Normal Game" (01) to *<a href="5BF0.html">Game_State</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -195,10 +198,10 @@ Initialise...
 </td>
 </tr>
 <tr>
-<td class="asm-label">NewGame</td>
+<td class="asm-label">Start_NewGame</td>
 <td class="address-2"><span id="d09e"></span>D09E</td>
-<td class="instruction">CALL <a href="DEA8.html">InitialiseGame</a></td>
-<td class="comment-1" rowspan="1">Call <a href="DEA8.html">InitialiseGame</a>.</td>
+<td class="instruction">CALL <a href="DEA8.html">Initialise_Game</a></td>
+<td class="comment-1" rowspan="1">Call <a href="DEA8.html">Initialise_Game</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -214,7 +217,7 @@ This looks as though the game might start the Goldfish Game if you reach here wi
 <td class="asm-label"></td>
 <td class="address-1"><span id="d0a1"></span>D0A1</td>
 <td class="instruction">LD A,($5BF1)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="CD86.html">DisplayIntroductionScreen</a> if *<a href="5BF1.html">PlayerLives</a> is equal to FF.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CD86.html">Display_IntroductionScreen</a> if *<a href="5BF1.html">Player_Lives</a> is equal to FF.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -224,7 +227,7 @@ This looks as though the game might start the Goldfish Game if you reach here wi
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d0a6"></span>D0A6</td>
-<td class="instruction">JP Z,<a href="CD86.html">DisplayIntroductionScreen</a></td>
+<td class="instruction">JP Z,<a href="CD86.html">Display_IntroductionScreen</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -245,8 +248,8 @@ Next: <a href="D0AC.html">D0AC</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/53386.html">Switch to decimal</a>.</div>

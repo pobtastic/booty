@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -102,7 +102,7 @@ Next: <a href="43764.html">43764</a>
 Used by the routine at <a href="43012.html">Controller_DrawRoom</a>.
 </div>
 <div class="paragraph">
-This is similar to <a href="43764.html">UnpackRoom</a> except that instead of copying a single rooms data from the room data buffers, this routine loops through ALL the rooms - copying the <a href="43990.html">default room data</a> into the room data buffers. Also, at the start of every loop - it writes the room data buffer address which is about to be processed to the <a href="47785.html">room data table</a> as both the table and the room data buffers are completely blank after the game first loads.
+This is similar to <a href="43764.html">Unpack_Room</a> except that instead of copying a single rooms data from the room data buffers, this routine loops through ALL the rooms - copying the <a href="43990.html">default room data</a> into the room data buffers. Also, at the start of every loop - it writes the room data buffer address which is about to be processed to the <a href="47785.html">room data table</a> as both the table and the room data buffers are completely blank after the game first loads.
 </div>
 <div class="paragraph">
 Note; this always occurs at the start of every game regardless, the game opens with the default positions for everything held by the defaults but as the player moves around the game and interacts with doors/ keys/ items/ etc, the buffers keep track of what's been collected, and where the pirates were when the player left the room.
@@ -121,10 +121,10 @@ When a new game begins, all the rooms are reset to their default states.
 </td>
 </tr>
 <tr>
-<td class="asm-label">UnpackAllRooms</td>
+<td class="asm-label">Unpack_AllRooms</td>
 <td class="address-2"><span id="43671"></span>43671</td>
 <td class="instruction">LD HL,47787</td>
-<td class="comment-1" rowspan="2">Store the starting room table data reference (starting at <a href="47785.html#47787">21</a>) to *<a href="47781.html">TempTableRoomDataPointer</a>.</td>
+<td class="comment-1" rowspan="2">Store the starting room table data reference (starting at <a href="47785.html#47787">21</a>) to *<a href="47781.html">Temporary_TableRoomDataPointer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -151,20 +151,20 @@ The idea here is to point to the room data, store this in the table. Then popula
 <td class="asm-label"></td>
 <td class="address-1"><span id="43680"></span>43680</td>
 <td class="instruction">LD HL,43990</td>
-<td class="comment-1" rowspan="1">Initialise the default room data (<a href="43990.html">DefaultRoomData</a>) starting pointer in <span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Initialise the default room data (<a href="43990.html">Default_RoomTwentyOne</a>) starting pointer in <span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="43683"></span>
 <div class="comments">
 <div class="paragraph">
-This part of the loop specifically deals with populating <a href="47785.html">TableRoomData</a>.
+This part of the loop specifically deals with populating <a href="47785.html">Table_RoomData</a>.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">UnpackAllRooms_Loop</td>
+<td class="asm-label">Unpack_AllRooms_Loop</td>
 <td class="address-2"><span id="43683"></span>43683</td>
 <td class="instruction">PUSH HL</td>
 <td class="comment-1" rowspan="1">Stash the default room data pointer on the stack.</td>
@@ -194,7 +194,7 @@ This part of the loop specifically deals with populating <a href="47785.html">Ta
 <td class="asm-label"></td>
 <td class="address-1"><span id="43690"></span>43690</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="2">Store the position of the next table entry to *<a href="47781.html">TempTableRoomDataPointer</a>.</td>
+<td class="comment-1" rowspan="2">Store the position of the next table entry to *<a href="47781.html">Temporary_TableRoomDataPointer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -221,7 +221,7 @@ Have we finished with everything?
 <td class="asm-label"></td>
 <td class="address-1"><span id="43695"></span>43695</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="3">If the terminator character (255) has been reached jump to <a href="43671.html#43758">SetRealStartingRoomID</a>.</td>
+<td class="comment-1" rowspan="3">If the terminator character (255) has been reached jump to <a href="43671.html#43758">Set_RealStartingRoomID</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -231,7 +231,7 @@ Have we finished with everything?
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43698"></span>43698</td>
-<td class="instruction">JP Z,<a href="43671.html#43758">SetRealStartingRoomID</a></td>
+<td class="instruction">JP Z,<a href="43671.html#43758">Set_RealStartingRoomID</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -241,7 +241,7 @@ Have we finished with everything?
 Now move onto actually copying the room data.
 </div>
 <div class="paragraph">
-Set up counters for copying data from the default state to the room buffer. The counter length relates to the length of the data for each instance of the "thing" being copied (NOT the length of the data being copied). For an example; portholes are 3 bytes of data each, so <span class="register">B</span> is 3 when calling <a href="43970.html">CopyRoomData</a>. How many portholes being copied just depends on when the loop reads a termination character (255).
+Set up counters for copying data from the default state to the room buffer. The counter length relates to the length of the data for each instance of the "thing" being copied (NOT the length of the data being copied). For an example; portholes are 3 bytes of data each, so <span class="register">B</span> is 3 when calling <a href="43970.html">Copy_RoomData</a>. How many portholes being copied just depends on when the loop reads a termination character (255).
 </div>
 </div>
 </td>
@@ -255,7 +255,7 @@ Set up counters for copying data from the default state to the room buffer. The 
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43703"></span>43703</td>
-<td class="instruction">CALL <a href="43970.html">CopyRoomData</a></td>
+<td class="instruction">CALL <a href="43970.html">Copy_RoomData</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -266,7 +266,7 @@ Set up counters for copying data from the default state to the room buffer. The 
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43708"></span>43708</td>
-<td class="instruction">CALL <a href="43970.html">CopyRoomData</a></td>
+<td class="instruction">CALL <a href="43970.html">Copy_RoomData</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -277,7 +277,7 @@ Set up counters for copying data from the default state to the room buffer. The 
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43713"></span>43713</td>
-<td class="instruction">CALL <a href="43970.html">CopyRoomData</a></td>
+<td class="instruction">CALL <a href="43970.html">Copy_RoomData</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -288,7 +288,7 @@ Set up counters for copying data from the default state to the room buffer. The 
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43718"></span>43718</td>
-<td class="instruction">CALL <a href="43970.html">CopyRoomData</a></td>
+<td class="instruction">CALL <a href="43970.html">Copy_RoomData</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -299,7 +299,7 @@ Set up counters for copying data from the default state to the room buffer. The 
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43723"></span>43723</td>
-<td class="instruction">CALL <a href="43970.html">CopyRoomData</a></td>
+<td class="instruction">CALL <a href="43970.html">Copy_RoomData</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -310,7 +310,7 @@ Set up counters for copying data from the default state to the room buffer. The 
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43728"></span>43728</td>
-<td class="instruction">CALL <a href="43970.html">CopyRoomData</a></td>
+<td class="instruction">CALL <a href="43970.html">Copy_RoomData</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -321,7 +321,7 @@ Set up counters for copying data from the default state to the room buffer. The 
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43733"></span>43733</td>
-<td class="instruction">CALL <a href="43970.html">CopyRoomData</a></td>
+<td class="instruction">CALL <a href="43970.html">Copy_RoomData</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -332,7 +332,7 @@ Set up counters for copying data from the default state to the room buffer. The 
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43738"></span>43738</td>
-<td class="instruction">CALL <a href="43970.html">CopyRoomData</a></td>
+<td class="instruction">CALL <a href="43970.html">Copy_RoomData</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -343,7 +343,7 @@ Set up counters for copying data from the default state to the room buffer. The 
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43743"></span>43743</td>
-<td class="instruction">CALL <a href="43970.html">CopyRoomData</a></td>
+<td class="instruction">CALL <a href="43970.html">Copy_RoomData</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -354,7 +354,7 @@ Set up counters for copying data from the default state to the room buffer. The 
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43748"></span>43748</td>
-<td class="instruction">CALL <a href="43970.html">CopyRoomData</a></td>
+<td class="instruction">CALL <a href="43970.html">Copy_RoomData</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -365,29 +365,29 @@ Set up counters for copying data from the default state to the room buffer. The 
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43753"></span>43753</td>
-<td class="instruction">CALL <a href="43970.html">CopyRoomData</a></td>
+<td class="instruction">CALL <a href="43970.html">Copy_RoomData</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43756"></span>43756</td>
-<td class="instruction">JR <a href="43671.html#43683">UnpackAllRooms_Loop</a></td>
-<td class="comment-1" rowspan="1">Loop back around to <a href="43671.html#43683">UnpackAllRooms_Loop</a>, the unpacking is only finished when the terminator character is read at the start.</td>
+<td class="instruction">JR <a href="43671.html#43683">Unpack_AllRooms_Loop</a></td>
+<td class="comment-1" rowspan="1">Loop back around to <a href="43671.html#43683">Unpack_AllRooms_Loop</a>, the unpacking is only finished when the terminator character is read at the start.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="43758"></span>
 <div class="comments">
 <div class="paragraph">
-The room ID of 0 just routed the code to <a href="43671.html">UnpackAllRooms</a>, there is no room 0 - so set the "real" starting room ID.
+The room ID of 0 just routed the code to <a href="43671.html">Unpack_AllRooms</a>, there is no room 0 - so set the "real" starting room ID.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">SetRealStartingRoomID</td>
+<td class="asm-label">Set_RealStartingRoomID</td>
 <td class="address-2"><span id="43758"></span>43758</td>
 <td class="instruction">LD A,1</td>
-<td class="comment-1" rowspan="2">Write 1 to *<a href="23507.html">CurrentRoom</a>.</td>
+<td class="comment-1" rowspan="2">Write 1 to *<a href="23507.html">Current_Room</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -413,8 +413,8 @@ Next: <a href="43764.html">43764</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/AA97.html">Switch to hexadecimal</a>.</div>

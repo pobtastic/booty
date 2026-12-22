@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -99,7 +99,10 @@ Next: <a href="D33E.html">D33E</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="CE41.html">GoldfishGame</a>.
+Used by the routine at <a href="CE41.html">Start_GoldfishGame</a>.
+</div>
+<div class="paragraph">
+The player uses up one unit of air every 10 frames. If the air runs out, they lose all of their fish.
 </div>
 </div>
 </td>
@@ -136,7 +139,10 @@ Only remove air every 16th frame.
 <span id="d2f8"></span>
 <div class="comments">
 <div class="paragraph">
-This entry point is used by the routines at <a href="CE41.html">GoldfishGame</a> and <a href="D05B.html">GoldfishGame_RefillOxygen</a>.
+This entry point is used by the routines at <a href="CE41.html">Start_GoldfishGame</a> and <a href="D05B.html">GoldfishGame_RefillOxygen</a>.
+</div>
+<div class="paragraph">
+Also called directly by <a href="CE41.html">Start_GoldfishGame</a> and <a href="D05B.html">GoldfishGame_RefillOxygen</a>, to redraw the air bar straight away.
 </div>
 </div>
 </td>
@@ -192,7 +198,10 @@ Set the attributes.
 <td class="asm-label"></td>
 <td class="address-1"><span id="d305"></span>D305</td>
 <td class="instruction">LD A,$10</td>
-<td class="comment-1" rowspan="4">Set INK: RED (02).</td>
+<td class="comment-1" rowspan="4">Set INK to 
+
+
+RED.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -213,7 +222,10 @@ Set the attributes.
 <td class="asm-label"></td>
 <td class="address-1"><span id="d30b"></span>D30B</td>
 <td class="instruction">LD A,$11</td>
-<td class="comment-1" rowspan="4">Set PAPER: CYAN (05).</td>
+<td class="comment-1" rowspan="4">Set PAPER to 
+
+
+CYAN.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -369,6 +381,16 @@ Print some empty space to mask off the end of the air bar.
 <td class="comment-1" rowspan="1">Return.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="d32e"></span>
+<div class="comments">
+<div class="paragraph">
+The filled and empty tiles which make up the air bar.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">UDG_AirBar</td>
 <td class="address-1"><span id="d32e"></span>D32E</td>
 <td class="instruction">DEFB $00,$00,$FF,$FF,$FF,$FF,$00,$00</td>
@@ -401,8 +423,8 @@ Next: <a href="D33E.html">D33E</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/54002.html">Switch to decimal</a>.</div>

@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -99,13 +99,16 @@ Next: <a href="57624.html">57624</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="57000.html">InitialiseGame</a> and <a href="61019.html">Handler_Doors</a>.
+Used by the routines at <a href="57000.html">Initialise_Game</a> and <a href="61019.html">Handler_Doors</a>.
+</div>
+<div class="paragraph">
+Draws the current room, then the status bar below it with the player's booty, treasure and lives.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">PrintStatusBar</td>
+<td class="asm-label">Print_StatusBar</td>
 <td class="address-2"><span id="57513"></span>57513</td>
 <td class="instruction">CALL <a href="43012.html">Controller_DrawRoom</a></td>
 <td class="comment-1" rowspan="1">Call <a href="43012.html">Controller_DrawRoom</a>.</td>
@@ -145,7 +148,10 @@ Set up the attributes.
 <td class="asm-label"></td>
 <td class="address-1"><span id="57522"></span>57522</td>
 <td class="instruction">LD A,16</td>
-<td class="comment-1" rowspan="4">Set INK: YELLOW (6).</td>
+<td class="comment-1" rowspan="4">Set INK to 
+
+
+YELLOW.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -166,7 +172,7 @@ Set up the attributes.
 <td class="asm-label"></td>
 <td class="address-1"><span id="57528"></span>57528</td>
 <td class="instruction">LD A,17</td>
-<td class="comment-1" rowspan="4">Set PAPER: *<a href="23504.html">Active_BorderColour</a>.</td>
+<td class="comment-1" rowspan="4">Set PAPER to *<a href="23504.html">Active_BorderColour</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -232,7 +238,7 @@ Print the status bar text at the bottom of the screen.
 <td class="comment-1" rowspan="1"><span class="register">DE</span>=<a href="62139.html">Messaging_GameStatusBar</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">PrintStatusBar_Loop</td>
+<td class="asm-label">Print_StatusBar_Loop</td>
 <td class="address-2"><span id="57547"></span>57547</td>
 <td class="instruction">LD A,(DE)</td>
 <td class="comment-1" rowspan="1">Fetch a character from *<span class="register">DE</span> and store it in the accumulator.</td>
@@ -246,14 +252,14 @@ Print the status bar text at the bottom of the screen.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57549"></span>57549</td>
-<td class="instruction">CALL <a href="59100.html">PrintColourCharacter</a></td>
-<td class="comment-1" rowspan="1">Call <a href="59100.html">PrintColourCharacter</a>.</td>
+<td class="instruction">CALL <a href="59100.html">Print_ColourCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="59100.html">Print_ColourCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57552"></span>57552</td>
-<td class="instruction">DJNZ <a href="57513.html#57547">PrintStatusBar_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease the string length counter by one and loop back to <a href="57513.html#57547">PrintStatusBar_Loop</a> until the string is printed.</td>
+<td class="instruction">DJNZ <a href="57513.html#57547">Print_StatusBar_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the string length counter by one and loop back to <a href="57513.html#57547">Print_StatusBar_Loop</a> until the string is printed.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -286,7 +292,7 @@ Prints the "Booty" count.
 <span id="57561"></span>
 <div class="comments">
 <div class="paragraph">
-Store *<a href="23540.html">PlayerBooty</a> in <span class="register">BC</span> so we can use <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/6683.html">OUT_NUM_1</a> to print it to the screen.
+Store *<a href="23540.html">Player_Booty</a> in <span class="register">BC</span> so we can use <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/6683.html">OUT_NUM_1</a> to print it to the screen.
 </div>
 </div>
 </td>
@@ -295,7 +301,7 @@ Store *<a href="23540.html">PlayerBooty</a> in <span class="register">BC</span> 
 <td class="asm-label"></td>
 <td class="address-1"><span id="57561"></span>57561</td>
 <td class="instruction">LD BC,(23540)</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=*<a href="23540.html">PlayerBooty</a>.</td>
+<td class="comment-1" rowspan="1"><span class="register">BC</span>=*<a href="23540.html">Player_Booty</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -334,7 +340,7 @@ Prints the "Treasure" count.
 <span id="57575"></span>
 <div class="comments">
 <div class="paragraph">
-Store *<a href="23538.html">PlayerTreasure</a> in <span class="register">BC</span> so we can use <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/6683.html">OUT_NUM_1</a> to print it to the screen.
+Store *<a href="23538.html">Player_Treasure</a> in <span class="register">BC</span> so we can use <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/6683.html">OUT_NUM_1</a> to print it to the screen.
 </div>
 </div>
 </td>
@@ -343,7 +349,7 @@ Store *<a href="23538.html">PlayerTreasure</a> in <span class="register">BC</spa
 <td class="asm-label"></td>
 <td class="address-1"><span id="57575"></span>57575</td>
 <td class="instruction">LD BC,(23538)</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=*<a href="23538.html">PlayerTreasure</a>.</td>
+<td class="comment-1" rowspan="1"><span class="register">BC</span>=*<a href="23538.html">Player_Treasure</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -354,14 +360,14 @@ Store *<a href="23538.html">PlayerTreasure</a> in <span class="register">BC</spa
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57582"></span>57582</td>
-<td class="instruction">CALL <a href="57444.html">PrintStatusBarIcons</a></td>
-<td class="comment-1" rowspan="1">Call <a href="57444.html">PrintStatusBarIcons</a>.</td>
+<td class="instruction">CALL <a href="57444.html">Print_StatusBarIcons</a></td>
+<td class="comment-1" rowspan="1">Call <a href="57444.html">Print_StatusBarIcons</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57585"></span>57585</td>
 <td class="instruction">LD A,(23538)</td>
-<td class="comment-1" rowspan="3">Return if *<a href="23538.html">PlayerTreasure</a> is not equal to 0.</td>
+<td class="comment-1" rowspan="3">Return if *<a href="23538.html">Player_Treasure</a> is not equal to 0.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -380,14 +386,20 @@ Store *<a href="23538.html">PlayerTreasure</a> in <span class="register">BC</spa
 <div class="paragraph">
 This entry point is used by the routine at <a href="58868.html">Handler_Items</a>.
 </div>
+<div class="paragraph">
+All of the treasure has been collected, so tell the player to find the Golden Key.
+</div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">PrintFindTheGoldKey</td>
+<td class="asm-label">Print_FindTheGoldKey</td>
 <td class="address-2"><span id="57591"></span>57591</td>
 <td class="instruction">LD A,16</td>
-<td class="comment-1" rowspan="4">Set INK: WHITE (7).</td>
+<td class="comment-1" rowspan="4">Set INK to 
+
+
+WHITE.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -408,7 +420,7 @@ This entry point is used by the routine at <a href="58868.html">Handler_Items</a
 <td class="asm-label"></td>
 <td class="address-1"><span id="57597"></span>57597</td>
 <td class="instruction">LD A,17</td>
-<td class="comment-1" rowspan="4">Set PAPER: *<a href="23505.html">ActiveRoom_PaperColour</a>.</td>
+<td class="comment-1" rowspan="4">Set PAPER to *<a href="23505.html">ActiveRoom_PaperColour</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -454,7 +466,7 @@ This entry point is used by the routine at <a href="58868.html">Handler_Items</a
 <td class="comment-1" rowspan="1"><span class="register">DE</span>=<a href="59068.html">Messaging_FindTheGoldKey</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">PrintFindTheGoldKey_Loop</td>
+<td class="asm-label">Print_FindTheGoldKey_Loop</td>
 <td class="address-2"><span id="57616"></span>57616</td>
 <td class="instruction">LD A,(DE)</td>
 <td class="comment-1" rowspan="1">Fetch a character from *<span class="register">DE</span> and store it in the accumulator.</td>
@@ -462,8 +474,8 @@ This entry point is used by the routine at <a href="58868.html">Handler_Items</a
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57617"></span>57617</td>
-<td class="instruction">CALL <a href="59100.html">PrintColourCharacter</a></td>
-<td class="comment-1" rowspan="1">Call <a href="59100.html">PrintColourCharacter</a>.</td>
+<td class="instruction">CALL <a href="59100.html">Print_ColourCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="59100.html">Print_ColourCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -474,8 +486,8 @@ This entry point is used by the routine at <a href="58868.html">Handler_Items</a
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57621"></span>57621</td>
-<td class="instruction">DJNZ <a href="57513.html#57616">PrintFindTheGoldKey_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease the string length counter by one and loop back to <a href="57513.html#57616">PrintFindTheGoldKey_Loop</a> until the string is printed.</td>
+<td class="instruction">DJNZ <a href="57513.html#57616">Print_FindTheGoldKey_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the string length counter by one and loop back to <a href="57513.html#57616">Print_FindTheGoldKey_Loop</a> until the string is printed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -496,8 +508,8 @@ Next: <a href="57624.html">57624</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/E0A9.html">Switch to hexadecimal</a>.</div>

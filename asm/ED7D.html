@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -99,7 +99,7 @@ Next: <a href="ED8F.html">ED8F</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="ED35.html">PlayerControls</a>.
+Used by the routine at <a href="ED35.html">Player_Controls</a>.
 </div>
 </div>
 </td>
@@ -109,7 +109,7 @@ Used by the routine at <a href="ED35.html">PlayerControls</a>.
 <span id="ed7d"></span>
 <div class="comments">
 <div class="paragraph">
-A clone in functionality of <a href="D5B0.html">ToggleMusic</a>, just the check is the opposite way round and we return instead of jumping.
+A clone in functionality of <a href="D5B0.html">Toggle_Music</a>, just the check is the opposite way round and we return instead of jumping.
 </div>
 </div>
 </td>
@@ -118,7 +118,7 @@ A clone in functionality of <a href="D5B0.html">ToggleMusic</a>, just the check 
 <td class="asm-label">InGame_ToggleMusic</td>
 <td class="address-2"><span id="ed7d"></span>ED7D</td>
 <td class="instruction">LD A,($FFF8)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="ED7D.html#ed8a">ToggleMusicOff</a> if *<a href="FFF8.html">MusicOnOff</a> is equal to 01.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="ED7D.html#ed8a">InGame_ToggleMusic_Off</a> if *<a href="FFF8.html">Music_OnOff</a> is equal to 01.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -128,13 +128,13 @@ A clone in functionality of <a href="D5B0.html">ToggleMusic</a>, just the check 
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ed82"></span>ED82</td>
-<td class="instruction">JR Z,<a href="ED7D.html#ed8a">ToggleMusicOff</a></td>
+<td class="instruction">JR Z,<a href="ED7D.html#ed8a">InGame_ToggleMusic_Off</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ed84"></span>ED84</td>
 <td class="instruction">LD A,$01</td>
-<td class="comment-1" rowspan="2">Write ON (01) to *<a href="FFF8.html">MusicOnOff</a>.</td>
+<td class="comment-1" rowspan="2">Write ON (01) to *<a href="FFF8.html">Music_OnOff</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -148,10 +148,20 @@ A clone in functionality of <a href="D5B0.html">ToggleMusic</a>, just the check 
 <td class="comment-1" rowspan="1">Return.</td>
 </tr>
 <tr>
-<td class="asm-label">ToggleMusicOff</td>
+<td class="routine-comment" colspan="5">
+<span id="ed8a"></span>
+<div class="comments">
+<div class="paragraph">
+The music is on, so turn it off.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">InGame_ToggleMusic_Off</td>
 <td class="address-2"><span id="ed8a"></span>ED8A</td>
 <td class="instruction">XOR A</td>
-<td class="comment-1" rowspan="2">Write OFF (00) to *<a href="FFF8.html">MusicOnOff</a>.</td>
+<td class="comment-1" rowspan="2">Write OFF (00) to *<a href="FFF8.html">Music_OnOff</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -177,8 +187,8 @@ Next: <a href="ED8F.html">ED8F</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/60797.html">Switch to decimal</a>.</div>

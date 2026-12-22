@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-g">
 <table class="header">
@@ -98,35 +98,38 @@ Next: <a href="F245.html">F245</a>
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+The position, movement, sprite and action details of the player. Reset from <a href="F245.html">Table_DefaultPlayerAttributes</a> by <a href="DEA8.html">Initialise_Game</a>.
+</div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">TablePlayerAttributes</td>
+<td class="asm-label">Table_PlayerAttributes</td>
 <td class="address-1"><span id="f231"></span>F231</td>
 <td class="instruction">DEFB $00</td>
 <td class="comment-1" rowspan="1">Horizontal co-ordinate (21-04).</td>
 </tr>
 <tr>
-<td class="asm-label">PlayerVerticalCoordinate</td>
+<td class="asm-label">Player_VerticalCoordinate</td>
 <td class="address-1"><span id="f232"></span>F232</td>
 <td class="instruction">DEFB $00</td>
 <td class="comment-1" rowspan="1">Vertical co-ordinate (15-06).</td>
 </tr>
 <tr>
-<td class="asm-label">PlayerHorizontalPosition</td>
+<td class="asm-label">Player_HorizontalPosition</td>
 <td class="address-1"><span id="f233"></span>F233</td>
 <td class="instruction">DEFB $00</td>
 <td class="comment-1" rowspan="1">Horizontal position in character block (00-03).</td>
 </tr>
 <tr>
-<td class="asm-label">PlayerVerticalPosition</td>
+<td class="asm-label">Player_VerticalPosition</td>
 <td class="address-1"><span id="f234"></span>F234</td>
 <td class="instruction">DEFB $00</td>
 <td class="comment-1" rowspan="1">Vertical position in character block (00-03).</td>
 </tr>
 <tr>
-<td class="asm-label">PlayerHorizontalMovement</td>
+<td class="asm-label">Player_HorizontalMovement</td>
 <td class="address-1"><span id="f235"></span>F235</td>
 <td class="instruction">DEFB $00</td>
 <td class="comment-1" rowspan="1">Horizontal movement indicator: <table class="default">
@@ -149,7 +152,7 @@ Next: <a href="F245.html">F245</a>
 </table></td>
 </tr>
 <tr>
-<td class="asm-label">PlayerVerticalMovement</td>
+<td class="asm-label">Player_VerticalMovement</td>
 <td class="address-1"><span id="f236"></span>F236</td>
 <td class="instruction">DEFB $00</td>
 <td class="comment-1" rowspan="1">Vertical movement indicator: <table class="default">
@@ -172,7 +175,7 @@ Next: <a href="F245.html">F245</a>
 </table></td>
 </tr>
 <tr>
-<td class="asm-label">PlayerSpriteID</td>
+<td class="asm-label">Player_SpriteID</td>
 <td class="address-1"><span id="f237"></span>F237</td>
 <td class="instruction">DEFB $00</td>
 <td class="comment-1" rowspan="1">Sprite frame ID: <table class="default">
@@ -262,7 +265,10 @@ Next: <a href="F245.html">F245</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="f23a"></span>F23A</td>
 <td class="instruction">DEFB $00</td>
-<td class="comment-1" rowspan="1">Sprite attribute: CYAN (05).</td>
+<td class="comment-1" rowspan="1">Sprite attribute: 
+
+
+CYAN.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -289,7 +295,7 @@ Next: <a href="F245.html">F245</a>
 <td class="comment-1" rowspan="1">Previous horizontal co-ordinate</td>
 </tr>
 <tr>
-<td class="asm-label">PlayerPreviousVerticalCoordinate</td>
+<td class="asm-label">Player_PreviousVerticalCoordinate</td>
 <td class="address-1"><span id="f23f"></span>F23F</td>
 <td class="instruction">DEFB $00</td>
 <td class="comment-1" rowspan="1">Previous vertical co-ordinate</td>
@@ -301,13 +307,13 @@ Next: <a href="F245.html">F245</a>
 <td class="comment-1" rowspan="1">Previous vertical offset</td>
 </tr>
 <tr>
-<td class="asm-label">PlayerKeyHeld</td>
+<td class="asm-label">Player_KeyHeld</td>
 <td class="address-1"><span id="f241"></span>F241</td>
 <td class="instruction">DEFB $00</td>
 <td class="comment-1" rowspan="1">Key (in possession).</td>
 </tr>
 <tr>
-<td class="asm-label">PlayerActionState</td>
+<td class="asm-label">Player_ActionState</td>
 <td class="address-1"><span id="f242"></span>F242</td>
 <td class="instruction">DEFB $00</td>
 <td class="comment-1" rowspan="1">Action state: <table class="default">
@@ -338,13 +344,13 @@ Next: <a href="F245.html">F245</a>
 </table></td>
 </tr>
 <tr>
-<td class="asm-label">PlayerLadderBoundUpper</td>
+<td class="asm-label">Player_LadderBoundUpper</td>
 <td class="address-1"><span id="f243"></span>F243</td>
 <td class="instruction">DEFB $00</td>
 <td class="comment-1" rowspan="1">Upper ladder bound.</td>
 </tr>
 <tr>
-<td class="asm-label">PlayerLadderBoundLower</td>
+<td class="asm-label">Player_LadderBoundLower</td>
 <td class="address-1"><span id="f244"></span>F244</td>
 <td class="instruction">DEFB $00</td>
 <td class="comment-1" rowspan="1">Lower ladder bound.</td>
@@ -362,8 +368,8 @@ Next: <a href="F245.html">F245</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/62001.html">Switch to decimal</a>.</div>

@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -99,10 +99,10 @@ Next: <a href="D3A6.html">D3A6</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="CE41.html">GoldfishGame</a>, <a href="D460.html">GoldfishGame_PrintSprite</a>, <a href="D647.html">GoldfishGame_PrintShiftedSprite</a> and <a href="D8E2.html">GoldfishGame_AnimateSand</a>.
+Used by the routines at <a href="CE41.html">Start_GoldfishGame</a>, <a href="D460.html">GoldfishGame_PrintSprite</a>, <a href="D647.html">GoldfishGame_PrintShiftedSprite</a> and <a href="D8E2.html">GoldfishGame_AnimateSand</a>.
 </div>
 <div class="paragraph">
-Prints one colour UDG at the current screen position. Identical clone of <a href="E6DC.html">PrintColourCharacter</a>; the non-colour version is <a href="A817.html">PrintUDG</a>.
+Prints one colour UDG at the current screen position. Identical clone of <a href="E6DC.html">Print_ColourCharacter</a>; the non-colour version is <a href="A817.html">Print_UDG</a>.
 </div>
 </div>
 <table class="input">
@@ -222,7 +222,7 @@ Copy the eight pixel rows into the screen buffer.
 <td class="comment-1" rowspan="1"><span class="register">B'</span>=08.</td>
 </tr>
 <tr>
-<td class="asm-label">PrintColourUDG_Loop</td>
+<td class="asm-label">Print_ColourUDG_Loop</td>
 <td class="address-2"><span id="d373"></span>D373</td>
 <td class="instruction">LD A,(HL)</td>
 <td class="comment-1" rowspan="4">Copy one pixel row and move down one screen line.</td>
@@ -245,8 +245,8 @@ Copy the eight pixel rows into the screen buffer.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d377"></span>D377</td>
-<td class="instruction">DJNZ <a href="D353.html#d373">PrintColourUDG_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease the row counter and loop back to <a href="D353.html#d373">PrintColourUDG_Loop</a> until all 08 rows are written.</td>
+<td class="instruction">DJNZ <a href="D353.html#d373">Print_ColourUDG_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the row counter and loop back to <a href="D353.html#d373">Print_ColourUDG_Loop</a> until all 08 rows are written.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -268,7 +268,7 @@ Write *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/he
 <td class="asm-label"></td>
 <td class="address-1"><span id="d37d"></span>D37D</td>
 <td class="instruction">LD HL,$5800</td>
-<td class="comment-1" rowspan="1"><span class="register">HL'</span>=5800.</td>
+<td class="comment-1" rowspan="1"><span class="register">HL'</span>=5800 (attribute buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -405,8 +405,8 @@ Next: <a href="D3A6.html">D3A6</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/54099.html">Switch to decimal</a>.</div>

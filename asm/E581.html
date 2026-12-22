@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -99,7 +99,10 @@ Next: <a href="E5F4.html">E5F4</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="DEA8.html">InitialiseGame</a>.
+Used by the routine at <a href="DEA8.html">Initialise_Game</a>.
+</div>
+<div class="paragraph">
+Some floors keep appearing and disappearing. Each one has its own timers, for how long it stays visible and how long it stays hidden.
 </div>
 </div>
 </td>
@@ -108,7 +111,7 @@ Used by the routine at <a href="DEA8.html">InitialiseGame</a>.
 <td class="asm-label">Handler_DisappearingFloors</td>
 <td class="address-2"><span id="e581"></span>E581</td>
 <td class="instruction">LD IX,($5BE6)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at *<a href="5BE6.html">ReferenceDisappearingFloors</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at *<a href="5BE6.html">Reference_DisappearingFloors</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -161,8 +164,8 @@ Bit 7 of the width byte holds whether the floor is visible.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e590"></span>E590</td>
-<td class="instruction">JP Z,<a href="E581.html#e5c5">DisplayFloor</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="E581.html#e5c5">DisplayFloor</a> if the floor is currently visible.</td>
+<td class="instruction">JP Z,<a href="E581.html#e5c5">Display_Floor</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="E581.html#e5c5">Display_Floor</a> if the floor is currently visible.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -205,7 +208,7 @@ Stay hidden until the disappeared-timer count elapses.
 <td class="asm-label"></td>
 <td class="address-1"><span id="e59c"></span>E59C</td>
 <td class="instruction">LD A,(IX+$04)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="E581.html#e5b0">PrintDisappearedFloor</a> if the hidden timer has not elapsed.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="E581.html#e5b0">Print_DisappearedFloor</a> if the hidden timer has not elapsed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -215,7 +218,7 @@ Stay hidden until the disappeared-timer count elapses.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e5a2"></span>E5A2</td>
-<td class="instruction">JR NZ,<a href="E581.html#e5b0">PrintDisappearedFloor</a></td>
+<td class="instruction">JR NZ,<a href="E581.html#e5b0">Print_DisappearedFloor</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -256,13 +259,13 @@ Time to bring the floor back.
 <span id="e5b0"></span>
 <div class="comments">
 <div class="paragraph">
-Print blank tiles where the floor should be. The visible path at <a href="E581.html#e5dc">PrintVisibleFloor</a> also updates the room buffer.
+Print blank tiles where the floor should be. The room buffer still holds the floor, so <a href="E581.html#e5dc">Print_VisibleFloor</a> can draw it again later.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">PrintDisappearedFloor</td>
+<td class="asm-label">Print_DisappearedFloor</td>
 <td class="address-2"><span id="e5b0"></span>E5B0</td>
 <td class="instruction">LD C,(IX+$00)</td>
 <td class="comment-1" rowspan="1"><span class="register">C</span>=the floor's horizontal co-ordinate.</td>
@@ -316,14 +319,14 @@ Bits 0-6 hold the floor width.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e5c0"></span>E5C0</td>
-<td class="instruction">CALL <a href="EA93.html">PrintSprite</a></td>
+<td class="instruction">CALL <a href="EA93.html">Print_Sprite</a></td>
 <td class="comment-1" rowspan="1">Print the empty floor space.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e5c3"></span>E5C3</td>
-<td class="instruction">JR <a href="E581.html#e5ed">DisappearingFloors_Next</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="E581.html#e5ed">DisappearingFloors_Next</a>.</td>
+<td class="instruction">JR <a href="E581.html#e5ed">Handler_DisappearingFloors_Next</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="E581.html#e5ed">Handler_DisappearingFloors_Next</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -336,7 +339,7 @@ The floor is visible; count down until it should vanish.
 </td>
 </tr>
 <tr>
-<td class="asm-label">DisplayFloor</td>
+<td class="asm-label">Display_Floor</td>
 <td class="address-2"><span id="e5c5"></span>E5C5</td>
 <td class="instruction">LD A,(IX+$03)</td>
 <td class="comment-1" rowspan="1">Fetch how long this floor stays visible.</td>
@@ -351,12 +354,12 @@ The floor is visible; count down until it should vanish.
 <td class="asm-label"></td>
 <td class="address-1"><span id="e5cb"></span>E5CB</td>
 <td class="instruction">CP (IX+$05)</td>
-<td class="comment-1" rowspan="2">Jump to <a href="E581.html#e5dc">PrintVisibleFloor</a> if the visible timer has not elapsed.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="E581.html#e5dc">Print_VisibleFloor</a> if the visible timer has not elapsed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e5ce"></span>E5CE</td>
-<td class="instruction">JR NZ,<a href="E581.html#e5dc">PrintVisibleFloor</a></td>
+<td class="instruction">JR NZ,<a href="E581.html#e5dc">Print_VisibleFloor</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -397,13 +400,13 @@ Time to hide the floor.
 <span id="e5dc"></span>
 <div class="comments">
 <div class="paragraph">
-Draw the floor and update the room buffer.
+Draw the floor from the room buffer.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">PrintVisibleFloor</td>
+<td class="asm-label">Print_VisibleFloor</td>
 <td class="address-2"><span id="e5dc"></span>E5DC</td>
 <td class="instruction">LD C,(IX+$00)</td>
 <td class="comment-1" rowspan="1"><span class="register">C</span>=the floor's horizontal co-ordinate.</td>
@@ -451,8 +454,8 @@ Bits 0-6 hold the floor width.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e5ea"></span>E5EA</td>
-<td class="instruction">CALL <a href="E787.html">PrintSpriteUpdateBuffer</a></td>
-<td class="comment-1" rowspan="1">Print the floor and update the room buffer.</td>
+<td class="instruction">CALL <a href="E787.html">Restore_Background</a></td>
+<td class="comment-1" rowspan="1">Draw the floor from the room buffer.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -465,7 +468,7 @@ Move onto the next disappearing floor.
 </td>
 </tr>
 <tr>
-<td class="asm-label">DisappearingFloors_Next</td>
+<td class="asm-label">Handler_DisappearingFloors_Next</td>
 <td class="address-2"><span id="e5ed"></span>E5ED</td>
 <td class="instruction">LD DE,$0006</td>
 <td class="comment-1" rowspan="2">Move <span class="register">IX</span> on to the next six-byte floor entry.</td>
@@ -494,8 +497,8 @@ Next: <a href="E5F4.html">E5F4</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/58753.html">Switch to decimal</a>.</div>

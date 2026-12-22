@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -93,13 +93,16 @@ Next: <a href="F8C0.html">F8C0</a>
 </td>
 </tr>
 </table>
-<div class="description">F8AF: Bomb Timer</div>
+<div class="description">F8AF: Get ROM Noise Byte</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
 Used by the routine at <a href="F618.html">SoundGenerator_WhiteNoise</a>.
+</div>
+<div class="paragraph">
+Steps through the ZX Spectrum ROM one byte at a time, which gives values random enough to make noise from.
 </div>
 </div>
 <table class="output">
@@ -114,10 +117,10 @@ Used by the routine at <a href="F618.html">SoundGenerator_WhiteNoise</a>.
 </td>
 </tr>
 <tr>
-<td class="asm-label">BombTimer</td>
+<td class="asm-label">Get_RomNoiseByte</td>
 <td class="address-2"><span id="f8af"></span>F8AF</td>
 <td class="instruction">LD HL,($FE86)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="FE86.html">BombHelper</a>.</td>
+<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="FE86.html">Pointer_RomNoiseByte</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -129,7 +132,7 @@ Used by the routine at <a href="F618.html">SoundGenerator_WhiteNoise</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="f8b3"></span>F8B3</td>
 <td class="instruction">LD A,H</td>
-<td class="comment-1" rowspan="3">Jump to <a href="F8AF.html#f8bb">BombTimer_Update</a> if <span class="register">H</span> is not equal to 20.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="F8AF.html#f8bb">Get_RomNoiseByte_Update</a> if <span class="register">H</span> is not equal to 20.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -139,7 +142,7 @@ Used by the routine at <a href="F618.html">SoundGenerator_WhiteNoise</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="f8b6"></span>F8B6</td>
-<td class="instruction">JR NZ,<a href="F8AF.html#f8bb">BombTimer_Update</a></td>
+<td class="instruction">JR NZ,<a href="F8AF.html#f8bb">Get_RomNoiseByte_Update</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -148,10 +151,10 @@ Used by the routine at <a href="F618.html">SoundGenerator_WhiteNoise</a>.
 <td class="comment-1" rowspan="1">Reset <span class="register">HL</span> back to 0000.</td>
 </tr>
 <tr>
-<td class="asm-label">BombTimer_Update</td>
+<td class="asm-label">Get_RomNoiseByte_Update</td>
 <td class="address-2"><span id="f8bb"></span>F8BB</td>
 <td class="instruction">LD ($FE86),HL</td>
-<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="FE86.html">BombHelper</a>.</td>
+<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="FE86.html">Pointer_RomNoiseByte</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -178,8 +181,8 @@ Next: <a href="F8C0.html">F8C0</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/63663.html">Switch to decimal</a>.</div>

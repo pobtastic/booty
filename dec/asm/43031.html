@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -99,10 +99,10 @@ Next: <a href="43071.html">43071</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="43183.html">PrintSpriteTiles</a> and <a href="43264.html">DrawRoom</a>.
+Used by the routines at <a href="43183.html">Print_SpriteTiles</a> and <a href="43264.html">Draw_Room</a>.
 </div>
 <div class="paragraph">
-Prints one UDG at the current screen position, without writing an attribute. The colour versions are <a href="59100.html">PrintColourCharacter</a> and <a href="54099.html">GoldfishGame_PrintColourUDG</a>.
+Prints one UDG at the current screen position, without writing an attribute. The colour versions are <a href="59100.html">Print_ColourCharacter</a> and <a href="54099.html">GoldfishGame_PrintColourUDG</a>.
 </div>
 </div>
 <table class="input">
@@ -127,7 +127,7 @@ Point <span class="register">HL'</span> at this character's pixels and <span cla
 </td>
 </tr>
 <tr>
-<td class="asm-label">PrintUDG</td>
+<td class="asm-label">Print_UDG</td>
 <td class="address-2"><span id="43031"></span>43031</td>
 <td class="instruction">EXX</td>
 <td class="comment-1" rowspan="1">Switch to the shadow registers.</td>
@@ -222,7 +222,17 @@ Copy the eight pixel rows into the screen buffer.
 <td class="comment-1" rowspan="1"><span class="register">B'</span>=8.</td>
 </tr>
 <tr>
-<td class="asm-label">PrintUDG_Loop</td>
+<td class="routine-comment" colspan="5">
+<span id="43063"></span>
+<div class="comments">
+<div class="paragraph">
+For each pixel row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Print_UDG_Loop</td>
 <td class="address-2"><span id="43063"></span>43063</td>
 <td class="instruction">LD A,(HL)</td>
 <td class="comment-1" rowspan="4">Copy one pixel row and move down one screen line.</td>
@@ -245,8 +255,8 @@ Copy the eight pixel rows into the screen buffer.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43067"></span>43067</td>
-<td class="instruction">DJNZ <a href="43031.html#43063">PrintUDG_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease the row counter and loop back to <a href="43031.html#43063">PrintUDG_Loop</a> until all 8 rows are written.</td>
+<td class="instruction">DJNZ <a href="43031.html#43063">Print_UDG_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the row counter and loop back to <a href="43031.html#43063">Print_UDG_Loop</a> until all 8 rows are written.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -273,8 +283,8 @@ Next: <a href="43071.html">43071</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/A817.html">Switch to hexadecimal</a>.</div>

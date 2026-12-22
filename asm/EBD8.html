@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -99,7 +99,7 @@ Next: <a href="ED35.html">ED35</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="DEA8.html">InitialiseGame</a>.
+Used by the routine at <a href="DEA8.html">Initialise_Game</a>.
 </div>
 <div class="paragraph">
 Walks the player, tests the floor under their feet, unlocks matching doors, and starts a fall if they step off.
@@ -111,13 +111,16 @@ Walks the player, tests the floor under their feet, unlocks matching doors, and 
 <td class="asm-label">Handler_Player</td>
 <td class="address-2"><span id="ebd8"></span>EBD8</td>
 <td class="instruction">LD IX,$F231</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="F231.html">TablePlayerAttributes</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="F231.html">Table_PlayerAttributes</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ebdc"></span>EBDC</td>
 <td class="instruction">LD A,$10</td>
-<td class="comment-1" rowspan="4">Set INK: CYAN (05).</td>
+<td class="comment-1" rowspan="4">Set INK to 
+
+
+CYAN.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -138,7 +141,7 @@ Walks the player, tests the floor under their feet, unlocks matching doors, and 
 <td class="asm-label"></td>
 <td class="address-1"><span id="ebe2"></span>EBE2</td>
 <td class="instruction">XOR A</td>
-<td class="comment-1" rowspan="2">Clear *<a href="F32F.html">PlayerWalkReady</a> for this frame.</td>
+<td class="comment-1" rowspan="2">Clear *<a href="F32F.html">Player_WalkReady</a> for this frame.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -159,7 +162,7 @@ Skip the floor test while on a lift, on a ladder, or moving vertically.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ebe6"></span>EBE6</td>
 <td class="instruction">LD A,($E820)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="EBD8.html#ec49">Handler_Player_OnFloor</a> if *<a href="E820.html">FlagLiftCollision</a> shows a lift overlap.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="EBD8.html#ec49">Handler_Player_OnFloor</a> if *<a href="E820.html">Flag_LiftCollision</a> shows a lift overlap.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -175,7 +178,7 @@ Skip the floor test while on a lift, on a ladder, or moving vertically.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ebed"></span>EBED</td>
 <td class="instruction">LD A,(IX+$11)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="EBD8.html#ec49">Handler_Player_OnFloor</a> if *<a href="F231.html#f242">PlayerActionState</a> is on a ladder.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="EBD8.html#ec49">Handler_Player_OnFloor</a> if *<a href="F231.html#f242">Player_ActionState</a> is on a ladder.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -191,7 +194,7 @@ Skip the floor test while on a lift, on a ladder, or moving vertically.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ebf4"></span>EBF4</td>
 <td class="instruction">LD A,(IX+$05)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="EBD8.html#ec49">Handler_Player_OnFloor</a> if *<a href="F231.html#f236">PlayerVerticalMovement</a> is moving vertically.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="EBD8.html#ec49">Handler_Player_OnFloor</a> if *<a href="F231.html#f236">Player_VerticalMovement</a> is moving vertically.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -207,7 +210,7 @@ Skip the floor test while on a lift, on a ladder, or moving vertically.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ebfb"></span>EBFB</td>
 <td class="instruction">LD A,(IX+$03)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="EBD8.html#ec3d">Handler_Player_StartFall</a> if *<a href="F231.html#f234">PlayerVerticalPosition</a> is not 03 (not standing on a character row).</td>
+<td class="comment-1" rowspan="3">Jump to <a href="EBD8.html#ec3d">Handler_Player_StartFall</a> if *<a href="F231.html#f234">Player_VerticalPosition</a> is not 03 (not standing on a character row).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -233,7 +236,7 @@ Only test for a floor on the five walkable row bands.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ec03"></span>EC03</td>
 <td class="instruction">LD A,(IX+$01)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="EBD8.html#ec1a">Handler_Player_TestWalkMasks</a> if *<a href="F231.html#f232">PlayerVerticalCoordinate</a> is 1A.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="EBD8.html#ec1a">Handler_Player_TestWalkMasks</a> if *<a href="F231.html#f232">Player_VerticalCoordinate</a> is 1A.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -249,7 +252,7 @@ Only test for a floor on the five walkable row bands.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ec0a"></span>EC0A</td>
 <td class="instruction">CP $15</td>
-<td class="comment-1" rowspan="2">Jump to <a href="EBD8.html#ec1a">Handler_Player_TestWalkMasks</a> if *<a href="F231.html#f232">PlayerVerticalCoordinate</a> is 15.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="EBD8.html#ec1a">Handler_Player_TestWalkMasks</a> if *<a href="F231.html#f232">Player_VerticalCoordinate</a> is 15.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -260,7 +263,7 @@ Only test for a floor on the five walkable row bands.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ec0e"></span>EC0E</td>
 <td class="instruction">CP $10</td>
-<td class="comment-1" rowspan="2">Jump to <a href="EBD8.html#ec1a">Handler_Player_TestWalkMasks</a> if *<a href="F231.html#f232">PlayerVerticalCoordinate</a> is 10.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="EBD8.html#ec1a">Handler_Player_TestWalkMasks</a> if *<a href="F231.html#f232">Player_VerticalCoordinate</a> is 10.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -271,7 +274,7 @@ Only test for a floor on the five walkable row bands.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ec12"></span>EC12</td>
 <td class="instruction">CP $0B</td>
-<td class="comment-1" rowspan="2">Jump to <a href="EBD8.html#ec1a">Handler_Player_TestWalkMasks</a> if *<a href="F231.html#f232">PlayerVerticalCoordinate</a> is 0B.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="EBD8.html#ec1a">Handler_Player_TestWalkMasks</a> if *<a href="F231.html#f232">Player_VerticalCoordinate</a> is 0B.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -282,7 +285,7 @@ Only test for a floor on the five walkable row bands.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ec16"></span>EC16</td>
 <td class="instruction">CP $06</td>
-<td class="comment-1" rowspan="2">Jump to <a href="EBD8.html#ec3d">Handler_Player_StartFall</a> if *<a href="F231.html#f232">PlayerVerticalCoordinate</a> is not 06.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="EBD8.html#ec3d">Handler_Player_StartFall</a> if *<a href="F231.html#f232">Player_VerticalCoordinate</a> is not 06.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -303,19 +306,19 @@ AND the walk masks with the three screen bytes under the player's feet.
 <td class="asm-label">Handler_Player_TestWalkMasks</td>
 <td class="address-2"><span id="ec1a"></span>EC1A</td>
 <td class="instruction">LD C,(IX+$00)</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=*<a href="F231.html">TablePlayerAttributes</a>.</td>
+<td class="comment-1" rowspan="1"><span class="register">C</span>=*<a href="F231.html">Table_PlayerAttributes</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ec1d"></span>EC1D</td>
 <td class="instruction">LD B,(IX+$01)</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=*<a href="F231.html#f232">PlayerVerticalCoordinate</a>.</td>
+<td class="comment-1" rowspan="1"><span class="register">B</span>=*<a href="F231.html#f232">Player_VerticalCoordinate</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ec20"></span>EC20</td>
 <td class="instruction">DEC B</td>
-<td class="comment-1" rowspan="3">Move up three rows to the feet.</td>
+<td class="comment-1" rowspan="3">Move down three rows to just below the player's feet.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -343,7 +346,7 @@ AND the walk masks with the three screen bytes under the player's feet.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ec29"></span>EC29</td>
 <td class="instruction">LD A,($F32C)</td>
-<td class="comment-1" rowspan="1">Fetch the left foot mask from *<a href="F32C.html">PlayerCollisionMasks</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the left foot mask from *<a href="F32C.html">Player_CollisionMasks</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -367,7 +370,7 @@ AND the walk masks with the three screen bytes under the player's feet.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ec30"></span>EC30</td>
 <td class="instruction">LD A,($F32D)</td>
-<td class="comment-1" rowspan="1">Fetch the middle foot mask from *<a href="F32C.html#f32d">PlayerCollisionMask_Middle</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the middle foot mask from *<a href="F32C.html#f32d">Player_CollisionMask_Middle</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -391,7 +394,7 @@ AND the walk masks with the three screen bytes under the player's feet.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ec37"></span>EC37</td>
 <td class="instruction">LD A,($F32E)</td>
-<td class="comment-1" rowspan="1">Fetch the right foot mask from *<a href="F32C.html#f32e">PlayerCollisionMask_Right</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the right foot mask from *<a href="F32C.html#f32e">Player_CollisionMask_Right</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -419,13 +422,13 @@ Nothing solid underfoot, so start counting a fall.
 <td class="asm-label">Handler_Player_StartFall</td>
 <td class="address-2"><span id="ec3d"></span>EC3D</td>
 <td class="instruction">DEC (IX+$05)</td>
-<td class="comment-1" rowspan="1">Decrease *<a href="F231.html#f236">PlayerVerticalMovement</a> by one.</td>
+<td class="comment-1" rowspan="1">Decrease *<a href="F231.html#f236">Player_VerticalMovement</a> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ec40"></span>EC40</td>
 <td class="instruction">LD A,($F33A)</td>
-<td class="comment-1" rowspan="3">Increment *<a href="F33A.html">PlayerStepCounter</a> while there is no floor.</td>
+<td class="comment-1" rowspan="3">Increment *<a href="F33A.html">Player_FallCounter</a> while there is no floor.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -457,30 +460,30 @@ Floor (or lift/ ladder) is present.
 <td class="asm-label">Handler_Player_OnFloor</td>
 <td class="address-2"><span id="ec49"></span>EC49</td>
 <td class="instruction">LD A,($F33F)</td>
-<td class="comment-1" rowspan="1">Fetch *<a href="F33F.html">PlayerFallenFlag</a> to see if the player has already fallen.</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="F33F.html">Player_FallenFlag</a> to see if the player has already fallen.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ec4c"></span>EC4C</td>
 <td class="instruction">LD ($FFFC),A</td>
-<td class="comment-1" rowspan="1">Copy it to *<a href="FFFC.html">SoundFlag_PlayerCollision</a>.</td>
+<td class="comment-1" rowspan="1">Copy it to *<a href="FFFC.html">SoundFlag_PlayerFallen</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ec4f"></span>EC4F</td>
 <td class="instruction">CP $00</td>
-<td class="comment-1" rowspan="2">Jump to <a href="E3A4.html">LoseLife</a> if the player has already fallen.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="E3A4.html">Lose_Life</a> if the player has already fallen.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ec51"></span>EC51</td>
-<td class="instruction">JP NZ,<a href="E3A4.html">LoseLife</a></td>
+<td class="instruction">JP NZ,<a href="E3A4.html">Lose_Life</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ec54"></span>EC54</td>
 <td class="instruction">LD A,$00</td>
-<td class="comment-1" rowspan="2">Reset *<a href="F33A.html">PlayerStepCounter</a>; the player is on solid ground.</td>
+<td class="comment-1" rowspan="2">Reset *<a href="F33A.html">Player_FallCounter</a> as the player is on solid ground.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -488,16 +491,26 @@ Floor (or lift/ ladder) is present.
 <td class="instruction">LD ($F33A),A</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="ec59"></span>
+<div class="comments">
+<div class="paragraph">
+Work out where the player would move to.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Handler_Player_ApplyDeltas</td>
 <td class="address-2"><span id="ec59"></span>EC59</td>
-<td class="instruction">CALL <a href="EEA6.html">ApplyMovementDeltas</a></td>
+<td class="instruction">CALL <a href="EEA6.html">Apply_MovementDeltas</a></td>
 <td class="comment-1" rowspan="1">Apply the player's movement deltas.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ec5c"></span>EC5C</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="3">Jump to <a href="EBD8.html#ed10">Handler_Player_ClearMovement</a> if the player walked off the right.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="EBD8.html#ed10">Handler_Player_ClearMovement</a> if the player walked off the left.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -513,7 +526,7 @@ Floor (or lift/ ladder) is present.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ec62"></span>EC62</td>
 <td class="instruction">CP $03</td>
-<td class="comment-1" rowspan="2">Jump to <a href="EBD8.html#ed10">Handler_Player_ClearMovement</a> if the player walked off the left.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="EBD8.html#ed10">Handler_Player_ClearMovement</a> if the player walked off the right.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -540,18 +553,18 @@ Floor (or lift/ ladder) is present.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ec6d"></span>EC6D</td>
 <td class="instruction">CP $04</td>
-<td class="comment-1" rowspan="2">Jump to <a href="E3A4.html">LoseLife</a> if the player walked off the bottom.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="E3A4.html">Lose_Life</a> if the player walked off the bottom.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ec6f"></span>EC6F</td>
-<td class="instruction">JP Z,<a href="E3A4.html">LoseLife</a></td>
+<td class="instruction">JP Z,<a href="E3A4.html">Lose_Life</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ec72"></span>EC72</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="3">Jump to <a href="EBD8.html#ec84">Handler_Player_MarkReprint</a> if *<a href="F231.html">TablePlayerAttributes</a> changed.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="EBD8.html#ec84">Handler_Player_MarkReprint</a> if *<a href="F231.html">Table_PlayerAttributes</a> changed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -567,7 +580,7 @@ Floor (or lift/ ladder) is present.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ec78"></span>EC78</td>
 <td class="instruction">LD A,B</td>
-<td class="comment-1" rowspan="3">Jump to <a href="EBD8.html#ec84">Handler_Player_MarkReprint</a> if *<a href="F231.html#f232">PlayerVerticalCoordinate</a> changed.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="EBD8.html#ec84">Handler_Player_MarkReprint</a> if *<a href="F231.html#f232">Player_VerticalCoordinate</a> changed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -583,7 +596,7 @@ Floor (or lift/ ladder) is present.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ec7e"></span>EC7E</td>
 <td class="instruction">LD A,(IX+$03)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="EBD8.html#eca5">Handler_Player_StorePosition</a> if *<a href="F231.html#f234">PlayerVerticalPosition</a> did not change.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="EBD8.html#eca5">Handler_Player_StorePosition</a> if *<a href="F231.html#f234">Player_VerticalPosition</a> did not change.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -596,10 +609,20 @@ Floor (or lift/ ladder) is present.
 <td class="instruction">JR Z,<a href="EBD8.html#eca5">Handler_Player_StorePosition</a></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="ec84"></span>
+<div class="comments">
+<div class="paragraph">
+The player has moved, so check for a locked door in the way.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Handler_Player_MarkReprint</td>
 <td class="address-2"><span id="ec84"></span>EC84</td>
 <td class="instruction">LD A,$01</td>
-<td class="comment-1" rowspan="2">Set *<a href="F32F.html">PlayerWalkReady</a> so this walk step will reprint.</td>
+<td class="comment-1" rowspan="2">Set *<a href="F32F.html">Player_WalkReady</a> so this walk step will reprint.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -647,7 +670,7 @@ Floor (or lift/ ladder) is present.
 <tr>
 <td class="asm-label">Handler_Player_SeekDoorLeft</td>
 <td class="address-2"><span id="ec94"></span>EC94</td>
-<td class="instruction">CALL <a href="F1AF.html">FindKeyAtPosition</a></td>
+<td class="instruction">CALL <a href="F1AF.html">Find_KeyAtPosition</a></td>
 <td class="comment-1" rowspan="1">Look for a key or locked door at this position.</td>
 </tr>
 <tr>
@@ -700,28 +723,38 @@ See <a href="../reference/pokes.html#walkthroughDoors">Walkthrough All Doors</a>
 <td class="comment-1" rowspan="1">Unlock the door.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="eca5"></span>
+<div class="comments">
+<div class="paragraph">
+Nothing is in the way, so move the player to the new position.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Handler_Player_StorePosition</td>
 <td class="address-2"><span id="eca5"></span>ECA5</td>
 <td class="instruction">LD (IX+$00),C</td>
-<td class="comment-1" rowspan="1">Write the new horizontal co-ordinate to *<a href="F231.html">TablePlayerAttributes</a>.</td>
+<td class="comment-1" rowspan="1">Write the new horizontal co-ordinate to *<a href="F231.html">Table_PlayerAttributes</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eca8"></span>ECA8</td>
 <td class="instruction">LD (IX+$01),B</td>
-<td class="comment-1" rowspan="1">Write the new vertical co-ordinate to *<a href="F231.html#f232">PlayerVerticalCoordinate</a>.</td>
+<td class="comment-1" rowspan="1">Write the new vertical co-ordinate to *<a href="F231.html#f232">Player_VerticalCoordinate</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ecab"></span>ECAB</td>
 <td class="instruction">LD (IX+$02),E</td>
-<td class="comment-1" rowspan="1">Write the new horizontal offset to *<a href="F231.html#f233">PlayerHorizontalPosition</a>.</td>
+<td class="comment-1" rowspan="1">Write the new horizontal offset to *<a href="F231.html#f233">Player_HorizontalPosition</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ecae"></span>ECAE</td>
 <td class="instruction">LD (IX+$03),D</td>
-<td class="comment-1" rowspan="1">Write the new vertical offset to *<a href="F231.html#f234">PlayerVerticalPosition</a>.</td>
+<td class="comment-1" rowspan="1">Write the new vertical offset to *<a href="F231.html#f234">Player_VerticalPosition</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -732,8 +765,8 @@ See <a href="../reference/pokes.html#walkthroughDoors">Walkthrough All Doors</a>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ecb2"></span>ECB2</td>
-<td class="instruction">CALL <a href="E9E2.html">EraseSpriteTrail</a></td>
-<td class="comment-1" rowspan="1">Erase the player's previous sprite.</td>
+<td class="instruction">CALL <a href="E9E2.html">Erase_SpriteTrail</a></td>
+<td class="comment-1" rowspan="1">Restore the background the player has left behind.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -745,19 +778,19 @@ See <a href="../reference/pokes.html#walkthroughDoors">Walkthrough All Doors</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ecb6"></span>ECB6</td>
 <td class="instruction">LD (IX+$02),E</td>
-<td class="comment-1" rowspan="1">Write the horizontal offset back to *<a href="F231.html#f233">PlayerHorizontalPosition</a>.</td>
+<td class="comment-1" rowspan="1">Write the horizontal offset back to *<a href="F231.html#f233">Player_HorizontalPosition</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ecb9"></span>ECB9</td>
 <td class="instruction">LD (IX+$03),D</td>
-<td class="comment-1" rowspan="1">Write the vertical offset back to *<a href="F231.html#f234">PlayerVerticalPosition</a>.</td>
+<td class="comment-1" rowspan="1">Write the vertical offset back to *<a href="F231.html#f234">Player_VerticalPosition</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ecbc"></span>ECBC</td>
 <td class="instruction">LD A,($F33A)</td>
-<td class="comment-1" rowspan="3">Call <a href="EBD8.html#ed19">Action_Falling</a> if *<a href="F33A.html">PlayerStepCounter</a> shows the player has been stepping into air.</td>
+<td class="comment-1" rowspan="3">Call <a href="EBD8.html#ed19">Action_Falling</a> if *<a href="F33A.html">Player_FallCounter</a> shows the player has been stepping into air.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -793,14 +826,14 @@ Reprint the player and refresh the walk masks.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ecca"></span>ECCA</td>
-<td class="instruction">CALL <a href="EED7.html">PrintShiftedSprite</a></td>
+<td class="instruction">CALL <a href="EED7.html">Print_ShiftedSprite</a></td>
 <td class="comment-1" rowspan="1">Print the player.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eccd"></span>ECCD</td>
 <td class="instruction">LD A,($A10B)</td>
-<td class="comment-1" rowspan="2">Copy the left walk mask from <a href="A10B.html">WalkMaskSources</a>.</td>
+<td class="comment-1" rowspan="2">Copy the left walk mask from <a href="A10B.html">Working_Shift_Buffer_WalkMasks</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -811,7 +844,7 @@ Reprint the player and refresh the walk masks.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ecd3"></span>ECD3</td>
 <td class="instruction">LD A,($A12B)</td>
-<td class="comment-1" rowspan="2">Copy the middle walk mask from <a href="A10B.html#a12b">WalkMaskSources_Middle</a>.</td>
+<td class="comment-1" rowspan="2">Copy the middle walk mask from <a href="A10B.html#a12b">Working_Shift_Buffer_WalkMasks_Middle</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -822,7 +855,7 @@ Reprint the player and refresh the walk masks.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ecd9"></span>ECD9</td>
 <td class="instruction">LD A,($A14B)</td>
-<td class="comment-1" rowspan="2">Copy the right walk mask from <a href="A10B.html#a14b">WalkMaskSources_Right</a>.</td>
+<td class="comment-1" rowspan="2">Copy the right walk mask from <a href="A10B.html#a14b">Working_Shift_Buffer_WalkMasks_Right</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -877,7 +910,7 @@ Reprint the player and refresh the walk masks.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ecf7"></span>ECF7</td>
 <td class="instruction">LD A,($F32F)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="EBD8.html#ed10">Handler_Player_ClearMovement</a> if *<a href="F32F.html">PlayerWalkReady</a> does not need a door check.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="EBD8.html#ed10">Handler_Player_ClearMovement</a> if *<a href="F32F.html">Player_WalkReady</a> does not need a door check.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -976,7 +1009,7 @@ Player is falling; switch to the falling animation.
 <td class="asm-label">Action_Falling</td>
 <td class="address-2"><span id="ed19"></span>ED19</td>
 <td class="instruction">LD A,$01</td>
-<td class="comment-1" rowspan="2">Set *<a href="F33F.html">PlayerFallenFlag</a>; the player is falling.</td>
+<td class="comment-1" rowspan="2">Set *<a href="F33F.html">Player_FallenFlag</a> as the player is falling.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -993,7 +1026,7 @@ Player is falling; switch to the falling animation.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ed22"></span>ED22</td>
 <td class="instruction">LD A,(IX+$06)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="EBD8.html#ed2f">SetFallingSprite</a> if the sprite is not already a falling frame.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="EBD8.html#ed2f">Set_FallingSprite</a> if the sprite is not already a falling frame.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1003,7 +1036,7 @@ Player is falling; switch to the falling animation.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ed27"></span>ED27</td>
-<td class="instruction">JR C,<a href="EBD8.html#ed2f">SetFallingSprite</a></td>
+<td class="instruction">JR C,<a href="EBD8.html#ed2f">Set_FallingSprite</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1015,21 +1048,31 @@ Player is falling; switch to the falling animation.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ed2b"></span>ED2B</td>
 <td class="instruction">CP $B0</td>
-<td class="comment-1" rowspan="2">Jump to <a href="EBD8.html#ed31">SetPlayerSprite</a> if the falling animation has not wrapped.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="EBD8.html#ed31">Set_PlayerSprite</a> if the falling animation has not wrapped.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ed2d"></span>ED2D</td>
-<td class="instruction">JR NZ,<a href="EBD8.html#ed31">SetPlayerSprite</a></td>
+<td class="instruction">JR NZ,<a href="EBD8.html#ed31">Set_PlayerSprite</a></td>
 </tr>
 <tr>
-<td class="asm-label">SetFallingSprite</td>
+<td class="routine-comment" colspan="5">
+<span id="ed2f"></span>
+<div class="comments">
+<div class="paragraph">
+Start the falling animation from the beginning.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_FallingSprite</td>
 <td class="address-2"><span id="ed2f"></span>ED2F</td>
 <td class="instruction">LD A,$9E</td>
 <td class="comment-1" rowspan="1">Set <span class="register">A</span> to <a href="8A78.html#8e68">9E</a>, the first frame of the "falling" animation.</td>
 </tr>
 <tr>
-<td class="asm-label">SetPlayerSprite</td>
+<td class="asm-label">Set_PlayerSprite</td>
 <td class="address-2"><span id="ed31"></span>ED31</td>
 <td class="instruction">LD (IX+$06),A</td>
 <td class="comment-1" rowspan="1">Write the frame to the player sprite ID.</td>
@@ -1053,8 +1096,8 @@ Next: <a href="ED35.html">ED35</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/60376.html">Switch to decimal</a>.</div>

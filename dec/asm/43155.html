@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -99,7 +99,10 @@ Next: <a href="43183.html">43183</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="43071.html">WriteSpriteBuffer</a> and <a href="43264.html">DrawRoom</a>.
+Used by the routines at <a href="43071.html">Write_SpriteBuffer</a> and <a href="43264.html">Draw_Room</a>.
+</div>
+<div class="paragraph">
+Writes one tile to the room buffers: the tile ID goes into <a href="41412.html">Buffer_Room</a>, and the current colour goes to the same position in <a href="42212.html">Buffer_RoomAttributes</a>. This is how <a href="59271.html">Restore_Background</a> can redraw the background later on.
 </div>
 </div>
 <table class="input">
@@ -108,13 +111,13 @@ Used by the routines at <a href="43071.html">WriteSpriteBuffer</a> and <a href="
 </tr>
 <tr>
 <td class="register">A</td>
-<td class="register-desc">The value to send to the room buffer.</td>
+<td class="register-desc">The value to send to the room buffer</td>
 </tr>
 </table>
 </td>
 </tr>
 <tr>
-<td class="asm-label">PopulateRoomBuffer</td>
+<td class="asm-label">Populate_RoomBuffer</td>
 <td class="address-2"><span id="43155"></span>43155</td>
 <td class="instruction">PUSH AF</td>
 <td class="comment-1" rowspan="3">Stash <span class="register">AF</span>, <span class="register">DE</span> and <span class="register">HL</span> on the stack.</td>
@@ -134,7 +137,7 @@ Used by the routines at <a href="43071.html">WriteSpriteBuffer</a> and <a href="
 <span id="43158"></span>
 <div class="comments">
 <div class="paragraph">
-Update *<a href="47829.html">BufferPointer</a> by one.
+Update *<a href="47829.html">Buffer_Pointer</a> by one.
 </div>
 </div>
 </td>
@@ -143,7 +146,7 @@ Update *<a href="47829.html">BufferPointer</a> by one.
 <td class="asm-label"></td>
 <td class="address-1"><span id="43158"></span>43158</td>
 <td class="instruction">LD HL,(47829)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="47829.html">BufferPointer</a>.</td>
+<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="47829.html">Buffer_Pointer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -155,14 +158,14 @@ Update *<a href="47829.html">BufferPointer</a> by one.
 <td class="asm-label"></td>
 <td class="address-1"><span id="43162"></span>43162</td>
 <td class="instruction">LD (47829),HL</td>
-<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="47829.html">BufferPointer</a>.</td>
+<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="47829.html">Buffer_Pointer</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="43165"></span>
 <div class="comments">
 <div class="paragraph">
-...but using the initial value of *<a href="47829.html">BufferPointer</a>...
+...but using the initial value of *<a href="47829.html">Buffer_Pointer</a>...
 </div>
 </div>
 </td>
@@ -177,7 +180,7 @@ Update *<a href="47829.html">BufferPointer</a> by one.
 <td class="asm-label"></td>
 <td class="address-1"><span id="43166"></span>43166</td>
 <td class="instruction">LD DE,41412</td>
-<td class="comment-1" rowspan="2"><span class="register">HL</span>+=<a href="41412.html">BufferRoom</a>.</td>
+<td class="comment-1" rowspan="2"><span class="register">HL</span>+=<a href="41412.html">Buffer_Room</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -267,8 +270,8 @@ Next: <a href="43183.html">43183</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/A893.html">Switch to hexadecimal</a>.</div>

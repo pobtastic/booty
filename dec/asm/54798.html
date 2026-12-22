@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -99,7 +99,10 @@ Next: <a href="54806.html">54806</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="52689.html">TitleScreen</a>, <a href="52801.html">GoldfishGame</a>, <a href="53474.html">SetKempstonJoystick</a>, <a href="53516.html">SetInterface2Joystick</a>, <a href="53640.html">SetUserDefinedKeys</a> and <a href="53773.html">PrintUserDefinedKey</a>.
+Used by the routines at <a href="52689.html">Display_TitleScreen</a>, <a href="52801.html">Start_GoldfishGame</a>, <a href="53474.html">Set_KempstonJoystick</a>, <a href="53516.html">Set_Interface2Joystick</a>, <a href="53640.html">Set_UserDefinedKeys</a> and <a href="53773.html">Print_UserDefinedKey</a>.
+</div>
+<div class="paragraph">
+Prints characters until the terminator (255) is reached. The strings can also contain control codes, to set the colours and the print position.
 </div>
 </div>
 <table class="input">
@@ -114,7 +117,7 @@ Used by the routines at <a href="52689.html">TitleScreen</a>, <a href="52801.htm
 </td>
 </tr>
 <tr>
-<td class="asm-label">PrintString</td>
+<td class="asm-label">Print_String</td>
 <td class="address-2"><span id="54798"></span>54798</td>
 <td class="instruction">LD A,(DE)</td>
 <td class="comment-1" rowspan="1">Fetch a character from the string data pointer.</td>
@@ -145,8 +148,8 @@ Used by the routines at <a href="52689.html">TitleScreen</a>, <a href="52801.htm
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54804"></span>54804</td>
-<td class="instruction">JR <a href="54798.html#54798">PrintString</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="54798.html">PrintString</a>.</td>
+<td class="instruction">JR <a href="54798.html#54798">Print_String</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="54798.html">Print_String</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -161,8 +164,8 @@ Next: <a href="54806.html">54806</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/D60E.html">Switch to hexadecimal</a>.</div>

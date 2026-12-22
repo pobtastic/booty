@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -99,7 +99,7 @@ Next: <a href="54608.html">54608</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="52801.html">GoldfishGame</a>.
+Used by the routine at <a href="52801.html">Start_GoldfishGame</a>.
 </div>
 <div class="paragraph">
 Applies movement, animates and reprints the goldfish player at <a href="56334.html">GoldfishGame_PlayerAttributes</a>.
@@ -117,7 +117,10 @@ Applies movement, animates and reprints the goldfish player at <a href="56334.ht
 <td class="asm-label"></td>
 <td class="address-1"><span id="54480"></span>54480</td>
 <td class="instruction">LD A,17</td>
-<td class="comment-1" rowspan="4">Set PAPER: BLUE (1).</td>
+<td class="comment-1" rowspan="4">Set PAPER to 
+
+
+BLUE.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -157,6 +160,16 @@ Applies movement, animates and reprints the goldfish player at <a href="56334.ht
 <td class="comment-1" rowspan="1">Cancel horizontal movement while moving vertically.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="54497"></span>
+<div class="comments">
+<div class="paragraph">
+Work out where the player would move to.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">GoldfishGame_UpdatePlayer_ApplyDeltas</td>
 <td class="address-2"><span id="54497"></span>54497</td>
 <td class="instruction">CALL <a href="54806.html">Handler_SeaCreatureMovement</a></td>
@@ -166,7 +179,7 @@ Applies movement, animates and reprints the goldfish player at <a href="56334.ht
 <td class="asm-label"></td>
 <td class="address-1"><span id="54500"></span>54500</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="3">Jump to <a href="54476.html#54599">GoldfishGame_UpdatePlayer_HitEdge</a> if the player hit the right edge.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="54476.html#54599">GoldfishGame_UpdatePlayer_HitEdge</a> if the player hit the left edge.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -182,7 +195,7 @@ Applies movement, animates and reprints the goldfish player at <a href="56334.ht
 <td class="asm-label"></td>
 <td class="address-1"><span id="54506"></span>54506</td>
 <td class="instruction">CP 13</td>
-<td class="comment-1" rowspan="2">Jump to <a href="54476.html#54599">GoldfishGame_UpdatePlayer_HitEdge</a> if the player hit the left edge.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="54476.html#54599">GoldfishGame_UpdatePlayer_HitEdge</a> if the player hit the right edge.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -193,7 +206,7 @@ Applies movement, animates and reprints the goldfish player at <a href="56334.ht
 <td class="asm-label"></td>
 <td class="address-1"><span id="54511"></span>54511</td>
 <td class="instruction">LD A,B</td>
-<td class="comment-1" rowspan="3">Jump to <a href="54476.html#54599">GoldfishGame_UpdatePlayer_HitEdge</a> if the player hit the bottom.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="54476.html#54599">GoldfishGame_UpdatePlayer_HitEdge</a> if the player hit the top.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -209,7 +222,7 @@ Applies movement, animates and reprints the goldfish player at <a href="56334.ht
 <td class="asm-label"></td>
 <td class="address-1"><span id="54517"></span>54517</td>
 <td class="instruction">CP 5</td>
-<td class="comment-1" rowspan="2">Jump to <a href="54476.html#54599">GoldfishGame_UpdatePlayer_HitEdge</a> if the player hit the top.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="54476.html#54599">GoldfishGame_UpdatePlayer_HitEdge</a> if the player hit the bottom.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -265,6 +278,16 @@ Applies movement, animates and reprints the goldfish player at <a href="56334.ht
 <td class="instruction">JR Z,<a href="54476.html#54540">GoldfishGame_UpdatePlayer_StorePosition</a></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="54540"></span>
+<div class="comments">
+<div class="paragraph">
+Move the player to the new position.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">GoldfishGame_UpdatePlayer_StorePosition</td>
 <td class="address-2"><span id="54540"></span>54540</td>
 <td class="instruction">LD (IX+0),C</td>
@@ -297,8 +320,8 @@ Applies movement, animates and reprints the goldfish player at <a href="56334.ht
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54553"></span>54553</td>
-<td class="instruction">CALL <a href="54191.html">Handler_SeaCreatureAnimation</a></td>
-<td class="comment-1" rowspan="1">Animate the player frames.</td>
+<td class="instruction">CALL <a href="54191.html">GoldfishGame_EraseSpriteTrail</a></td>
+<td class="comment-1" rowspan="1">Erase the trail the player has left behind.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -310,19 +333,19 @@ Applies movement, animates and reprints the goldfish player at <a href="56334.ht
 <td class="asm-label"></td>
 <td class="address-1"><span id="54557"></span>54557</td>
 <td class="instruction">LD (IX+2),E</td>
-<td class="comment-1" rowspan="1">Write the horizontal offset back after animation.</td>
+<td class="comment-1" rowspan="1">Write the horizontal offset back to the player.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54560"></span>54560</td>
 <td class="instruction">LD (IX+3),D</td>
-<td class="comment-1" rowspan="1">Write the vertical offset back after animation.</td>
+<td class="comment-1" rowspan="1">Write the vertical offset back to the player.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="54563"></span>54563</td>
 <td class="instruction">LD HL,37708</td>
-<td class="comment-1" rowspan="1">Does nothing; this is overwritten on the next line.</td>
+<td class="comment-1" rowspan="1">Does nothing, as this is overwritten on the next line.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -386,6 +409,16 @@ Applies movement, animates and reprints the goldfish player at <a href="56334.ht
 <td class="instruction">LD (IX+11),A</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="54599"></span>
+<div class="comments">
+<div class="paragraph">
+Stop the player, both at the edges and after each normal move.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">GoldfishGame_UpdatePlayer_HitEdge</td>
 <td class="address-2"><span id="54599"></span>54599</td>
 <td class="instruction">LD (IX+4),0</td>
@@ -416,8 +449,8 @@ Next: <a href="54608.html">54608</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/D4CC.html">Switch to hexadecimal</a>.</div>

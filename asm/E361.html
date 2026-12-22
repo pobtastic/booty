@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -101,6 +101,9 @@ Next: <a href="E3A4.html">E3A4</a>
 <div class="paragraph">
 Used by the routine at <a href="EE5B.html">Handler_Doors</a>.
 </div>
+<div class="paragraph">
+The player drowns if they open this door, and loses a life.
+</div>
 </div>
 </td>
 </tr>
@@ -109,7 +112,10 @@ Used by the routine at <a href="EE5B.html">Handler_Doors</a>.
 <span id="e361"></span>
 <div class="comments">
 <div class="paragraph">
-Fill the room up with water! This only occurs when opening the CYAN door in <a href="C4F4.html">room #10</a>.  <table class="">
+Fill the room up with water! This only occurs when opening the 
+
+
+CYAN door in <a href="C4F4.html">room #10</a>.  <table class="">
 <tr>
 <td class="" colspan="1" rowspan="1"><img alt="room-filling-with-water-animation" src="../images/udgs/room-filling-with-water-animation.png" /></td>
 </tr>
@@ -136,7 +142,7 @@ Turn off any other sounds. Unclear why this isn't just set to 00 (the checks in 
 <td class="asm-label"></td>
 <td class="address-1"><span id="e366"></span>E366</td>
 <td class="instruction">LD HL,$5AA0</td>
-<td class="comment-1" rowspan="1">Set the starting address in the attribute buffer (5AA0).</td>
+<td class="comment-1" rowspan="1"><span class="register">HL</span>=5AA0 (attribute buffer).</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -192,15 +198,15 @@ Paint a whole line.
 </td>
 </tr>
 <tr>
-<td class="asm-label">BadDoor_FillLineLoop</td>
+<td class="asm-label">Handler_BadDoor_FillLineLoop</td>
 <td class="address-2"><span id="e36f"></span>E36F</td>
 <td class="instruction">LD A,$29</td>
-<td class="comment-1" rowspan="2">Write "INK:
+<td class="comment-1" rowspan="2">Write INK:
 BLUE,
 PAPER:
 CYAN
 
-" to *<span class="register">HL</span>.</td>
+ to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -216,8 +222,8 @@ CYAN
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e373"></span>E373</td>
-<td class="instruction">DJNZ <a href="E361.html#e36f">BadDoor_FillLineLoop</a></td>
-<td class="comment-1" rowspan="1">Decrease the character block counter by one and loop back to <a href="E361.html#e36f">BadDoor_FillLineLoop</a> until the whole line is blue.</td>
+<td class="instruction">DJNZ <a href="E361.html#e36f">Handler_BadDoor_FillLineLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the character block counter by one and loop back to <a href="E361.html#e36f">Handler_BadDoor_FillLineLoop</a> until the whole line is blue.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -251,7 +257,7 @@ Loop over the wave sound C8 times.
 </td>
 </tr>
 <tr>
-<td class="asm-label">BadDoor_Wave_Loop</td>
+<td class="asm-label">Handler_BadDoor_Wave_Loop</td>
 <td class="address-2"><span id="e377"></span>E377</td>
 <td class="instruction">PUSH BC</td>
 <td class="comment-1" rowspan="1">Stash the wave loop on the stack.</td>
@@ -293,8 +299,8 @@ Set a random length delay.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e382"></span>E382</td>
-<td class="instruction">CALL <a href="E349.html">GetRandomNumber</a></td>
-<td class="comment-1" rowspan="1">Call <a href="E349.html">GetRandomNumber</a>.</td>
+<td class="instruction">CALL <a href="E349.html">Get_RandomNumber</a></td>
+<td class="comment-1" rowspan="1">Call <a href="E349.html">Get_RandomNumber</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -303,10 +309,10 @@ Set a random length delay.
 <td class="comment-1" rowspan="1"><span class="register">B</span>=the random number.</td>
 </tr>
 <tr>
-<td class="asm-label">BadDoor_RandomDelay_Sound</td>
+<td class="asm-label">Handler_BadDoor_RandomDelay_Sound</td>
 <td class="address-2"><span id="e386"></span>E386</td>
-<td class="instruction">DJNZ <a href="E361.html#e386">BadDoor_RandomDelay_Sound</a></td>
-<td class="comment-1" rowspan="1">Decrease the random counter by one and loop back to <a href="E361.html#e386">BadDoor_RandomDelay_Sound</a> until it is zero.</td>
+<td class="instruction">DJNZ <a href="E361.html#e386">Handler_BadDoor_RandomDelay_Sound</a></td>
+<td class="comment-1" rowspan="1">Decrease the random counter by one and loop back to <a href="E361.html#e386">Handler_BadDoor_RandomDelay_Sound</a> until it is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -337,8 +343,8 @@ Set another random length delay.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e390"></span>E390</td>
-<td class="instruction">CALL <a href="E349.html">GetRandomNumber</a></td>
-<td class="comment-1" rowspan="1">Call <a href="E349.html">GetRandomNumber</a>.</td>
+<td class="instruction">CALL <a href="E349.html">Get_RandomNumber</a></td>
+<td class="comment-1" rowspan="1">Call <a href="E349.html">Get_RandomNumber</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -347,10 +353,10 @@ Set another random length delay.
 <td class="comment-1" rowspan="1"><span class="register">B</span>=the random number.</td>
 </tr>
 <tr>
-<td class="asm-label">BadDoor_RandomDelay_Silence</td>
+<td class="asm-label">Handler_BadDoor_RandomDelay_Silence</td>
 <td class="address-2"><span id="e394"></span>E394</td>
-<td class="instruction">DJNZ <a href="E361.html#e394">BadDoor_RandomDelay_Silence</a></td>
-<td class="comment-1" rowspan="1">Decrease the random counter by one and loop back to <a href="E361.html#e394">BadDoor_RandomDelay_Silence</a> until it is zero.</td>
+<td class="instruction">DJNZ <a href="E361.html#e394">Handler_BadDoor_RandomDelay_Silence</a></td>
+<td class="comment-1" rowspan="1">Decrease the random counter by one and loop back to <a href="E361.html#e394">Handler_BadDoor_RandomDelay_Silence</a> until it is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -361,8 +367,8 @@ Set another random length delay.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e397"></span>E397</td>
-<td class="instruction">DJNZ <a href="E361.html#e377">BadDoor_Wave_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease the wave loop by one and loop back to <a href="E361.html#e377">BadDoor_Wave_Loop</a> until the counter is zero.</td>
+<td class="instruction">DJNZ <a href="E361.html#e377">Handler_BadDoor_Wave_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the wave loop by one and loop back to <a href="E361.html#e377">Handler_BadDoor_Wave_Loop</a> until the counter is zero.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -426,11 +432,14 @@ Move "up" one line in the attribute buffer, ready to start painting again once w
 <div class="paragraph">
 This entry point is used by the routine at <a href="E3E0.html">Handler_Explosion</a>.
 </div>
+<div class="paragraph">
+Also used when a spark hits the player, to discard the sparks counter.
+</div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">HousekeepStackThenLoseLife</td>
+<td class="asm-label">Lose_Life_HousekeepStack</td>
 <td class="address-2"><span id="e3a3"></span>E3A3</td>
 <td class="instruction">POP BC</td>
 <td class="comment-1" rowspan="1">Restore <span class="register">BC</span> from the stack.</td>
@@ -439,7 +448,7 @@ This entry point is used by the routine at <a href="E3E0.html">Handler_Explosion
 <td class="routine-comment" colspan="5">
 <div class="comments">
 <div class="paragraph">
-Continue on to <a href="E3A4.html">LoseLife</a>.
+Continue on to <a href="E3A4.html">Lose_Life</a>.
 </div>
 </div>
 </td>
@@ -457,8 +466,8 @@ Next: <a href="E3A4.html">E3A4</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/58209.html">Switch to decimal</a>.</div>

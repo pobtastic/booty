@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -101,6 +101,9 @@ Next: <a href="D86F.html">D86F</a>
 <div class="paragraph">
 Used by the routine at <a href="D778.html">Handler_SeaCreatures</a>.
 </div>
+<div class="paragraph">
+Picks a random creature and a random row for it to swim along. The slot is left empty if another creature on the same row is still too close to the edge.
+</div>
 </div>
 <table class="input">
 <tr class="asm-input-header">
@@ -126,8 +129,8 @@ Fetch a random-ish number.
 <tr>
 <td class="asm-label">Handler_SeaCreatures_Chooser</td>
 <td class="address-2"><span id="d7e7"></span>D7E7</td>
-<td class="instruction">CALL <a href="D8D4.html">UpdateAnimationCounter</a></td>
-<td class="comment-1" rowspan="1">Call <a href="D8D4.html">UpdateAnimationCounter</a>.</td>
+<td class="instruction">CALL <a href="D8D4.html">Update_AnimationCounter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="D8D4.html">Update_AnimationCounter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -156,6 +159,16 @@ Fetch a random-ish number.
 <td class="instruction">LD A,$04</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="d7f4"></span>
+<div class="comments">
+<div class="paragraph">
+Copy the default data for the chosen creature into the slot.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Handler_SetSeaCreature</td>
 <td class="address-2"><span id="d7f4"></span>D7F4</td>
 <td class="instruction">LD E,A</td>
@@ -171,7 +184,7 @@ Fetch a random-ish number.
 <span id="d7f7"></span>
 <div class="comments">
 <div class="paragraph">
-This is simply <span class="register">HL</span>=<a href="D93E.html">TableDefaultSeaCreatures</a>+(<span class="register">A</span>*18).
+This is simply <span class="register">HL</span>=<a href="D93E.html">Table_DefaultSeaCreatures</a>+(<span class="register">A</span>*18).
 </div>
 </div>
 </td>
@@ -223,7 +236,7 @@ This is simply <span class="register">HL</span>=<a href="D93E.html">TableDefault
 <td class="asm-label"></td>
 <td class="address-1"><span id="d804"></span>D804</td>
 <td class="instruction">LD DE,$D93E</td>
-<td class="comment-1" rowspan="2"><span class="register">HL</span>+=<a href="D93E.html">TableDefaultSeaCreatures</a>.</td>
+<td class="comment-1" rowspan="2"><span class="register">HL</span>+=<a href="D93E.html">Table_DefaultSeaCreatures</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -266,8 +279,8 @@ Fetch a random-ish number.
 <tr>
 <td class="asm-label">Handler_SetSeaCreatureYPosition</td>
 <td class="address-2"><span id="d810"></span>D810</td>
-<td class="instruction">CALL <a href="D8D4.html">UpdateAnimationCounter</a></td>
-<td class="comment-1" rowspan="1">Call <a href="D8D4.html">UpdateAnimationCounter</a>.</td>
+<td class="instruction">CALL <a href="D8D4.html">Update_AnimationCounter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="D8D4.html">Update_AnimationCounter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -285,7 +298,7 @@ Fetch a random-ish number.
 <td class="asm-label"></td>
 <td class="address-1"><span id="d817"></span>D817</td>
 <td class="instruction">CP $11</td>
-<td class="comment-1" rowspan="2">Jump to <a href="D7E7.html#d810">Handler_SetSeaCreatureYPosition</a> if <span class="register">A</span> is higher than 11.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="D7E7.html#d810">Handler_SetSeaCreatureYPosition</a> if <span class="register">A</span> is 11 or higher.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -335,6 +348,16 @@ Fetch a random-ish number.
 <td class="comment-1" rowspan="1"><span class="register">BC</span>=*<a href="DD98.html">GoldfishGame_CreatureBurst</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="d82e"></span>
+<div class="comments">
+<div class="paragraph">
+Check that no other creature on this row is still near the left-hand side.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Handler_SeaCreatures_Chooser_ScanLoop</td>
 <td class="address-2"><span id="d82e"></span>D82E</td>
 <td class="instruction">LD A,(IY+$0A)</td>
@@ -370,7 +393,7 @@ Fetch a random-ish number.
 <td class="asm-label"></td>
 <td class="address-1"><span id="d83b"></span>D83B</td>
 <td class="instruction">LD A,(IY+$00)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="D7E7.html#d867">Handler_SeaCreatures_Chooser_Done</a> if *<span class="register">IY</span>+00 is higher than 0F.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="D7E7.html#d867">Handler_SeaCreatures_Chooser_Done</a> if *<span class="register">IY</span>+00 is 0F or higher.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -458,6 +481,16 @@ Fetch a random-ish number.
 <td class="comment-1" rowspan="1">Jump to <a href="D778.html#d7de">Handler_SeaCreatures_Next</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="d867"></span>
+<div class="comments">
+<div class="paragraph">
+Another creature is in the way, so leave this slot empty for now.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Handler_SeaCreatures_Chooser_Done</td>
 <td class="address-2"><span id="d867"></span>D867</td>
 <td class="instruction">POP IY</td>
@@ -468,6 +501,16 @@ Fetch a random-ish number.
 <td class="address-1"><span id="d869"></span>D869</td>
 <td class="instruction">JP <a href="D778.html#d7de">Handler_SeaCreatures_Next</a></td>
 <td class="comment-1" rowspan="1">Jump to <a href="D778.html#d7de">Handler_SeaCreatures_Next</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d86c"></span>
+<div class="comments">
+<div class="paragraph">
+This is never reached.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -494,8 +537,8 @@ Next: <a href="D86F.html">D86F</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/55271.html">Switch to decimal</a>.</div>

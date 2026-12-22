@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -99,10 +99,10 @@ Next: <a href="A8D8.html">A8D8</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="A900.html">DrawRoom</a>.
+Used by the routine at <a href="A900.html">Draw_Room</a>.
 </div>
 <div class="paragraph">
-Prints a sprite to the screen using <a href="A817.html">PrintUDG</a>, using the same width, height and starting ID as <a href="A83F.html">WriteSpriteBuffer</a>.
+Prints a sprite to the screen using <a href="A817.html">Print_UDG</a>, using the same width, height and starting ID as <a href="A83F.html">Write_SpriteBuffer</a>.
 </div>
 </div>
 <table class="input">
@@ -133,7 +133,7 @@ Prints a sprite to the screen using <a href="A817.html">PrintUDG</a>, using the 
 </td>
 </tr>
 <tr>
-<td class="asm-label">PrintSpriteTiles</td>
+<td class="asm-label">Print_SpriteTiles</td>
 <td class="address-2"><span id="a8af"></span>A8AF</td>
 <td class="instruction">PUSH HL</td>
 <td class="comment-1" rowspan="1">Stash <span class="register">HL</span> on the stack.</td>
@@ -148,13 +148,13 @@ Prints a sprite to the screen using <a href="A817.html">PrintUDG</a>, using the 
 <td class="asm-label"></td>
 <td class="address-1"><span id="a8b1"></span>A8B1</td>
 <td class="instruction">LD ($BAA2),A</td>
-<td class="comment-1" rowspan="1">Write the tile ID to *<a href="BAA2.html">DrawSpriteID</a>.</td>
+<td class="comment-1" rowspan="1">Write the tile ID to *<a href="BAA2.html">Draw_SpriteID</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a8b4"></span>A8B4</td>
 <td class="instruction">LD A,E</td>
-<td class="comment-1" rowspan="2">Remember the remaining width in *<a href="BAA3.html">DrawSpriteWidth</a>.</td>
+<td class="comment-1" rowspan="2">Remember the remaining width in *<a href="BAA3.html">Draw_SpriteWidth</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -162,7 +162,17 @@ Prints a sprite to the screen using <a href="A817.html">PrintUDG</a>, using the 
 <td class="instruction">LD ($BAA3),A</td>
 </tr>
 <tr>
-<td class="asm-label">PrintSpriteTiles_NextRow</td>
+<td class="routine-comment" colspan="5">
+<span id="a8b8"></span>
+<div class="comments">
+<div class="paragraph">
+For each row of tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Print_SpriteTiles_NextRow</td>
 <td class="address-2"><span id="a8b8"></span>A8B8</td>
 <td class="instruction">LD A,($BAA3)</td>
 <td class="comment-1" rowspan="2">Reload the remaining width.</td>
@@ -201,10 +211,20 @@ Prints a sprite to the screen using <a href="A817.html">PrintUDG</a>, using the 
 <td class="instruction">POP BC</td>
 </tr>
 <tr>
-<td class="asm-label">PrintSpriteTiles_NextTile</td>
+<td class="routine-comment" colspan="5">
+<span id="a8c3"></span>
+<div class="comments">
+<div class="paragraph">
+For each tile in the row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Print_SpriteTiles_NextTile</td>
 <td class="address-2"><span id="a8c3"></span>A8C3</td>
 <td class="instruction">LD A,($BAA2)</td>
-<td class="comment-1" rowspan="3">Advance *<a href="BAA2.html">DrawSpriteID</a> to the next tile ID.</td>
+<td class="comment-1" rowspan="3">Advance *<a href="BAA2.html">Draw_SpriteID</a> to the next tile ID.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -219,7 +239,7 @@ Prints a sprite to the screen using <a href="A817.html">PrintUDG</a>, using the 
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a8ca"></span>A8CA</td>
-<td class="instruction">CALL <a href="A817.html">PrintUDG</a></td>
+<td class="instruction">CALL <a href="A817.html">Print_UDG</a></td>
 <td class="comment-1" rowspan="1">Print that tile.</td>
 </tr>
 <tr>
@@ -231,8 +251,8 @@ Prints a sprite to the screen using <a href="A817.html">PrintUDG</a>, using the 
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a8ce"></span>A8CE</td>
-<td class="instruction">JR NZ,<a href="A8AF.html#a8c3">PrintSpriteTiles_NextTile</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="A8AF.html#a8c3">PrintSpriteTiles_NextTile</a> until this row is complete.</td>
+<td class="instruction">JR NZ,<a href="A8AF.html#a8c3">Print_SpriteTiles_NextTile</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A8AF.html#a8c3">Print_SpriteTiles_NextTile</a> until this row is complete.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -243,23 +263,33 @@ Prints a sprite to the screen using <a href="A817.html">PrintUDG</a>, using the 
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a8d1"></span>A8D1</td>
-<td class="instruction">JR Z,<a href="A8AF.html#a8d6">PrintSpriteTiles_Done</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="A8AF.html#a8d6">PrintSpriteTiles_Done</a> if every row is printed.</td>
+<td class="instruction">JR Z,<a href="A8AF.html#a8d6">Print_SpriteTiles_Done</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A8AF.html#a8d6">Print_SpriteTiles_Done</a> if every row is printed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a8d3"></span>A8D3</td>
 <td class="instruction">DEC B</td>
-<td class="comment-1" rowspan="1">Move one row up.</td>
+<td class="comment-1" rowspan="1">Move one row down.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a8d4"></span>A8D4</td>
-<td class="instruction">JR <a href="A8AF.html#a8b8">PrintSpriteTiles_NextRow</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="A8AF.html#a8b8">PrintSpriteTiles_NextRow</a>.</td>
+<td class="instruction">JR <a href="A8AF.html#a8b8">Print_SpriteTiles_NextRow</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A8AF.html#a8b8">Print_SpriteTiles_NextRow</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">PrintSpriteTiles_Done</td>
+<td class="routine-comment" colspan="5">
+<span id="a8d6"></span>
+<div class="comments">
+<div class="paragraph">
+Every row has been printed, so tidy up and finish.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Print_SpriteTiles_Done</td>
 <td class="address-2"><span id="a8d6"></span>A8D6</td>
 <td class="instruction">POP HL</td>
 <td class="comment-1" rowspan="1">Restore <span class="register">HL</span> from the stack.</td>
@@ -283,8 +313,8 @@ Next: <a href="A8D8.html">A8D8</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../dec/asm/43183.html">Switch to decimal</a>.</div>

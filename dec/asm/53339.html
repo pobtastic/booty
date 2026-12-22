@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -99,7 +99,10 @@ Next: <a href="53386.html">53386</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="52801.html">GoldfishGame</a>.
+Used by the routine at <a href="52801.html">Start_GoldfishGame</a>.
+</div>
+<div class="paragraph">
+The player's air is refilled when they come up to the surface.
 </div>
 </div>
 </td>
@@ -138,6 +141,16 @@ Fill the air gauge back up to maximum.
 <td class="comment-1" rowspan="1"><span class="register">B</span>=10 (outer tone repeats).</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="53349"></span>
+<div class="comments">
+<div class="paragraph">
+For each tone, pulse the speaker for a varying length of time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">GoldfishGame_RefillOxygen_ToneLoop</td>
 <td class="address-2"><span id="53349"></span>53349</td>
 <td class="instruction">PUSH BC</td>
@@ -147,7 +160,7 @@ Fill the air gauge back up to maximum.
 <td class="asm-label"></td>
 <td class="address-1"><span id="53350"></span>53350</td>
 <td class="instruction">LD A,21</td>
-<td class="comment-1" rowspan="3">Point <span class="register">BC</span> at the speaker and load a long delay.</td>
+<td class="comment-1" rowspan="3">Set the speaker on value (21) and point <span class="register">BC</span> at the speaker port.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -180,7 +193,7 @@ Fill the air gauge back up to maximum.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="53358"></span>53358</td>
-<td class="instruction">CALL <a href="55508.html">UpdateAnimationCounter</a></td>
+<td class="instruction">CALL <a href="55508.html">Update_AnimationCounter</a></td>
 <td class="comment-1" rowspan="2">Use the animation seed as an inner delay count.</td>
 </tr>
 <tr>
@@ -197,7 +210,7 @@ Fill the air gauge back up to maximum.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="53364"></span>53364</td>
-<td class="instruction">CALL <a href="55508.html">UpdateAnimationCounter</a></td>
+<td class="instruction">CALL <a href="55508.html">Update_AnimationCounter</a></td>
 <td class="comment-1" rowspan="2">Use the animation seed as a pause count.</td>
 </tr>
 <tr>
@@ -209,7 +222,7 @@ Fill the air gauge back up to maximum.
 <td class="asm-label">GoldfishGame_RefillOxygen_PauseLoop</td>
 <td class="address-2"><span id="53368"></span>53368</td>
 <td class="instruction">LD A,5</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=5 (quieter click).</td>
+<td class="comment-1" rowspan="1"><span class="register">A</span>=5 (speaker off).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -277,8 +290,8 @@ Next: <a href="53386.html">53386</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 Firebird<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete Booty RAM disassembly 20261022</div>
+<div class="copyright">&#169; 1984 Firebird<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/booty/">Source code</a>.</div>
 <div><a href="../../asm/D05B.html">Switch to hexadecimal</a>.</div>
