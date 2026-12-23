@@ -17140,7 +17140,7 @@ c$E787 LD HL,($5C36) ; {Stash the current character set pointer on the stack.
  $E7C7 RST $10       ; Print the tile using RST #SKOOLKID$0010(PRINT_A_1).
  $E7C8 POP AF        ; Restore the other copy of the tile ID from the stack.
  $E7C9 JR Z,$E7D3    ; Never jumps, as the restored flags are always non-zero (from the
-                     ; test at #R$E7B2).
+                     ; earlier check that there's a tile here).
  $E7CB PUSH HL       ; {Switch back to the main room graphics, by writing #R$8478(#N$8378)
  $E7CC LD HL,$8378   ; to *#SKOOLKID$5C36(CHARS).
  $E7CF LD ($5C36),HL ;
